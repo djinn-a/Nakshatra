@@ -1,0 +1,12 @@
+@media (max-width: 767px) {
+  .section { padding: calc(var(--m) * 40) calc(var(--m) * 16); }
+  .inner { gap: calc(var(--m) * 36); }
+  .copy { gap: calc(var(--m) * 16); width: 100%; }
+  .title { width: 100%; font-size: calc(var(--m) * 24); line-height: calc(var(--m) * 32); text-align: left; }
+  .lead { font-size: calc(var(--m) * 18); line-height: calc(var(--m) * 28); text-align: left; }
+  .stats { flex-wrap: wrap; justify-content: center; gap: calc(var(--m) * 12) calc(var(--m) * 16); width: 100%; min-height: 0; background: none; }
+  .stat { gap: calc(var(--m) * 8); width: calc(var(--m) * 148); padding: calc(var(--m) * 16) calc(var(--m) * 8); border: 1px solid var(--ns-border); border-radius: calc(var(--m) * 12); background: var(--ns-bg); }
+  .stat dt { max-width: calc(var(--m) * 112); font-size: calc(var(--m) * 14); line-height: calc(var(--m) * 20); }
+  .stat dd { font-size: calc(var(--m) * 26); line-height: calc(var(--m) * 32); }
+  .mobileBreak { display: inline; }
+}

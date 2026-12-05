@@ -1,0 +1,18 @@
+/* Single responsibility: Pure CSS Module Auto-Adjacent Curtain Lift (-100svh) bridge when linked to a curtain emitter. */
+.root { position: relative; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .root[data-curtain-active="true"] {
+      background: transparent;
+      z-index: 6;
+    }
+    :global(main):has(.root[data-curtain-active="true"]) :global([data-curtain-linked="true"]) {
+      position: relative;
+      z-index: 5;
+      margin-bottom: -100svh;
+    }
+  }
+}
+
+:global([data-static-preview="true"]) .root[data-curtain-active="true"] { background: var(--af-bg, #f5f2ea) !important; }

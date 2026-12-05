@@ -1,0 +1,29 @@
+/* Single responsibility: Scoped --triptych-film track, sticky 100svh stage, fallback layout, and static thumbnail preview. */
+
+.root {
+  position: relative;
+  width: 100%;
+  background-color: var(--ft-bg, #f5f2ea);
+  transition: background-color 300ms ease;
+  timeline-scope: --triptych-film;
+}
+.track { position: relative; width: 100%; }
+.stage { position: relative; display: flex; flex-direction: column; gap: 2.5rem; padding-block: 2rem 3.5rem; width: 100%; container-type: inline-size; }
+.layer { position: relative; }
+.poster { position: relative; min-height: 72svh; display: flex; flex-direction: column; justify-content: center; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track { height: var(--ft-len, 720svh); view-timeline: --triptych-film block; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: clip; display: block; padding: 0; contain: layout paint; }
+    .layer { position: absolute; inset: 0; pointer-events: none; }
+    .poster { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
+    .stage a, .stage button { pointer-events: auto; }
+  }
+}
+
+:global([data-static-preview="true"]) .track { height: 100svh !important; }
+:global([data-static-preview="true"]) .stage { position: relative !important; height: 100svh !important; display: block !important; padding: 0 !important; overflow: hidden !important; }
+:global([data-static-preview="true"]) .layer,
+:global([data-static-preview="true"]) .poster { position: absolute !important; inset: 0 !important; min-height: 0 !important; }
+:global([data-static-preview="true"]) .previewHide { display: none !important; }

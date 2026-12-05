@@ -1,0 +1,31 @@
+@keyframes slideLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.viewport {
+  position: relative; display: flex; width: 100%; padding: 8px 24px;
+  overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory;
+  scroll-padding-left: 24px; scrollbar-width: none;
+}
+.viewport::-webkit-scrollbar { display: none; }
+.track { display: flex; width: max-content; flex-shrink: 0; }
+.sequence { display: flex; flex-shrink: 0; align-items: stretch; gap: 20px; padding-right: 0; }
+.sequenceClone { display: none; }
+@media (min-width: 768px) {
+  .viewport { padding-left: 0; padding-right: 0; scroll-padding-left: 0; overflow: hidden; scroll-snap-type: none; }
+  .track {
+    animation-name: slideLeft;
+    animation-duration: var(--slider-duration, 35s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .track:hover, .track:focus-within { animation-play-state: paused; }
+  .sequence { gap: 24px; padding-right: 24px; }
+  .sequenceClone { display: flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport { overflow-x: auto; }
+  .track { animation: none; transform: none; }
+  .sequenceClone { display: none; }
+}

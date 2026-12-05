@@ -1,0 +1,33 @@
+/* Single responsibility: Carousel dot indicators & Prev/Next circular button styles. */
+.controls { display: flex; align-items: center; justify-content: space-between; padding: 0 0.5rem; }
+.dots { display: flex; align-items: center; gap: 0.375rem; }
+
+.dot {
+  position: relative; width: 8px; height: 8px; padding: 0; border: 0;
+  border-radius: 9999px; background: var(--tc-border); cursor: pointer;
+  transition: background-color 200ms ease;
+}
+.dot::before { content: ""; position: absolute; inset: -8px; }
+.dot:hover { background: var(--tc-ink-muted); }
+.dotActive { background: var(--tc-ink); }
+
+.arrows { display: flex; align-items: center; gap: 0.5rem; }
+
+.arrowBtn {
+  width: 32px; height: 32px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 9999px; border: 1px solid var(--tc-border);
+  background: transparent; color: var(--tc-ink-muted); cursor: pointer;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.arrowBtn:hover:not(:disabled) { color: var(--tc-ink); border-color: var(--tc-ink); }
+.arrowBtn:disabled { color: var(--tc-ink-subtle); cursor: not-allowed; opacity: 0.55; }
+.icon { width: 16px; height: 16px; }
+
+@media (min-width: 480px) {
+  .dots { gap: 0.5rem; }
+  .dot { width: 6px; height: 6px; }
+  .arrows { gap: 0.75rem; }
+  .arrowBtn { width: 40px; height: 40px; }
+  .icon { width: 20px; height: 20px; }
+}

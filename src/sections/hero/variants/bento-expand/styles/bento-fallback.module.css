@@ -1,0 +1,36 @@
+/* Single responsibility: CSS fallback driven by --results-p when view-timeline is unsupported. */
+
+.fbTrack[data-scroll-fallback="true"] {
+  height: 260svh;
+}
+
+.fbTrack[data-scroll-fallback="true"] .fbSticky {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.fbTrack[data-scroll-fallback="true"] .fbResultsPanel {
+  position: absolute;
+  inset: 0;
+  height: 100svh;
+  z-index: 30;
+  transform: translate3d(0, calc((1 - var(--results-p, 0)) * 102%), 0)
+    scale3d(calc(0.74 + var(--results-p, 0) * 0.26), calc(0.74 + var(--results-p, 0) * 0.26), 1);
+  border-radius: calc((1 - var(--results-p, 0)) * 32px);
+  will-change: transform;
+}
+
+.fbTrack[data-scroll-fallback="true"] .fbResultsInner {
+  opacity: var(--results-p, 0);
+  transform: translate3d(0, calc((1 - var(--results-p, 0)) * 24px), 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fbResultsPanel,
+  .fbResultsInner {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

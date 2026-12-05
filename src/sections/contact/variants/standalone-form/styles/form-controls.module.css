@@ -1,0 +1,49 @@
+/* Single responsibility: Form field grid, inputs, mock CAPTCHA & success toast styling. */
+.grid { display: grid; width: 100%; grid-template-columns: 1fr; gap: 16px; }
+.field { display: flex; width: 100%; flex-direction: column; gap: 8px; }
+.label {
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 16px; line-height: 24px; font-weight: 700; color: var(--sf-heading);
+}
+.asterisk { margin-left: 4px; font-weight: 700; color: #DC2626; }
+.input {
+  width: 100%; border-radius: 12px; border: 1px solid var(--sf-border);
+  background-color: var(--sf-input-bg); padding: 12px; color: var(--sf-input-fg);
+  font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 16px; line-height: 24px;
+  transition: border-color 150ms, box-shadow 150ms, background-color 300ms;
+}
+.input::placeholder { color: var(--sf-placeholder); }
+.input:focus { outline: none; border-color: var(--sf-primary); box-shadow: 0 0 0 1px var(--sf-primary); }
+.textarea { min-height: 96px; resize: vertical; }
+.captchaBox {
+  display: flex; width: 100%; max-width: 280px; align-items: center; justify-content: space-between;
+  gap: 16px; border-radius: 12px; border: 1px solid var(--sf-captcha-border);
+  background-color: var(--sf-captcha-bg); padding: 12px 16px; color: var(--sf-captcha-fg);
+}
+.captchaTrigger {
+  display: inline-flex; align-items: center; gap: 12px; background: transparent; border: 0;
+  padding: 0; cursor: pointer; color: inherit; font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-size: 14px; line-height: 20px;
+}
+.checkBox {
+  display: flex; width: 24px; height: 24px; flex-shrink: 0; align-items: center; justify-content: center;
+  border-radius: 6px; border: 1px solid #94A3B8; background: var(--sf-input-bg); transition: all 150ms;
+}
+.checkVerified { border-color: #059669; background: #059669; color: #FFFFFF; }
+.spinner {
+  width: 14px; height: 14px; border-radius: 9999px; border: 2px solid var(--sf-primary);
+  border-top-color: transparent; animation: spin 0.7s linear infinite;
+}
+.captchaIcon { width: 32px; height: 32px; flex-shrink: 0; object-fit: contain; pointer-events: none; user-select: none; }
+.toast {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 12px;
+  border: 1px solid var(--sf-toast-border); background: var(--sf-toast-bg); color: var(--sf-toast-fg);
+  padding: 12px 16px; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 14px;
+}
+.toastDismiss {
+  background: transparent; border: 0; color: inherit; font-weight: 600; cursor: pointer; text-decoration: underline;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (min-width: 768px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .grid { gap: 24px; } }
+

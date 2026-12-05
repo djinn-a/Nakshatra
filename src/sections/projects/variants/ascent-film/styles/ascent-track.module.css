@@ -1,0 +1,30 @@
+/* Single responsibility: --ns-pf-projects 880svh track, sticky stage, panel layout, and 100svh Compose Mode parity. */
+.root { position: relative; }
+.track { position: relative; }
+.stage { position: relative; min-height: 100svh; overflow: clip; }
+.scene, .media, .poster { position: relative; }
+.panel { position: relative; padding: 1.5rem 1rem; }
+.staticHero, .staticHide, .shrinkClip { will-change: transform, opacity; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track { height: var(--pf-len, 880svh); view-timeline: --ns-pf-projects block; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: clip; contain: paint; }
+    .scene, .media, .poster { position: absolute; inset: 0; pointer-events: none; }
+    .panel { position: absolute; inset: 44% 0 0 0; padding: 0.5rem 1rem 1rem; display: flex; align-items: center; pointer-events: none; }
+    .stage a, .stage button { pointer-events: auto; }
+    @media (min-width: 640px) and (max-width: 1023px) { .panel { inset: 46.5% 0 0 0; padding: 0.65rem 2rem 1.25rem; } }
+    @media (min-width: 1024px) { .panel { inset: 0; padding: 5.2rem 2rem 1.75rem; align-items: center; } }
+    @media (min-width: 1280px) { .panel { padding: 5.5rem 2.5rem 2rem; } }
+  }
+}
+
+:global([data-static-preview="true"]) .track { height: 100svh !important; view-timeline: none !important; }
+:global([data-static-preview="true"]) .stage { position: relative !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .staticHide { display: none !important; }
+:global([data-static-preview="true"]) .staticHero { position: absolute !important; inset: 0 !important; opacity: 1 !important; transform: none !important; }
+:global([data-static-preview="true"]) .shrinkClip { clip-path: var(--split-clip) !important; }
+:global([data-static-preview="true"]) .panel { position: absolute !important; inset: 48% 0 0 0 !important; display: flex !important; align-items: center !important; }
+@media (min-width: 1024px) {
+  :global([data-static-preview="true"]) .panel { inset: 0 !important; padding: 4.5rem 2.5rem 2rem !important; }
+}

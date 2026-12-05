@@ -1,0 +1,27 @@
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 28);
+  padding: calc(var(--u) * 28);
+  border: 1px solid var(--ns-border);
+  border-radius: inherit;
+  background: var(--ns-card);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+[data-active="true"] > .panel { opacity: 1; visibility: visible; transition: opacity 0.45s ease 0.15s, visibility 0s; }
+.panelText { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 20); min-width: 0; }
+.panelCopy { display: flex; flex-direction: column; gap: calc(var(--u) * 16); }
+.panelCopy h3 { margin: 0; font-weight: 600; font-size: calc(var(--u) * 26); line-height: 1.3; color: var(--ns-accent); }
+.panelCopy p { margin: 0; font-size: max(13px, calc(var(--u) * 18)); line-height: 1.6; color: var(--ns-muted); }
+.learn { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); font-weight: 600; font-size: max(13px, calc(var(--u) * 16)); color: var(--ns-accent); text-decoration: none; }
+.learnIcon { width: calc(var(--u) * 22); height: calc(var(--u) * 22); transition: transform 0.25s ease; }
+.learn:hover .learnIcon { transform: translate(3px, -3px); }
+.panelImage { position: relative; flex: none; width: calc(var(--u) * 260); height: calc(var(--u) * 412); }
+.panelSvg { position: absolute; width: 0; height: 0; }
+.panelImage img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: calc(var(--u) * 16); }
+.panelImage[data-mirrored="true"] img { transform: scaleX(-1); }

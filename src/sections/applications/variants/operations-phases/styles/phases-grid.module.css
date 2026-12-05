@@ -1,0 +1,45 @@
+/* Single responsibility: 2x2 to 4-col phase cards grid, dividers, and footer strips. */
+.grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; width: 100%; align-items: stretch;
+}
+.card {
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%; height: 100%;
+  background: var(--oph-surface); border: 1px solid var(--oph-card-border);
+  border-radius: 12px; padding: 12px;
+  transition: border-color 300ms ease, box-shadow 300ms ease, background-color 300ms ease;
+}
+.card:hover { border-color: var(--oph-accent-hover); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.cardTop { display: flex; justify-content: space-between; align-items: baseline; width: 100%; }
+.numStr { font-size: 14px; font-weight: 600; line-height: 1.5; color: var(--oph-accent); }
+.phaseLabel {
+  font-size: 10px; font-weight: 400; line-height: 1.4; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--oph-muted);
+}
+.divider { width: 100%; border: 0; border-top: 1px solid var(--oph-card-border); margin: 24px 0; }
+.body { display: flex; flex-direction: column; }
+.cardTitle {
+  font-size: 14px; font-weight: 700; line-height: 22px; color: var(--oph-fg); margin: 0 0 4px;
+}
+.cardDesc {
+  font-size: 12px; font-weight: 400; line-height: 16px; color: var(--oph-muted); margin: 0;
+}
+.footerWrap {
+  display: flex; flex-direction: column; flex-grow: 1; width: 100%;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--oph-card-border);
+}
+.footerText {
+  font-size: 10px; font-weight: 400; line-height: 14px; letter-spacing: 0.6px;
+  color: var(--oph-muted); margin: auto 0 0;
+}
+@media (min-width: 768px) {
+  .grid { gap: 24px; }
+  .card { padding: 32px; }
+  .numStr { font-size: 24px; line-height: 1.333; }
+  .phaseLabel { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; }
+  .cardTitle { font-size: 20px; font-weight: 600; line-height: 28px; margin-bottom: 12px; }
+  .cardDesc { font-size: 14px; line-height: 21px; }
+  .footerWrap { margin-top: 24px; padding-top: 24px; }
+  .footerText { font-size: 12px; line-height: 18px; letter-spacing: 0; color: var(--oph-fg); }
+}
+@media (min-width: 1280px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

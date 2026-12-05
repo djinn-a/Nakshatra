@@ -1,0 +1,45 @@
+/* Single responsibility: Operations Phases section wrapper and split responsive header. */
+.section {
+  width: 100%; background: var(--oph-bg); color: var(--oph-fg);
+  font-family: var(--font-mulish), var(--oph-font-body), sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.inner {
+  width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px 16px 56px;
+  display: flex; flex-direction: column;
+}
+.header {
+  display: flex; flex-direction: column; justify-content: space-between;
+  gap: 8px; width: 100%; margin-bottom: 24px;
+}
+.titleCol { display: flex; flex-direction: column; width: 100%; gap: 8px; }
+.eyebrow {
+  font-size: 10px; font-weight: 600; line-height: 1.5; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--oph-accent); margin: 0;
+}
+.title {
+  font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--oph-fg);
+  white-space: pre-wrap; margin: 0;
+}
+.descCol { display: flex; flex-direction: column; justify-content: flex-end; width: 100%; }
+.desc {
+  font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--oph-muted); margin: 0;
+}
+@media (min-width: 768px) {
+  .inner { padding: 48px 32px 80px; }
+  .header { gap: 24px; margin-bottom: 64px; }
+  .titleCol { gap: 16px; }
+  .eyebrow { font-size: 16px; line-height: 1; letter-spacing: 0.08em; }
+  .title { font-size: 48px; line-height: 1.417; }
+  .desc { font-size: 20px; font-weight: 600; line-height: 1.4; }
+}
+@media (min-width: 1024px) {
+  .inner { padding-inline: 60px; }
+  .header { flex-direction: row; gap: 32px; }
+  .titleCol { width: 60%; }
+  .descCol { width: 40%; margin-top: auto; }
+}
+@media (min-width: 1280px) {
+  .titleCol { width: 66.6667%; }
+  .descCol { width: 33.3333%; }
+}

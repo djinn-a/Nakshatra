@@ -1,0 +1,39 @@
+.nk-orbit-ring,
+.nk-star-body,
+.nk-star-core,
+.nk-ambient-glow,
+.nk-sparkle-a,
+.nk-sparkle-b {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes nk-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nk-star-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.045) rotate(6deg); }
+}
+
+@keyframes nk-core-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+@keyframes nk-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.75); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nk-orbit-ring { animation: nk-orbit-spin 26s linear infinite; }
+  .nk-star-body { animation: nk-star-breathe 5.5s ease-in-out infinite; transition: filter 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+  .nk-ambient-glow { animation: nk-core-pulse 3.6s ease-in-out infinite; }
+  .nk-star-core { animation: nk-core-pulse 2.8s ease-in-out infinite; }
+  .nk-sparkle-a { animation: nk-twinkle 2.4s ease-in-out infinite; }
+  .nk-sparkle-b { animation: nk-twinkle 2.4s ease-in-out 1.2s infinite; }
+  .home-brand:hover .home-logo-mark { filter: drop-shadow(0 0 16px rgba(139, 92, 255, 0.85)); }
+  .home-brand:hover .nk-orbit-ring { animation-duration: 8s; }
+}

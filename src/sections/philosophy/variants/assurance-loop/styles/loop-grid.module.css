@@ -1,0 +1,44 @@
+/* Single responsibility: 2x2 Assurance Loop card grid and closed-loop footer strip. */
+.gridWrap {
+  display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: 16px;
+}
+.grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px; width: 100%;
+}
+.card {
+  background: var(--al-surface); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; align-items: flex-start; width: 100%;
+  border: 1px solid var(--al-card-border); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.stepNum {
+  font-size: 10px; line-height: 14px; letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--al-accent); margin-bottom: 4px;
+}
+.cardTitle {
+  font-size: 12px; font-weight: 600; line-height: 16px; text-transform: uppercase;
+  color: var(--al-fg); margin: 0 0 4px;
+}
+.cardDesc {
+  font-size: 10px; font-weight: 400; line-height: 14px; color: var(--al-muted); margin: 0;
+}
+.loopFooter {
+  width: 100%; display: flex; align-items: center; justify-content: center;
+  padding-top: 20px; margin-top: 20px; border-top: 1px solid var(--al-card-border);
+}
+.loopBadge {
+  display: flex; align-items: center; gap: 8px; color: var(--al-accent);
+}
+.loopText { font-size: 12px; font-weight: 500; text-transform: uppercase; }
+@media (min-width: 768px) {
+  .gridWrap { margin-top: 0; }
+  .grid { gap: 16px; }
+  .card { padding: 24px; }
+  .loopFooter { padding-top: 24px; margin-top: 24px; }
+}
+@media (min-width: 1024px) {
+  .stepNum { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+  .cardTitle { font-size: 16px; font-weight: 700; line-height: 24px; }
+  .cardDesc { font-size: 12px; line-height: 16px; }
+  .loopText { font-size: 14px; }
+}

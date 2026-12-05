@@ -1,0 +1,45 @@
+/* Single responsibility: Split layout, text column, and checkmark feature styles. */
+.section {
+  width: 100%; background: var(--ps-bg); color: var(--ps-fg);
+  font-family: var(--font-mulish), var(--ps-font-body), sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.inner {
+  width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px 16px 56px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  align-items: flex-start; gap: 24px;
+}
+.textCol { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+.eyebrow {
+  font-size: 10px; font-weight: 600; line-height: 1.5; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ps-accent); margin-bottom: 8px;
+}
+.title {
+  font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--ps-fg); margin: 0 0 8px;
+}
+.desc {
+  font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--ps-muted); margin: 0 0 8px;
+}
+.featureList { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.featureRow { display: flex; align-items: flex-start; gap: 12px; width: 100%; }
+.checkBadge {
+  margin-top: 2px; width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0;
+  background: var(--ps-pale); color: var(--ps-accent);
+  display: flex; align-items: center; justify-content: center;
+}
+.checkIcon { width: 10px; height: 10px; }
+.featureText { font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--ps-fg); }
+@media (min-width: 768px) {
+  .inner { padding: 48px 32px 80px; }
+  .eyebrow { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .title { font-size: 48px; line-height: 1.417; margin-bottom: 20px; }
+  .desc { font-size: 20px; line-height: 1.4; margin-bottom: 20px; }
+  .featureList { gap: 12px; margin-top: 12px; }
+  .checkBadge { width: 24px; height: 24px; }
+  .checkIcon { width: 16px; height: 16px; }
+  .featureText { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .inner { flex-direction: row; gap: 40px; padding-inline: 60px; }
+  .textCol { max-width: 672px; flex-shrink: 0; }
+}

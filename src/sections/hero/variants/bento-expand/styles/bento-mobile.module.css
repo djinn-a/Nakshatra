@@ -1,0 +1,33 @@
+/* Single responsibility: Mobile & tablet (< 1024px) 4-phase sticky stadium-to-fullscreen-to-bento choreography. */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mHeroTrack { height: 440svh; timeline-scope: --bento-hero; view-timeline: --bento-hero block; padding-top: 0 !important; }
+    .mStickyViewport { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    .mHeadingLayer {
+      position: absolute; top: calc(env(safe-area-inset-top, 0px) + 5.75rem); inset-inline: 0; z-index: 10;
+      padding-bottom: 0 !important; will-change: opacity, transform;
+      animation: mHeadingFade linear both; animation-timeline: --bento-hero; animation-range: contain 0% contain 100%;
+    }
+    .mStageCanvas { position: relative; width: 100%; height: 100svh; display: block !important; padding: 0 !important; }
+    .mCenterHero {
+      position: absolute !important; left: 50%; z-index: 25; max-width: none !important; aspect-ratio: auto !important;
+      will-change: top, width, height, border-radius, transform;
+      animation: mMorphHero linear both; animation-timeline: --bento-hero; animation-range: contain 0% contain 100%;
+    }
+    .mLeftRail, .mRightRail {
+      position: absolute !important; inset-inline: 4vw; width: 92vw !important; height: 22.5svh !important; z-index: 15;
+      display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem !important;
+      will-change: opacity, transform; animation: mRevealRail linear both; animation-timeline: --bento-hero; animation-range: contain 0% contain 100%;
+    }
+    .mLeftRail { top: 10.5svh; --m-rail-y: -24px; }
+    .mRightRail { top: 69svh; --m-rail-y: 24px; }
+  }
+}
+@keyframes mHeadingFade { 0%, 6% { opacity: 1; transform: translate3d(0, 0, 0); } 20%, 100% { opacity: 0; transform: translate3d(0, -28px, 0); pointer-events: none; } }
+@keyframes mMorphHero {
+  0%, 8% { top: 344px; width: min(90vw, 560px); height: clamp(170px, 24svh, 224px); border-radius: 999px; transform: translate3d(-50%, 0, 0); }
+  26%, 36% { top: 0svh; width: 100vw; height: 100svh; border-radius: 0px; transform: translate3d(-50%, 0, 0); }
+  54%, 100% { top: 34.5svh; width: 92vw; height: 33svh; border-radius: 0px; transform: translate3d(-50%, 0, 0); }
+}
+@keyframes mRevealRail { 0%, 42% { opacity: 0; transform: translate3d(0, var(--m-rail-y, 24px), 0) scale(0.96); pointer-events: none; } 56%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); pointer-events: auto; } }
+@media (prefers-reduced-motion: reduce) { .mHeadingLayer, .mCenterHero, .mLeftRail, .mRightRail { animation: none !important; opacity: 1 !important; transform: none !important; } }

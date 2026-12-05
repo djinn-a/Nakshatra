@@ -1,0 +1,39 @@
+/* Single responsibility: Responsive split header & 2-col->4-col flex grid shell. */
+.section {
+  width: 100%; background: var(--ccg-bg); color: var(--ccg-fg);
+  font-family: var(--ccg-font-body); padding: 40px 16px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container { width: 100%; max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+.header { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; }
+.headerLeft { display: flex; flex-direction: column; width: 100%; gap: 16px; }
+.eyebrow {
+  margin: 0; font-size: 10px; font-weight: 600; line-height: 1.5;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ccg-accent);
+}
+.title {
+  margin: 0; font-family: var(--ccg-font-display); font-size: 24px;
+  font-weight: 800; line-height: 32px; color: var(--ccg-fg);
+}
+.headerRight { width: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.subtitle { margin: 0; font-size: 14px; font-weight: 400; line-height: 28px; color: var(--ccg-muted); }
+.grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 12px; width: 100%; }
+.cell { width: calc(50% - 6px); display: flex; justify-content: center; }
+
+@media (min-width: 768px) {
+  .section { padding: 56px 32px; }
+  .title { font-size: 32px; line-height: 1.25; }
+  .subtitle { font-size: 20px; line-height: 1.4; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 60px; }
+  .container { gap: 64px; }
+  .header { flex-direction: row; align-items: flex-end; gap: 40px; }
+  .headerLeft { max-width: 704px; gap: 20px; }
+  .eyebrow { font-size: 16px; line-height: 1; letter-spacing: 1px; }
+  .title { font-size: 48px; line-height: 68px; }
+  .headerRight { max-width: 500px; margin-top: auto; }
+  .subtitle { font-size: 20px; line-height: 28px; }
+  .grid { gap: 24px; }
+  .cell { width: calc(25% - 18px); }
+}

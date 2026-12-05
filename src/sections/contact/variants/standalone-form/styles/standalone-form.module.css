@@ -1,0 +1,50 @@
+/* Single responsibility: Section shell, -mt-px seam seal, masked backdrop & card layout. */
+.section {
+  position: relative; margin-top: -1px; width: 100%; overflow: hidden;
+  background-color: var(--sf-bg); padding: 32px 16px 64px; transition: background-color 300ms;
+}
+.backdrop {
+  pointer-events: none; position: absolute; inset: 0; z-index: 0; user-select: none; overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%);
+}
+.bgDesktop { display: none; width: 100%; height: 100%; opacity: var(--sf-bg-opacity); }
+.bgMobile { display: block; width: 100%; height: 100%; opacity: var(--sf-bg-opacity); }
+.imgDesktop { width: 100%; height: 100%; object-fit: fill; display: block; }
+.imgMobile { width: 100%; height: auto; display: block; }
+.fadeTop {
+  position: absolute; inset: 0 0 auto 0; height: 160px;
+  background: linear-gradient(to bottom, var(--sf-bg), var(--sf-fade-via), transparent);
+}
+.fadeBottom {
+  position: absolute; inset: auto 0 0 0; height: 160px;
+  background: linear-gradient(to top, var(--sf-bg), var(--sf-fade-via), transparent);
+}
+.container { position: relative; z-index: 10; margin: 0 auto; display: flex; max-width: 1280px; flex-direction: column; }
+.card {
+  margin: 0 auto; width: 100%; max-width: 896px; border-radius: 24px;
+  border: 1px solid var(--sf-border); background-color: var(--sf-card-bg);
+  padding: 20px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  transition: background-color 300ms, border-color 300ms;
+}
+.stack { display: flex; width: 100%; flex-direction: column; gap: 16px; }
+.heading {
+  margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 20px; line-height: 28px; font-weight: 700; color: var(--sf-heading);
+}
+.submitRow { display: flex; justify-content: center; padding-top: 4px; }
+@media (min-width: 640px) {
+  .section { padding-left: 24px; padding-right: 24px; }
+  .card { padding: 32px; }
+}
+@media (min-width: 768px) {
+  .section { padding-top: 60px; padding-bottom: 80px; }
+  .bgDesktop { display: block; }
+  .bgMobile { display: none; }
+  .card { padding: 40px; }
+}
+@media (min-width: 1024px) {
+  .stack { gap: 24px; }
+  .heading { font-size: 32px; line-height: 40px; }
+}
+

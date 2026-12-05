@@ -1,0 +1,46 @@
+/* Single responsibility: Container-aware Desktop diagonal relay keyframes for Card 02, Card 03, and copy panels. */
+.relaySlotCard {
+  position: relative; z-index: 22; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 22px;
+  border: 1px solid var(--em-card-border, rgba(28, 25, 23, 0.08));
+}
+.copyPanel { position: relative !important; inset: auto !important; opacity: 1; }
+:global([data-static-preview="true"]) .relaySlotCard,
+:global([data-static-preview="true"]) .copyPanel { display: none !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    .relaySlotCard {
+      position: absolute; left: 19cqi; top: 12svh; width: 42cqi; height: 76svh; aspect-ratio: auto;
+      transform-origin: 0 0; border-radius: 24px;
+    }
+    .copyPanel { position: absolute !important; inset: 0 !important; opacity: 0; }
+    @container manifesto (max-width: 819px) {
+      .relaySlotCard { left: 14cqi; top: 10svh; width: 72cqi; height: 38svh; border-radius: 22px; box-shadow: var(--em-shadow, 0 14px 32px rgba(28, 25, 23, 0.18)); }
+    }
+    @container manifesto (max-width: 559px) {
+      .relaySlotCard { left: 8cqi; top: 9svh; width: 84cqi; height: 34svh; border-radius: 18px; }
+    }
+    @container manifesto (min-width: 820px) {
+      .card02Relay { animation: card02Diagonal linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-desktop-start) contain var(--relay-desktop-end); }
+      .card03Relay { animation: card03Diagonal linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-desktop-start) contain var(--relay-desktop-end); }
+    }
+    .copy01 { animation: copyWindow01 linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+    .copy02 { animation: copyWindow02 linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+    .copy03 { animation: copyWindow03 linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+  }
+}
+
+@keyframes card02Diagonal {
+  0%, 33% { opacity: 0; transform: translate3d(48cqi, 64svh, 0) scale(0.18); border-radius: 86px; }
+  38%, 50% { opacity: 1; transform: translate3d(46cqi, 60svh, 0) scale(0.2); border-radius: 86px; }
+  61%, 74% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 24px; }
+  85%, 100% { opacity: 1; transform: translate3d(-16cqi, 0, 0) scale(0.22); border-radius: 86px; }
+}
+@keyframes card03Diagonal {
+  0%, 33% { opacity: 0; transform: translate3d(48cqi, 64svh, 0) scale(0.18); border-radius: 86px; }
+  38%, 50% { opacity: 1; transform: translate3d(46cqi, 60svh, 0) scale(0.2); border-radius: 86px; }
+  61%, 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 24px; }
+}
+@keyframes copyWindow01 { 0%, 33% { opacity: 0; transform: translate3d(0, 20px, 0); } 38%, 46.5% { opacity: 1; transform: translate3d(0, 0, 0); } 50%, 100% { opacity: 0; transform: translate3d(0, -16px, 0); } }
+@keyframes copyWindow02 { 0%, 60.5% { opacity: 0; transform: translate3d(0, 20px, 0); } 64.5%, 70.5% { opacity: 1; transform: translate3d(0, 0, 0); } 74%, 100% { opacity: 0; transform: translate3d(0, -16px, 0); } }
+@keyframes copyWindow03 { 0%, 60.5% { opacity: 0; transform: translate3d(0, 20px, 0); } 64.5%, 100% { opacity: 1; transform: translate3d(0, 0, 0); } }

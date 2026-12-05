@@ -1,0 +1,28 @@
+/* Single responsibility: Desktop & tablet horizontal flex row cqi geometry for 5-7 cards. */
+
+.desktopCardsRow {
+  --expanded-panel-width: min(
+    649px,
+    calc((100cqi - var(--row-gaps, 80px)) * 649 / var(--flex-sum, 1239))
+  );
+  width: 100%;
+  max-width: 1320px;
+  height: 460px;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  align-items: stretch;
+  container-type: inline-size;
+}
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .desktopCardsRow {
+    --expanded-panel-width: min(
+      540px,
+      calc((100cqi - var(--tablet-row-gaps, 40px)) * 540 / var(--tablet-flex-sum, 940))
+    );
+    gap: 8px;
+    height: 460px;
+    max-width: 100%;
+  }
+}

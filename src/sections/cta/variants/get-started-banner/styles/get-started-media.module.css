@@ -1,0 +1,42 @@
+/* Get Started Banner right media stage, phone mockup & floating badge/card slots */
+.media { position: relative; width: fit-content; margin-inline: auto; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 16px; }
+.mockupWrap { position: relative; width: 100%; max-width: 20rem; margin-inline: auto; display: flex; justify-content: center; align-items: center; }
+.mockupDesktop { display: none; width: 360px; flex-shrink: 0; }
+.mockupMobile { display: block; width: 283px; max-width: 100%; flex-shrink: 0; transform: translateY(24px); }
+.mockupImg { width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 25px 25px rgba(0, 0, 0, 0.25)); user-select: none; pointer-events: none; display: block; }
+
+.slot0 { position: absolute; left: -16px; top: 102px; z-index: 20; animation: floatSubtle 4s ease-in-out infinite; transition: transform 300ms ease-out; }
+.slot1 { position: absolute; right: -16px; top: 90px; z-index: 20; animation: floatMedium 3.4s ease-in-out infinite 0.6s; transition: transform 300ms ease-out; }
+.slot2 { position: absolute; left: 16px; top: 160px; z-index: 20; animation: floatSubtle 4.5s ease-in-out infinite 1.2s; transition: transform 300ms ease-out; }
+.slot0:hover, .slot1:hover, .slot2:hover { transform: translateY(-4px) scale(1.05); }
+.cardSlot { position: absolute; bottom: 12px; left: -16px; z-index: 30; animation: floatCard 5s ease-in-out infinite; transition: transform 300ms ease-out; }
+.cardSlot:hover { transform: translateY(-4px); }
+
+@keyframes floatSubtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes floatMedium { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes floatCard { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+@media (min-width: 640px) {
+  .mockupWrap { max-width: 24rem; }
+  .slot2 { left: auto; right: -16px; top: 173px; }
+  .cardSlot { left: 8px; }
+}
+
+@media (min-width: 1024px) {
+  .media { margin-left: auto; margin-right: 0; padding-top: 74px; height: 100%; }
+  .mockupWrap { max-width: 28rem; }
+  .mockupDesktop { display: block; }
+  .mockupMobile { display: none; }
+  .slot0 { left: -48px; top: 208px; }
+  .slot1 { right: -16px; top: 155px; }
+  .slot2 { top: auto; bottom: 48px; right: -16px; }
+  .cardSlot { left: -240px; bottom: 48px; }
+}
+
+@media (min-width: 1280px) {
+  .slot0 { left: -60px; }
+  .slot1, .slot2 { right: -24px; }
+  .cardSlot { left: -263px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .slot0, .slot1, .slot2, .cardSlot { animation: none; } }

@@ -1,0 +1,47 @@
+/* Single responsibility: Pure-CSS consistent motion, hover elevation & mobile scroll-snap for collection-cards. */
+
+.section {
+  --gallery-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gallery-dur: 380ms;
+}
+
+.card {
+  transition: transform 280ms var(--gallery-ease), box-shadow 280ms var(--gallery-ease), border-color 240ms ease, background-color 300ms ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.photoFade {
+  animation: photoReveal var(--gallery-dur) var(--gallery-ease) both;
+}
+
+@keyframes photoReveal {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.snapTrack {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  gap: 16px;
+  padding: 6px 16px 14px;
+}
+
+.snapTrack::-webkit-scrollbar { display: none; }
+
+.snapItem {
+  flex: 0 0 88%;
+  max-width: 400px;
+  scroll-snap-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .photoFade { animation: none; transition: none; }
+  .card:hover { transform: none; }
+  .snapTrack { scroll-behavior: auto; }
+}

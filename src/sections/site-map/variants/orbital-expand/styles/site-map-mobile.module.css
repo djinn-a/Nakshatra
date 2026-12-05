@@ -1,0 +1,49 @@
+/* Single responsibility: Mobile and tablet (<1024px) 2/3-column shimmering gold pill tray with scroll reveal & fade. */
+
+.mobileTray {
+  position: relative;
+  z-index: 10;
+  margin-top: 18px;
+  display: grid;
+  width: 100%;
+  max-width: 640px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  --p: var(--pill-p, 1);
+  opacity: calc(clamp(0, calc(var(--p) * 4), 1) * var(--pill-fade-p, 1));
+  transform: translate3d(0, calc((1 - var(--p)) * -24px), 0) scale(calc(0.92 + 0.08 * var(--p)));
+}
+@media (min-width: 640px) { .mobileTray { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .mobileTray { display: none; } }
+
+.mobilePillCard {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 24px;
+  background-color: var(--sm-pill-bg, #ffffff);
+  padding: 8px 12px;
+  box-shadow: 0 0 20px 0 var(--sm-gold-glow, rgba(202, 133, 34, 0.14));
+  outline: 1px solid var(--sm-gold, #ca8522);
+  outline-offset: -1px;
+}
+
+.mobilePillCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 22%, rgba(253, 230, 138, 0.36) 48%, rgba(202, 133, 34, 0.2) 55%, transparent 78%);
+  transform: translate3d(-135%, 0, 0);
+  animation: mobilePillShimmer 3.8s ease-in-out infinite;
+}
+
+.mobilePillIconWrap { display: inline-flex; width: 28px; height: 28px; flex-shrink: 0; align-items: center; justify-content: center; }
+.mobilePillLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-dm-sans), "DM Sans", sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--sm-pill-text, #24251f); text-transform: uppercase; }
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) { @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { .mobileTray { will-change: transform, opacity; animation: mobileTraySequence cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --site-map-orbit; animation-range: contain 66svh contain 168svh; } } }
+@media (prefers-reduced-motion: reduce) { .mobileTray { animation: none !important; opacity: 1 !important; transform: none !important; } .mobilePillCard::after { animation: none; opacity: 0; } }
+:global([data-static-preview="true"]) .mobileTray { animation: none !important; opacity: 1 !important; transform: none !important; }
+@keyframes mobileTraySequence { 0% { opacity: 0; transform: translate3d(0, -24px, 0) scale(0.92); } 36% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 68% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } 100% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.96); } }
+@keyframes mobilePillShimmer { 0%, 20% { transform: translate3d(-135%, 0, 0); } 58%, 100% { transform: translate3d(135%, 0, 0); } }

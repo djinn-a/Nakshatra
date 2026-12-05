@@ -1,0 +1,30 @@
+/* Single responsibility: Mobile-only carousel navigation arrow buttons. */
+.navRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+}
+
+.navBtn {
+  display: flex;
+  height: 40px;
+  width: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  border: 1px solid var(--abc-nav-bg);
+  background-color: var(--abc-nav-bg);
+  color: var(--abc-nav-fg);
+  cursor: pointer;
+  transition: opacity 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+
+.navBtn:hover { opacity: 0.9; }
+.navBtn:disabled { background-color: var(--abc-surface); color: var(--abc-nav-bg); cursor: not-allowed; opacity: 1; }
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) {
+  .navRow { display: none; }
+}

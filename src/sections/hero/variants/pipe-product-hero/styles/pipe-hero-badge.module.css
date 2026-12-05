@@ -1,0 +1,19 @@
+.badgeRoot { position: relative; aspect-ratio: 483 / 152; width: 100%; max-width: 483px; flex-shrink: 0; user-select: none; align-self: center; }
+.thumbBox { position: absolute; left: 0; top: 0; height: 100%; width: 36%; overflow: hidden; border-radius: 16px; box-shadow: 0 4px 12px rgba(1, 29, 70, 0.14); }
+.thumbImg { width: 100%; height: 100%; object-fit: cover; }
+.bubbleBox { position: absolute; left: 39.75%; top: 0; height: 98%; width: 59.6%; }
+.bubbleSvg { width: 100%; height: 100%; pointer-events: none; }
+.avatarRow { position: absolute; left: 39.75%; top: 0; display: flex; height: 50.3%; width: 41.3%; align-items: center; justify-content: center; }
+.avatar { position: relative; margin-left: -10px; width: 32px; height: 32px; flex-shrink: 0; border-radius: 9999px; border: 2px solid var(--ph-avatar-ring); display: flex; align-items: center; justify-content: center; font-family: var(--font-plus-jakarta-sans), sans-serif; font-size: 11px; font-weight: 700; color: #ffffff; }
+.avatar:first-child { margin-left: 0; }
+.emblemBox { position: absolute; left: 40.5%; top: 55%; aspect-ratio: 1 / 1; width: 11%; }
+.emblemSvg { width: 100%; height: 100%; }
+.statReadout { position: absolute; left: 56.45%; top: 50.3%; display: flex; height: 47.7%; width: 42.9%; align-items: center; justify-content: center; gap: 8px; padding: 0 8px; }
+.statCount { white-space: nowrap; font-family: var(--font-plus-jakarta-sans), sans-serif; font-size: 18px; font-weight: 600; line-height: 1; color: #ffffff; }
+.statLabel { width: fit-content; max-width: 96px; font-family: var(--font-poppins), sans-serif; font-size: 10px; line-height: 1.2; color: #ffffff; }
+@media (min-width: 640px) {
+  .avatar { width: 40px; height: 40px; font-size: 12px; }
+  .statCount { font-size: 24px; }
+  .statLabel { max-width: 104px; font-size: 12px; }
+}
+@media (min-width: 1024px) { .badgeRoot { align-self: flex-end; } }

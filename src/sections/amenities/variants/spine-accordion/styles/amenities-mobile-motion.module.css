@@ -1,0 +1,48 @@
+/* Single responsibility: Mobile (< 1024px) slow 1.15s physical 0fr->1fr height unfold without white opacity flash. */
+
+.mBarMotion {
+  will-change: height, opacity;
+}
+
+.mBarMotion[data-state="open"] {
+  height: 0px;
+  opacity: 0;
+  border-bottom-color: transparent;
+  pointer-events: none;
+}
+
+.mExpandGrid {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.mExpandGrid[data-state="open"] {
+  grid-template-rows: 1fr;
+}
+
+.mExpandInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mCopyReveal {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+}
+
+.mExpandGrid[data-state="open"] .mCopyReveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.mPhotoReveal { opacity: 1; }
+.mKenBurns { transform: scale(1.08); }
+.mExpandGrid[data-state="open"] .mKenBurns { transform: scale(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mBarMotion { transition: height 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.55s ease; }
+  .mExpandGrid { transition: grid-template-rows 1.15s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mCopyReveal { transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mExpandGrid[data-state="open"] .mCopyReveal { transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.18s; }
+  .mKenBurns { transition: transform 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+}

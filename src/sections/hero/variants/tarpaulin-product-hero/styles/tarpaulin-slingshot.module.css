@@ -1,0 +1,34 @@
+/* Single responsibility: Slingshot CTA button layout & base styles for TarpaulinProductHero. */
+.button {
+  --droplet-color: var(--tph-droplet);
+  --pull-back-x: 140px;
+  --center-label-x: 28px;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 16px;
+  border-radius: 24px 0 24px 0;
+  background: var(--tph-cta-bg);
+  color: var(--tph-cta-fg);
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 22px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.labelTrack { display: inline-block; position: relative; will-change: transform, opacity; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.iconTrack { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; width: 32px; height: 32px; will-change: transform, opacity; }
+.dropletTail { position: absolute; right: 0; top: 0; height: 100%; width: calc(100% * 57 / 42); color: var(--droplet-color); pointer-events: none; z-index: 0; transform-origin: right center; }
+.dropletPath { will-change: d; }
+.iconCircle { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--tph-icon-fg); }
+.arrowSvg { width: 16px; height: 16px; }
+
+@media (min-width: 768px) {
+  .button { padding: 8px 24px; gap: 12px; font-size: 16px; line-height: 24px; }
+  .iconTrack { width: 36px; height: 36px; }
+}

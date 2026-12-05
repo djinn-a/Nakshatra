@@ -1,0 +1,42 @@
+.carouselOuter { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 20px; }
+.carouselBleed {
+  position: relative;
+  z-index: 2;
+  margin-left: -24px;
+  margin-right: -24px;
+  width: calc(100% + 48px);
+  overflow: hidden;
+}
+.edgeBlurLeft,
+.edgeBlurRight {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  display: none;
+  height: 709.22px;
+  width: 224px;
+  transform: translateY(-50%);
+  border-radius: 9999px;
+  background-color: var(--ind-blur-bg);
+  filter: blur(24px);
+  transition: background-color 300ms ease;
+}
+.edgeBlurLeft { left: -70px; }
+.edgeBlurRight { right: -70px; }
+.nav { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+.navBtn {
+  display: flex; width: 40px; height: 40px; align-items: center; justify-content: center;
+  border-radius: 40px; border: 1px solid var(--ind-fg); background-color: var(--ind-fg);
+  color: var(--ind-bg); cursor: pointer;
+  transition: color 200ms ease-out, background-color 200ms ease-out, opacity 200ms ease-out;
+}
+.navBtn:hover { opacity: 0.9; }
+.navBtn:disabled { background-color: var(--ind-bg); color: var(--ind-fg); cursor: not-allowed; opacity: 1; }
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) { .carouselOuter { gap: 24px; } }
+@media (min-width: 1024px) {
+  .edgeBlurLeft, .edgeBlurRight { display: block; }
+  .nav { display: none; }
+}

@@ -1,0 +1,47 @@
+/* Single responsibility: Compositor-only scale3d semi-elliptical arch rig with gentle initial ease and media settle. */
+.videoSettle {
+  transform: scale3d(1, 1, 1);
+}
+.archScaleRig {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  transform-origin: 50% calc(var(--arch-top) + var(--arch-h) * 0.48);
+}
+.archWindow {
+  position: absolute;
+  top: var(--arch-top);
+  left: 50%;
+  width: var(--arch-w);
+  height: var(--arch-h);
+  margin-left: calc(var(--arch-w) * -0.5);
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .archScaleRig {
+      will-change: transform;
+      animation: archPortalExpand linear both;
+      animation-timeline: --projects-arch-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .videoSettle {
+      will-change: transform;
+      animation: heroVideoSettle linear both;
+      animation-timeline: --projects-arch-hero;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .archScaleRig, .videoSettle { animation: none !important; transform: none !important; }
+}
+@keyframes archPortalExpand {
+  0% { transform: scale3d(1, 1, 1); }
+  10% { transform: scale3d(1.1, 1.1, 1); }
+  80%, 100% { transform: scale3d(var(--arch-expand-scale), var(--arch-expand-scale), 1); }
+}
+@keyframes heroVideoSettle {
+  0% { transform: scale3d(1.12, 1.12, 1); }
+  82%, 100% { transform: scale3d(1, 1, 1); }
+}

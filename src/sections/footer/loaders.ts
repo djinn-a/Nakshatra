@@ -1,0 +1,4 @@
+// Auto-generated per-category lazy variant loaders via `npm run sync:sources`.
+import type { AnySectionComp, VariantLoader } from "../section-variant-loaders";
+export const LOADERS: Record<string, VariantLoader> = { "canopy-silhouette-footer": () => import("./variants/canopy-silhouette-footer").then((m) => ({ default: m.CanopySilhouetteFooter as AnySectionComp })), "floating-card-media-footer": () => import("./variants/floating-card-media-footer").then((m) => ({ default: m.FloatingCardMediaFooter as AnySectionComp })), "glassmorphic-backdrop": () => import("./variants/glassmorphic-backdrop").then((m) => ({ default: m.GlassmorphicBackdropFooter as AnySectionComp })), "rounded-cta-watermark-footer": () => import("./variants/rounded-cta-watermark-footer").then((m) => ({ default: m.RoundedCtaWatermarkFooter as AnySectionComp })) };
+export const DEFAULT_KEY = "canopy-silhouette-footer";

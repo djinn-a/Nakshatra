@@ -1,0 +1,49 @@
+/* Single responsibility: Desktop 6-pill staggered radial orbit trajectories & Phase 3 static-preview lock. */
+
+.pillsLayer {
+  display: none;
+  pointer-events: none;
+  opacity: var(--pill-fade-p, 1);
+  transition: opacity 0.3s ease;
+}
+@media (min-width: 1024px) { .pillsLayer { display: block; } }
+
+.pillAnchor {
+  --edge-x: calc(var(--map-w) * 0.5 + clamp(148px, 12.5vw, 195px));
+  --mid-x: calc(var(--map-w) * 0.5 + clamp(172px, 15vw, 236px));
+  --row-y: clamp(92px, 13.5svh, 136px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 10;
+  translate: -50% -50%;
+  --p: var(--pill-p, 1);
+  opacity: clamp(0, calc(var(--p) * 5), 1);
+  transform: translate3d(calc(var(--target-x) * var(--p)), calc(var(--target-y) * var(--p)), 0) scale(calc(0.68 + 0.32 * var(--p)));
+}
+
+.leftTop { --target-x: calc(-1 * var(--edge-x)); --target-y: calc(-1 * var(--row-y)); }
+.rightTop { --target-x: var(--edge-x); --target-y: calc(-1 * var(--row-y)); }
+.leftMid { --target-x: calc(-1 * var(--mid-x)); --target-y: 0px; }
+.rightMid { --target-x: var(--mid-x); --target-y: 0px; }
+.leftBottom { --target-x: calc(-1 * var(--edge-x)); --target-y: var(--row-y); }
+.rightBottom { --target-x: var(--edge-x); --target-y: var(--row-y); }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .pillAnchor { will-change: transform, opacity; animation: emergeFromMap cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --site-map-orbit; animation-range: contain 95svh contain 175svh; }
+    .rightTop { animation-range: contain 97.8svh contain 177.8svh; }
+    .leftMid { animation-range: contain 103.4svh contain 183.4svh; }
+    .rightMid { animation-range: contain 106.2svh contain 186.2svh; }
+    .leftBottom { animation-range: contain 111.8svh contain 191.8svh; }
+    .rightBottom { animation-range: contain 114.6svh contain 194.6svh; }
+    .pillsLayer { animation: pillsFadeOnExpand cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --site-map-orbit; animation-range: contain 195svh contain 245svh; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .pillAnchor { animation: none !important; opacity: 1 !important; transform: translate3d(var(--target-x), var(--target-y), 0) scale(1) !important; } }
+:global([data-static-preview="true"]) .pillsLayer { opacity: 1 !important; animation: none !important; }
+:global([data-static-preview="true"]) .pillAnchor { opacity: 1 !important; animation: none !important; transform: translate3d(var(--target-x), var(--target-y), 0) scale(1) !important; }
+
+@keyframes emergeFromMap { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.68); } 12% { opacity: 1; transform: translate3d(calc(var(--target-x) * 0.12), calc(var(--target-y) * 0.12), 0) scale(0.73); } 100% { opacity: 1; transform: translate3d(var(--target-x), var(--target-y), 0) scale(1); } }
+@keyframes pillsFadeOnExpand { 0% { opacity: 1; } 100% { opacity: 0; pointer-events: none; } }

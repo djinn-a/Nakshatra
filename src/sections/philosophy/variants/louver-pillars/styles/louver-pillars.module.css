@@ -1,0 +1,44 @@
+/* Single responsibility: Desktop 3D Louver pillar cards, optical zoom, brass line draw & static-preview lock. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .brassLine {
+      transform-origin: var(--line-origin, top center);
+      will-change: transform;
+      animation: brass-line-draw 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain 12% contain 68%;
+    }
+    .pillarCard {
+      backface-visibility: hidden;
+      transform-origin: left center;
+      will-change: transform, opacity;
+      animation: pillar-c4-louver 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--col-start, 10%) contain var(--col-end, 72%);
+    }
+    .pillarPhoto {
+      will-change: transform;
+      animation: pillar-optical-zoom 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--col-start, 10%) contain 86%;
+    }
+  }
+}
+
+@keyframes brass-line-draw { 0% { transform: scaleY(0); } 100% { transform: scaleY(1); } }
+@keyframes pillar-optical-zoom { 0% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes pillar-c4-louver {
+  0% { opacity: 0; transform: perspective(1100px) rotateY(-48deg) translate3d(0, 28px, 0) scale(0.92); }
+  65% { opacity: 1; transform: perspective(1100px) rotateY(4deg) translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 1; transform: perspective(1100px) rotateY(0deg) translate3d(0, 0, 0) scale(1); }
+}
+
+:global([data-static-preview="true"]) .pillarCard,
+:global([data-static-preview="true"]) .pillarPhoto,
+:global([data-static-preview="true"]) .brassLine { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pillarCard, .pillarPhoto, .brassLine { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+

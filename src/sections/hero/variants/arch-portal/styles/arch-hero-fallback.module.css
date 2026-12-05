@@ -1,0 +1,40 @@
+/* Single responsibility: Pure-CSS fallback driven by --arch-p when view-timeline is unsupported. */
+.fbTrack[data-scroll-fallback="true"] {
+  height: 200svh;
+}
+@media (min-width: 768px) {
+  .fbTrack[data-scroll-fallback="true"] { height: 260svh; }
+}
+.fbTrack[data-scroll-fallback="true"] .fbSticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+}
+.fbTrack[data-scroll-fallback="true"] .fbArchRig {
+  --arch-scale-p: clamp(0, calc(var(--arch-p, 0) / 0.8), 1);
+  --arch-s: calc(1 + var(--arch-scale-p) * (var(--arch-expand-scale) - 1));
+  will-change: transform;
+  transform: scale3d(var(--arch-s), var(--arch-s), 1);
+}
+.fbTrack[data-scroll-fallback="true"] .fbVideoSettle {
+  --vid-s: calc(1.12 - clamp(0, calc(var(--arch-p, 0) / 0.82), 1) * 0.12);
+  will-change: transform;
+  transform: scale3d(var(--vid-s), var(--vid-s), 1);
+}
+.fbTrack[data-scroll-fallback="true"] .fbInsideTitle {
+  --title-s: calc(1 + clamp(0, calc(var(--arch-p, 0) / 0.4), 1) * 2.8429);
+  --title-o: calc(1 - clamp(0, calc((var(--arch-p, 0) - 0.275) / 0.125), 1));
+  will-change: transform, opacity;
+  opacity: var(--title-o);
+  transform: scale3d(var(--title-s), var(--title-s), 1);
+}
+.fbTrack[data-scroll-fallback="true"] .fbOutsideTitle {
+  will-change: opacity;
+  opacity: calc(1 - clamp(0, calc((var(--arch-p, 0) - 0.275) / 0.125), 1));
+}
+.fbTrack[data-scroll-fallback="true"] .fbVisionStage {
+  --sub-p: clamp(0, calc(var(--arch-p, 0) / 0.08), 1);
+  will-change: transform, opacity;
+  opacity: calc(1 - var(--sub-p));
+  transform: translate3d(0, calc(var(--sub-p) * 36px), 0);
+}

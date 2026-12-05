@@ -1,0 +1,42 @@
+/* Single responsibility: Elevated overlapping-image granule card geometry, shadows, and hover transitions. */
+.article { position: relative; cursor: pointer; display: flex; flex-direction: column; width: 268px; padding-top: 68px; user-select: none; }
+.cardBody {
+  background-color: var(--gg-card-bg);
+  border: 1px solid var(--gg-border);
+  border-radius: 8px;
+  box-shadow: var(--gg-card-shadow-sm);
+  padding: 0 12px 12px;
+  min-height: 194px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  flex: 1;
+  transition: box-shadow 200ms ease, background-color 300ms ease, border-color 300ms ease;
+}
+.article:hover .cardBody { box-shadow: var(--gg-card-shadow-hover); }
+.imageFrame { position: relative; width: 100%; height: 150px; margin-top: -68px; border-radius: 8px; box-shadow: var(--gg-img-shadow-sm); overflow: hidden; flex-shrink: 0; background-color: var(--gg-img-bg); }
+.cardImage { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 8px; user-select: none; pointer-events: none; }
+.textWrap { margin-top: 12px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; flex: 1; width: 100%; gap: 12px; }
+.copyBlock { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: 4px; }
+.title { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: var(--gg-fg); }
+.description { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: var(--gg-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.learnMore { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 14px; color: var(--gg-accent); text-decoration: none; transition: opacity 200ms ease; }
+.learnMore:hover { opacity: 0.85; }
+.learnMore::after { position: absolute; inset: 0; z-index: 10; content: ""; cursor: pointer; }
+.arrowIcon { width: 16px; height: 16px; flex-shrink: 0; transition: transform 200ms ease; }
+.article:hover .arrowIcon { transform: translateX(4px); }
+
+@media (min-width: 768px) {
+  .learnMore { font-size: 14px; line-height: 20px; }
+  .arrowIcon { width: 20px; height: 20px; }
+}
+@media (min-width: 1024px) {
+  .article { width: 100%; max-width: 408px; padding-top: 102px; }
+  .cardBody { box-shadow: var(--gg-card-shadow-lg); padding: 0 20px 20px; min-height: 318px; }
+  .imageFrame { height: 229px; margin-top: -102px; box-shadow: var(--gg-img-shadow-lg); }
+  .textWrap { margin-top: 16px; gap: 20px; }
+  .copyBlock { gap: 8px; }
+  .title { font-size: 20px; line-height: 28px; }
+  .description { font-size: 14px; line-height: 20px; display: block; -webkit-line-clamp: unset; overflow: visible; }
+}

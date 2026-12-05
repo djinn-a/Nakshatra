@@ -1,0 +1,35 @@
+/* Single responsibility: Mobile and tablet (< 1024px) sticky 3D stage and reduced-motion fallbacks. */
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .mTrack { position: relative; height: 560vh; height: 560svh; }
+  .mStage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; contain: paint; padding-block: 5.5rem 1.25rem; }
+  .mImageStack { margin-bottom: 1rem; }
+  .mImageStack [data-phil-img-index] { will-change: auto; }
+  .mCylinderMask {
+    position: relative; height: 13.5rem; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  }
+  .mCylinderViewport { position: relative; height: 100%; perspective: 760px; perspective-origin: 50% 50%; }
+  .mCylinderWheel { position: relative; height: 100%; transform-style: preserve-3d; }
+  .mCylinderItem { position: absolute; top: 50%; inset-inline: 0 0.75rem; margin-top: 0; transform-origin: 50% 50%; backface-visibility: hidden; will-change: auto; }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .mImageStack { margin-bottom: 0.75rem; }
+}
+@media (max-width: 639px) {
+  .mCylinderItem > div:first-of-type { display: none; }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .mTrack { height: auto; }
+  .mStage { position: relative; top: auto; height: auto; min-height: 100svh; overflow: visible; contain: none; padding-block: 5rem 1.5rem; }
+  .mImageStack { margin-bottom: 1rem; }
+  .mImageStack [data-phil-img-index]:not(:first-child) { display: none; }
+  .mImageStack [data-phil-img-index]:first-child { transform: none !important; opacity: 1 !important; filter: none !important; }
+  .mCylinderMask { height: auto; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .mCylinderViewport { height: auto; perspective: none; }
+  .mCylinderWheel { height: auto; transform-style: flat; }
+  .mCylinderItem { position: relative; top: auto; inset-inline: auto; margin: 0; transform: none !important; opacity: 1 !important; filter: none !important; z-index: auto; }
+}

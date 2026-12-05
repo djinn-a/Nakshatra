@@ -1,0 +1,16 @@
+.drawerWrap { position: absolute; top: 100%; left: 0; right: 0; overflow: hidden; pointer-events: none; z-index: 45; }
+.drawer { background: linear-gradient(56deg, var(--ns-accent) 0%, color-mix(in srgb, var(--ns-accent) 42%, #050811) 42%, #050811 72%); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35); transform: translateY(-100%); opacity: 0; visibility: hidden; pointer-events: none; transition: transform 300ms ease, opacity 300ms ease, visibility 300ms ease; }
+.drawerOpen { transform: translateY(0); opacity: 1; visibility: visible; pointer-events: auto; }
+.drawerInner { padding: 24px 24px 40px; display: flex; flex-direction: column; }
+.rowBorder { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+.accBtn, .mobileLink { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 16px 0; color: #ffffff; font-size: 18px; font-weight: 500; background: transparent; border: 0; text-decoration: none; cursor: pointer; text-align: left; }
+.chev { width: 16px; height: 16px; transition: transform 200ms ease; }
+.chevOpen { transform: rotate(180deg); }
+.accBody { max-height: 0; opacity: 0; visibility: hidden; overflow: hidden; transition: max-height 300ms ease, opacity 300ms ease; }
+.accBodyOpen { max-height: 480px; opacity: 1; visibility: visible; margin-bottom: 16px; }
+.subList, .linkList { list-style: none; margin: 0; padding: 0; }
+.subList { display: flex; flex-direction: column; gap: 14px; padding: 8px 0 0 16px; }
+.subLink { color: rgba(255, 255, 255, 0.9); font-size: 16px; font-weight: 500; text-decoration: none; }
+.exploreMobile { display: inline-flex; align-items: center; gap: 8px; color: #ffffff; font-weight: 700; font-size: 16px; margin-top: 8px; text-decoration: none; }
+.ctaWrap { padding-top: 32px; display: flex; justify-content: center; }
+@media (min-width: 1024px) { .drawerWrap { display: none; } }

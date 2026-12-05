@@ -1,0 +1,4 @@
+// Auto-generated per-category lazy variant loaders via `npm run sync:sources`.
+import type { AnySectionComp, VariantLoader } from "../section-variant-loaders";
+export const LOADERS: Record<string, VariantLoader> = { "careers-bento-cta": () => import("./variants/careers-bento-cta").then((m) => ({ default: m.CareersBentoCta as AnySectionComp })), "expert-glass-banner": () => import("./variants/expert-glass-banner").then((m) => ({ default: m.ExpertGlassBannerCta as AnySectionComp })), "get-started-banner": () => import("./variants/get-started-banner").then((m) => ({ default: m.GetStartedBanner as AnySectionComp })), "pipe-get-started": () => import("./variants/pipe-get-started").then((m) => ({ default: m.PipeGetStartedCta as AnySectionComp })), "product-get-started": () => import("./variants/product-get-started").then((m) => ({ default: m.ProductGetStartedCta as AnySectionComp })) };
+export const DEFAULT_KEY = "careers-bento-cta";

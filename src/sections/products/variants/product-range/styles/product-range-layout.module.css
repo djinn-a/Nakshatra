@@ -1,0 +1,46 @@
+/* Product Range section layout, header & responsive desktop grid */
+.section {
+  width: 100%;
+  padding-top: 32px;
+  padding-bottom: 64px;
+  background-color: var(--pr-bg);
+  color: var(--pr-fg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.container { width: 100%; max-width: 1440px; margin-inline: auto; }
+.headerPad { padding-inline: 16px; }
+.header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; gap: 16px; }
+.titleGroup { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 56rem; width: 100%; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding-block: 4px; border-radius: 32px; }
+.eyebrowLine { width: 25px; height: 1px; background-color: var(--pr-fg); opacity: 0.65; flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--pr-fg); user-select: none; }
+
+.heading { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 20px; line-height: 28px; color: var(--pr-fg); }
+.descMobile { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 16px; line-height: 24px; color: var(--pr-muted); max-width: 24rem; }
+.descDesktop { display: none; margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 18px; line-height: 30px; color: var(--pr-muted); max-width: 42rem; }
+
+.desktopGrid { display: none; }
+.mobileCarousel { display: block; width: 100%; }
+
+@media (min-width: 768px) {
+  .eyebrow { padding-block: 8px; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+}
+
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .headerPad { padding-inline: 0; }
+  .header { margin-bottom: 60px; gap: 20px; }
+  .titleGroup { gap: 16px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .descMobile { display: none; }
+  .descDesktop { display: block; }
+  .desktopGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 16px; justify-items: stretch; }
+  .mobileCarousel { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .desktopGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

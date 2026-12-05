@@ -1,0 +1,49 @@
+/* Single responsibility: Capability card sizing, checkerboard themes, and typography. */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  min-height: 11rem;
+  border-radius: 0.5rem;
+  padding: 1rem 1rem 3.25rem;
+  overflow: hidden;
+  color: var(--cap-fg);
+}
+.mobileBlue { background-color: var(--cap-primary); }
+.mobileDark { background-color: var(--cap-dark); }
+.top { display: flex; flex-direction: column; gap: 0.5rem; }
+.titleRow { display: flex; align-items: center; gap: 0.5rem; }
+.iconWrap { width: 0.875rem; height: 0.875rem; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; }
+.icon { width: 100%; height: 100%; }
+.title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.571; color: var(--cap-fg); overflow-wrap: break-word; hyphens: auto; }
+
+.desc {
+  margin: 0;
+  padding-right: 0.5rem;
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--cap-fg);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 480px) {
+  .card { min-height: 14rem; padding: 1.5rem 1.5rem 3.75rem; }
+  .top { gap: 1rem; }
+  .titleRow { gap: 0.75rem; }
+}
+
+@media (min-width: 1024px) {
+  .card { min-height: 18rem; padding: 2rem 2rem 4.5rem; }
+  .desktopBlue { background-color: var(--cap-primary); }
+  .desktopDark { background-color: var(--cap-dark); }
+  .iconWrap { width: 2rem; height: 2rem; }
+  .title { font-size: 24px; font-weight: 600; line-height: 1.333; }
+  .desc { font-size: 16px; }
+}

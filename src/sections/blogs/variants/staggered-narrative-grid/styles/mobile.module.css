@@ -1,0 +1,16 @@
+@media (max-width: 767px) {
+  .section { gap: calc(var(--m) * 32); padding: calc(var(--m) * 40) calc(var(--m) * 16); }
+  .head { flex-direction: column; align-items: center; gap: calc(var(--m) * 16); text-align: center; }
+  .titleMain, .title em { font-size: calc(var(--m) * 26); line-height: calc(var(--m) * 32); }
+  .side { flex-direction: column; align-items: center; gap: calc(var(--m) * 16); width: 100%; }
+  .side p { font-size: calc(var(--m) * 15); }
+  .grid { display: flex; gap: calc(var(--m) * 14); width: 100%; }
+  .column { display: flex; flex: 1 1 0; min-width: 0; flex-direction: column; gap: calc(var(--m) * 24); }
+  .cell { width: 100%; order: 0 !important; }
+  .card { gap: calc(var(--m) * 10); }
+  .media { height: calc(var(--m) * 168); border-radius: calc(var(--m) * 8); }
+  .card[data-tall="true"] .media { height: calc(var(--m) * 226); }
+  .copy h3 { font-size: calc(var(--m) * 16); line-height: calc(var(--m) * 22); }
+  .copy p { font-size: calc(var(--m) * 12); line-height: 1.5; }
+  .more { font-size: calc(var(--m) * 13); }
+}

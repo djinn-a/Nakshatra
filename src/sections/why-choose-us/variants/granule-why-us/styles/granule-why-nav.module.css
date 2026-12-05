@@ -1,0 +1,20 @@
+/* Single responsibility: Mobile-only circular carousel arrow buttons for GranuleWhyUs. */
+.navRow { display: flex; width: 100%; align-items: center; justify-content: space-between; }
+.navBtn {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  border: 1px solid var(--gwu-nav-bg);
+  background-color: var(--gwu-nav-bg);
+  color: var(--gwu-nav-fg);
+  cursor: pointer;
+  transition: opacity 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+.navBtn:hover:not(:disabled) { opacity: 0.9; }
+.navBtn:disabled { background-color: var(--gwu-bg); color: var(--gwu-nav-bg); cursor: not-allowed; opacity: 0.5; }
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) { .navRow { display: none; } }

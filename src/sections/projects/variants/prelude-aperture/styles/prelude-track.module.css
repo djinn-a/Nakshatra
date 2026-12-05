@@ -1,0 +1,22 @@
+/* Single responsibility: --ns-pf scroll track, sticky stage, bridge wrap, and 100svh Compose Mode parity. */
+.root { position: relative; }
+.track { position: relative; }
+.stage { position: relative; min-height: 100svh; overflow: clip; }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.bridgeWrap { display: none; }
+.apertureCard { will-change: transform, opacity; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track { height: var(--pf-len, 290svh); view-timeline: --ns-pf block; }
+    .stage { position: sticky; top: 0; height: 100svh; overflow: clip; contain: paint; }
+    .stage a, .stage button { pointer-events: auto; }
+    .bridgeWrap { display: block; position: absolute; inset: 0; z-index: 40; pointer-events: none; }
+    .bridge { position: sticky; top: 0; height: 100svh; }
+  }
+}
+
+:global([data-static-preview="true"]) .track { height: 100svh !important; view-timeline: none !important; }
+:global([data-static-preview="true"]) .stage { position: relative !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .bridgeWrap { display: none !important; }
+:global([data-static-preview="true"]) .apertureCard { top: 34svh !important; height: 42svh !important; }

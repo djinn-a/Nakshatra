@@ -1,0 +1,31 @@
+.shell { position: relative; width: 100%; height: 84px; z-index: 60; font-family: var(--ns-font-body); }
+.header {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  top: max(0.75rem, calc(env(safe-area-inset-top, 0px) + 0.35rem));
+  z-index: 70; width: var(--sm-width, calc(100% - 32px)); max-width: calc(100vw - 32px);
+  border-radius: var(--sm-radius, 999px);
+  padding: var(--sm-pad-y, 10px) var(--sm-pad-x, 20px);
+  background: color-mix(in srgb, var(--ns-card) var(--sm-bg-pct, 88%), transparent);
+  border: 1px solid color-mix(in srgb, var(--ns-border) var(--sm-border-pct, 90%), transparent);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, var(--sm-shadow-a, 0.1));
+  backdrop-filter: blur(var(--sm-blur, 12px)); -webkit-backdrop-filter: blur(var(--sm-blur, 12px));
+  color: var(--ns-fg); transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+}
+.header[data-open="true"] {
+  background: var(--ns-card); border-color: var(--ns-border); box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.nav { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 16px; }
+.logoLink { display: inline-flex; align-items: center; min-height: 44px; min-width: 56px; text-decoration: none; }
+.logoImg { height: 34px; width: auto; object-fit: contain; display: block; }
+.desktopGroup { display: none; flex: 1; align-items: center; }
+.leftSpacer { flex: 1; }
+.rightSpacer { flex-grow: var(--sm-right-grow, 0); flex-basis: var(--sm-right-gap, 32px); flex-shrink: 0; }
+.links { display: flex; align-items: center; gap: 32px; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.link { color: var(--ns-fg); text-decoration: none; white-space: nowrap; transition: color 250ms ease; }
+.link:hover, .link:focus-visible { color: var(--ns-accent); }
+@media (min-width: 640px) { .logoImg { height: 40px; } }
+@media (min-width: 768px) { .logoImg { height: 44px; } }
+@media (min-width: 1024px) { .header { top: 8px; } }
+@media (min-width: 1280px) { .desktopGroup { display: flex; } .logoImg { height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .header, .link { transition: none; } }

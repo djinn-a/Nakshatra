@@ -1,0 +1,42 @@
+/* Single responsibility: Responsive certification seal badge geometry & typography. */
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 156px;
+  min-height: 104px;
+  padding: 14px 12px;
+  border-radius: 16px;
+  background: var(--cb-badge-bg);
+  border: 1px solid var(--cb-border);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  transition: transform 250ms ease, border-color 250ms ease;
+}
+
+.badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--cb-accent);
+}
+
+.seal { width: 32px; height: 32px; color: var(--cb-accent); flex-shrink: 0; }
+.code { font-size: 15px; font-weight: 800; letter-spacing: 0.04em; color: var(--cb-fg); line-height: 1.15; }
+.sublabel { font-size: 11px; font-weight: 500; color: var(--cb-muted); line-height: 1.25; }
+
+@media (min-width: 1024px) {
+  .badge {
+    width: var(--cb-desktop-w, 160px);
+    max-width: none;
+    min-height: 132px;
+    padding: 18px 16px;
+    gap: 8px;
+  }
+  .seal { width: 40px; height: 40px; }
+  .code { font-size: 18px; }
+  .sublabel { font-size: 12px; }
+}

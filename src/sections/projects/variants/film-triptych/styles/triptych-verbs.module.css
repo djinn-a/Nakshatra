@@ -1,0 +1,37 @@
+/* Single responsibility: Desktop vertical verb strip positioning, scroll keyframes & static preview geometry. */
+
+.verb { display: none; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .verb { display: block; position: absolute; top: 50%; left: 0; will-change: transform, opacity; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --triptych-film; animation-range: contain 0% contain 100%; }
+    .v1 { animation-name: triV1; }
+    .v2 { animation-name: triV2; }
+    .v3 { animation-name: triV3; }
+  }
+}
+
+:global([data-static-preview="true"]) .verb { display: block !important; position: absolute; top: 66%; animation: none !important; opacity: 1 !important; }
+:global([data-static-preview="true"]) .v1 { left: 19.33%; transform: translate(-50%, -50%) !important; }
+:global([data-static-preview="true"]) .v2 { left: 52%; transform: translate(-50%, -50%) !important; }
+:global([data-static-preview="true"]) .v3 { left: 82.67%; transform: translate(-50%, -50%) !important; }
+
+@keyframes triV1 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(19.33cqi - 50%), calc((var(--tri-top) - 6svh) / 2 - 50%), 0) scale(1.55); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  18%, 40% { opacity: 0; transform: translate3d(calc(19.33cqi - 50%), 0svh, 0) scale(1); }
+  41% { opacity: 0; transform: translate3d(calc(3cqi - 50%), -50%, 0) scale(1); }
+  53%, 100% { opacity: 1; transform: translate3d(calc(3cqi - 50%), -50%, 0) scale(1); }
+}
+@keyframes triV2 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(52cqi - 50%), calc((var(--tri-top) - 6svh) / 2 - 50%), 0) scale(1.55); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { opacity: 1; transform: translate3d(calc(91cqi - 50%), -50%, 0) scale(1); }
+  48%, 71% { opacity: 0; transform: translate3d(calc(91cqi - 50%), -50%, 0) scale(1); }
+  72% { opacity: 0; transform: translate3d(calc(9cqi - 50%), -50%, 0) scale(1); }
+  84%, 100% { opacity: 1; transform: translate3d(calc(9cqi - 50%), -50%, 0) scale(1); }
+}
+@keyframes triV3 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(82.67cqi - 50%), calc((var(--tri-top) - 6svh) / 2 - 50%), 0) scale(1.55); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 71% { opacity: 1; transform: translate3d(calc(97cqi - 50%), -50%, 0) scale(1); }
+  79% { opacity: 0; transform: translate3d(calc(97cqi - 50%), -50%, 0) scale(1); }
+  84%, 100% { opacity: 1; transform: translate3d(calc(56cqi - 50%), -50%, 0) scale(1); }
+}

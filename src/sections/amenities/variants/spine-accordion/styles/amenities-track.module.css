@@ -1,0 +1,48 @@
+/* Single responsibility: Responsive track layout (Mobile auto-height / Desktop 200svh sticky runway / 100svh static preview). */
+
+.amenitiesTrack {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background-color: var(--ea-bg, #f5f2ea);
+  transition: background-color 300ms ease;
+}
+
+.stickyStage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  overflow: clip;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+@media (min-width: 1024px) {
+  .amenitiesTrack {
+    height: 200svh;
+  }
+
+  .stickyStage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding: 24px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .amenitiesTrack { height: auto; }
+  .stickyStage { position: relative; height: auto; padding: 56px 0; }
+}
+
+:global([data-static-preview="true"]) .amenitiesTrack {
+  height: 100svh !important;
+}
+
+:global([data-static-preview="true"]) .stickyStage {
+  position: relative !important;
+  height: 100svh !important;
+  padding: 24px 0;
+}

@@ -1,0 +1,47 @@
+/* Single responsibility: Expandable frosted glass portrait card styles. */
+.card {
+  position: relative; flex-shrink: 0; scroll-snap-align: start;
+  border-radius: 1.5rem; overflow: hidden; cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.12), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+.image {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transform: scale(1); transition: transform 700ms ease;
+}
+.imageExpanded { transform: scale(1.05); }
+
+.glassPanel {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+  background: var(--tc-glass-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 1rem; padding: 1rem;
+  border: 1px solid var(--tc-glass-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.name { font-size: 16px; font-weight: 400; line-height: 1.4; color: var(--tc-ink); margin: 0 0 0.25rem; }
+.role { font-size: 10px; font-weight: 600; line-height: 1.5; color: var(--tc-primary); margin: 0; }
+
+.descGrid {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows 500ms ease-out;
+}
+.descGridExpanded { grid-template-rows: 1fr; }
+.descInner { overflow: hidden; }
+.descText {
+  font-size: 14px; font-weight: 500; line-height: 1.625; color: var(--tc-ink-muted);
+  margin: 0; padding-top: 0.75rem; opacity: 0;
+  transition: opacity 500ms ease 100ms;
+}
+.descTextExpanded { opacity: 1; }
+
+@media (min-width: 480px) {
+  .name { font-size: 24px; font-weight: 600; line-height: 1.333; }
+  .role { font-size: 12px; }
+}
+@media (min-width: 768px) {
+  .glassPanel { padding: 1.5rem; }
+  .descGrid { transition-duration: 700ms; }
+  .descText { transition-duration: 700ms; }
+}

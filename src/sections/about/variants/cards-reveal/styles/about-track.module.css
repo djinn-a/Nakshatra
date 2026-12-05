@@ -1,0 +1,38 @@
+/* Single responsibility: Scroll timeline (--cards), sticky stage, layout vars, and 100svh Compose Mode parity. */
+.cardsTrack {
+  --gap: 24px;
+  --stage-max-w: 1160px;
+  --stage-pad-x: clamp(64px, 7vw, 120px);
+  --stage-inner-w: min(calc(100vw - (2 * var(--stage-pad-x))), var(--stage-max-w));
+  --center-shift-x: calc(461.6px - (var(--stage-inner-w) / 2));
+  --pill-stage-center-x: calc((var(--stage-inner-w) / 2) - 80% - 24px);
+  --content-start-x: var(--center-shift-x);
+  --content-end-x: var(--center-shift-x);
+  --heading-start-y: 13svh;
+  --heading-end-y: 73px;
+  --cards-end-y: 105px;
+  --pill-start-x: 0px;
+  --pill-start-y: 4.8svh;
+  --pill-end-x: var(--pill-stage-center-x);
+  --pill-end-y: 0px;
+}
+
+@media (min-width: 1024px) {
+  .stageInner { width: var(--stage-inner-w); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cardsTrack {
+      position: relative;
+      height: var(--track-length, 480svh);
+      view-timeline-name: --cards;
+      view-timeline-axis: block;
+    }
+    .cardsStage { position: sticky; top: 0; min-height: 100svh; overflow-x: clip; }
+  }
+}
+
+:global([data-static-preview="true"]) .cardsTrack { height: auto !important; min-height: 100svh !important; view-timeline-name: none !important; }
+:global([data-static-preview="true"]) .cardsStage { position: relative !important; min-height: 100svh !important; padding-block: 3.5rem !important; }
+:global([data-static-preview="true"]) .stageInner { flex-direction: column !important; align-items: center !important; gap: 1.5rem !important; }

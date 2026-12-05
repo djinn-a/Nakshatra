@@ -1,0 +1,40 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--ig-accent) 22%, var(--ig-border));
+  background: linear-gradient(102deg, color-mix(in srgb, var(--ig-accent) 16%, transparent) 0%, color-mix(in srgb, var(--ig-accent) 10%, transparent) 28%, transparent 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform 220ms ease, border-color 220ms ease;
+}
+.card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ig-accent) 45%, var(--ig-border)); }
+.body { display: flex; flex-direction: column; gap: 10px; height: 100%; }
+.icon { width: 24px; height: 24px; color: var(--ig-accent); flex-shrink: 0; }
+.title { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35; color: var(--ig-fg); }
+.desc { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--ig-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.cta { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; width: fit-content; color: var(--ig-accent); font-size: 12px; font-weight: 600; line-height: 1.5; text-decoration: none; overflow: hidden; }
+.ctaInner { display: inline-flex; align-items: center; }
+.textAnim { position: relative; display: inline-flex; align-items: center; white-space: nowrap; }
+.arrowRight { position: relative; display: inline-flex; margin-left: 6px; }
+.arrowLeft { position: absolute; right: 100%; margin-right: 6px; top: 0; bottom: 0; display: flex; align-items: center; opacity: 0; }
+.arrowSvg { width: 14px; height: 14px; stroke-width: 2.5; }
+.cta:hover .arrowRight { animation: igFlyOut 1s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.cta:hover .arrowLeft { animation: igFlyIn 1s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.cta:hover .textAnim { animation: igShift 1s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+@keyframes igShift { 0% { transform: translateX(0); } 40%, 100% { transform: translateX(14px); } }
+@keyframes igFlyOut { 0% { transform: translateX(0); opacity: 1; } 40%, 100% { transform: translateX(30px); opacity: 0; } }
+@keyframes igFlyIn { 0%, 25% { transform: translateX(-30px); opacity: 0; } 60%, 100% { transform: translateX(0); opacity: 1; } }
+@media (min-width: 768px) {
+  .card { padding: 32px; }
+  .body { gap: 12px; }
+  .icon { width: 40px; height: 40px; }
+  .title { font-size: 24px; font-weight: 600; line-height: 32px; }
+  .desc { font-size: 16px; line-height: 24px; }
+  .cta { font-size: 14px; line-height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover { transform: none; }
+  .cta:hover .arrowRight, .cta:hover .arrowLeft, .cta:hover .textAnim { animation: none; }
+}

@@ -1,0 +1,37 @@
+/* Single responsibility: Floating Discuss Requirements glassmorphic card layout and link hover nudge. */
+.card {
+  width: 160px; display: inline-flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  background: var(--gs-glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px; border: 1px solid var(--gs-glass-border);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.22);
+  padding: 8px 8px 12px; user-select: none;
+}
+.thumb { width: 144px; height: 96px; flex-shrink: 0; overflow: hidden; border-radius: 12px; }
+.thumbImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.body { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.copy { align-self: stretch; display: flex; flex-direction: column; gap: 4px; }
+.title {
+  margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700; font-size: 16px; line-height: 24px; color: var(--gs-glass-fg);
+}
+.desc {
+  margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 400; font-size: 10px; line-height: 16px; color: var(--gs-glass-fg); opacity: 0.8;
+}
+.link {
+  align-self: stretch; display: inline-flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600;
+  font-size: 10px; line-height: 16px; color: var(--gs-glass-fg); text-decoration: none;
+  transition: color 200ms ease;
+}
+.link:hover { color: var(--gs-accent); }
+.linkArrow { display: inline-flex; flex-shrink: 0; transition: transform 200ms ease; }
+.link:hover .linkArrow { transform: translate(2px, -2px); }
+@media (min-width: 640px) {
+  .card { width: auto; flex-direction: row; align-items: center; border-radius: 24px; padding: 12px 20px 12px 12px; gap: 16px; }
+  .body { width: 176px; gap: 12px; }
+  .title { font-size: 20px; line-height: 26px; }
+  .desc { font-size: 10px; line-height: 15px; }
+  .link { justify-content: flex-start; gap: 4px; font-size: 14px; line-height: 20px; }
+  .linkArrow { display: none; }
+}

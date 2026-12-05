@@ -1,0 +1,44 @@
+/* Single responsibility: TarpaulinProductHero section shell & responsive row layout. */
+.section {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--tph-shell-bg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.desktopBgWrap {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  user-select: none;
+}
+
+.desktopBgSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.container {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  display: flex;
+  min-height: 0;
+  width: 100%;
+  max-width: 1280px;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+@media (min-width: 1024px) {
+  .section { height: 100svh; min-height: 680px; max-height: 820px; }
+  .desktopBgWrap { display: block; }
+  .container { height: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px; padding: 0 32px; }
+}

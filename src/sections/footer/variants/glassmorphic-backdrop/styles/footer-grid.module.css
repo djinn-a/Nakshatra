@@ -1,0 +1,42 @@
+.layout {
+  width: 100%; display: grid; grid-template-columns: minmax(0, 1fr);
+  gap: 28px; align-items: start;
+  grid-template-areas: "brand" "subscribe" "company" "location" "hours" "socials" "copyright";
+}
+
+.areaBrand { grid-area: brand; min-width: 0; }
+.areaSocials { grid-area: socials; min-width: 0; }
+.areaHours { grid-area: hours; min-width: 0; }
+.areaCompany { grid-area: company; min-width: 0; }
+.areaLocation { grid-area: location; min-width: 0; }
+.areaSubscribe { grid-area: subscribe; min-width: 0; width: 100%; }
+.areaCopyright { grid-area: copyright; min-width: 0; width: 100%; }
+
+@media (min-width: 768px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px 40px;
+    grid-template-areas:
+      "brand hours"
+      "company location"
+      "socials socials"
+      "subscribe subscribe"
+      "copyright copyright";
+  }
+}
+
+@media (min-width: 1280px) {
+  .layout {
+    grid-template-columns: 295px minmax(220px, 247px) minmax(122px, 148px) minmax(260px, 293px);
+    justify-content: space-between;
+    gap: 24px 32px;
+    grid-template-areas:
+      "brand hours company location"
+      "socials hours company location"
+      "subscribe subscribe subscribe subscribe"
+      "copyright copyright copyright copyright";
+  }
+  .areaSubscribe { justify-self: end; max-width: 512px; margin-top: 16px; }
+}
+
+@media (min-width: 1440px) { .layout { column-gap: 56px; } }

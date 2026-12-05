@@ -1,0 +1,4 @@
+// Auto-generated per-category lazy variant loaders via `npm run sync:sources`.
+import type { AnySectionComp, VariantLoader } from "../section-variant-loaders";
+export const LOADERS: Record<string, VariantLoader> = { "inquiry-process-split": () => import("./variants/inquiry-process-split").then((m) => ({ default: m.InquiryProcessSplitContact as AnySectionComp })), "split-pebble-form": () => import("./variants/split-pebble-form").then((m) => ({ default: m.SplitPebbleContact as AnySectionComp })), "standalone-form": () => import("./variants/standalone-form").then((m) => ({ default: m.StandaloneFormContact as AnySectionComp })), "video-contact": () => import("./variants/video-contact").then((m) => ({ default: m.VideoContactSection as AnySectionComp })), "visit-cards": () => import("./variants/visit-cards").then((m) => ({ default: m.VisitCardsContact as AnySectionComp })) };
+export const DEFAULT_KEY = "inquiry-process-split";

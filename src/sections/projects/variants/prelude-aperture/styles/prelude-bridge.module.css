@@ -1,0 +1,44 @@
+/* Single responsibility: Cross-section ghost match-cut animation & linked outgoing card hide on --ns-pf. */
+.root { position: relative; }
+.ghost { display: none; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ghost {
+      display: block;
+      position: absolute;
+      left: 50%;
+      top: var(--ap-top);
+      width: var(--ap-w);
+      height: var(--ap-h);
+      margin-left: calc(var(--ap-w) / -2);
+      overflow: hidden;
+      border-radius: 18px;
+      opacity: 0;
+      transform-origin: center center;
+    }
+    .root[data-bridge-active="true"] .ghost {
+      animation-name: paShow, paMatch, paShow;
+      animation-duration: auto, auto, auto;
+      animation-timing-function: linear, cubic-bezier(0.5, 0, 0.18, 1), linear;
+      animation-fill-mode: both, both, forwards;
+      animation-direction: normal, normal, reverse;
+      animation-timeline: --ns-pf;
+      animation-range: entry 0% entry 0.4%, entry 0% entry 100%, var(--ghost-out, contain 4% contain 10%);
+    }
+    :global(main):has(.root[data-bridge-active="true"]) :global([data-bridge-linked="true"] [data-bridge-out="card"]) {
+      animation: paGone linear both;
+      animation-timeline: --ns-pf;
+      animation-range: entry 0% entry 0.4%;
+    }
+  }
+}
+
+:global([data-static-preview="true"]) .ghost { display: none !important; }
+
+@keyframes paGone { from { opacity: 1; } to { opacity: 0; } }
+@keyframes paShow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes paMatch {
+  from { transform: translate3d(var(--m-dx, 0px), var(--m-dy, 0px), 0) scale(var(--m-k, 1)); border-radius: calc(26px / var(--m-k, 1)); }
+  to { transform: translate3d(0, 0, 0) scale(1); border-radius: 18px; }
+}

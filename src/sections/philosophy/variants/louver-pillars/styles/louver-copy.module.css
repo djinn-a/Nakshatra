@@ -1,0 +1,42 @@
+/* Single responsibility: Pure-CSS word-by-word scroll illumination, heading rise & static-preview safety. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .wordBase {
+      will-change: opacity;
+      animation: word-dim-out 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--w-start, 2%) contain var(--w-end, 28%);
+    }
+    .wordActive {
+      opacity: 0;
+      will-change: opacity;
+      animation: word-light-in 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--w-start, 2%) contain var(--w-end, 28%);
+    }
+    .headingCinema {
+      will-change: transform, opacity;
+      animation: heading-rise 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: entry 30% contain 22%;
+    }
+  }
+}
+
+@keyframes word-light-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes word-dim-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes heading-rise {
+  0% { opacity: 0; transform: translate3d(0, 24px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+:global([data-static-preview="true"]) .wordBase { opacity: 0 !important; animation: none !important; }
+:global([data-static-preview="true"]) .wordActive,
+:global([data-static-preview="true"]) .headingCinema { opacity: 1 !important; animation: none !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wordBase { opacity: 0 !important; animation: none !important; }
+  .wordActive, .headingCinema { opacity: 1 !important; animation: none !important; transform: none !important; }
+}
+

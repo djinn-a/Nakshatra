@@ -1,0 +1,41 @@
+/* Single responsibility: Responsive breadcrumb, headings & paragraph typography. */
+.header { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.breadcrumbNav { display: inline-flex; align-items: center; max-width: 100%; overflow: hidden; white-space: nowrap; }
+.breadcrumbList { display: flex; align-items: center; flex-wrap: nowrap; gap: 4px; text-transform: uppercase; list-style: none; padding: 0; margin: 0; max-width: 100%; white-space: nowrap; }
+.breadcrumbItem { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+.breadcrumbCurrent { min-width: 0; flex-shrink: 1; overflow: hidden; text-overflow: ellipsis; }
+.breadcrumbText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; white-space: nowrap; }
+.breadcrumbLink { color: var(--bda-primary-txt, #011d46); text-decoration: none; transition: color 200ms ease; }
+.breadcrumbLink:hover { color: var(--bda-accent, #004aad); }
+.breadcrumbCurrentText { color: var(--bda-accent, #004aad); overflow: hidden; text-overflow: ellipsis; }
+.breadcrumbDefaultText { color: var(--bda-primary-txt, #011d46); }
+.breadcrumbSep { user-select: none; font-weight: 700; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--bda-separator, #000000); }
+
+.title, .topicHeading {
+  margin: 0;
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--bda-primary-txt, #011d46);
+}
+.topicHeading { width: 100%; }
+.subheading { margin: 0; width: 100%; text-align: justify; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: var(--bda-primary-txt, #011d46); }
+.bodyText { margin: 0; width: 100%; text-align: justify; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 14px; line-height: 22px; color: var(--bda-secondary-txt, #5e676d); }
+.tonePrimary { color: var(--bda-primary-txt, #011d46); }
+.toneSecondary { color: var(--bda-secondary-txt, #5e676d); }
+.bold { font-weight: 700; }
+.normal { font-weight: 400; }
+
+@media (min-width: 768px) {
+  .header { gap: 16px; }
+  .breadcrumbText, .breadcrumbSep { font-size: 16px; line-height: 16px; }
+  .title { font-size: 40px; line-height: 54px; }
+  .topicHeading { padding-top: 16px; font-size: 32px; line-height: 40px; }
+  .subheading { font-size: 20px; line-height: 28px; }
+  .bodyText { font-size: 18px; line-height: 30px; }
+}
+
+@media (min-width: 1024px) {
+  .title { font-size: 48px; line-height: 68px; }
+}

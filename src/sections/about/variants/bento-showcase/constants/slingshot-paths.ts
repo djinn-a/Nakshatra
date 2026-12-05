@@ -1,0 +1,11 @@
+// Single responsibility: Timing constants and SVG SMIL morph paths for the Slingshot CTA button.
+
+export const SEQUENCE_DURATION_MS = 1450;
+export const ANIMATION_RESET_BUFFER_MS = 150;
+export const LINK_NAVIGATION_DELAY_MS = 150;
+
+export const CIRCLE_PATH =
+  "M57 21C57 32.598 47.598 42 36 42C24.402 42 15 32.598 15 21C15 9.40202 24.402 0 36 0C47.598 0 57 9.40202 57 21Z";
+
+export const DROPLET_PATH =
+  "M57 21C57 32.598 47.598 42 36 42C24.402 42 0 32.598 0 21C0 9.40202 24.402 0 36 0C47.598 0 57 9.40202 57 21Z";

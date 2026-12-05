@@ -1,0 +1,36 @@
+.container {
+  --u: calc(clamp(768px, 100vw, 1920px) / 1440);
+  --m: calc(clamp(320px, 100vw, 767px) / 390);
+  width: 100%;
+  height: calc(var(--u) * 820);
+  display: flex;
+  overflow: hidden;
+  background: var(--ns-bg);
+  font-family: var(--ns-font-body);
+}
+.tab {
+  position: relative;
+  flex: 1 1 0;
+  height: 100%;
+  cursor: pointer;
+  overflow: hidden;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  transition: flex 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.tab:last-child { border-right: 0; }
+.tab[data-active="true"] { flex: 4.2 1 0; cursor: default; }
+.bgImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+.tab[data-active="true"] .bgImg { transform: scale(1.03); }
+.overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10, 10, 18, 0.82) 0%, rgba(10, 10, 18, 0.36) 55%, rgba(10, 10, 18, 0.52) 100%); }
+.content { position: relative; z-index: 2; width: 100%; height: 100%; padding: calc(var(--u) * 56); display: flex; flex-direction: column; justify-content: flex-end; color: #ffffff; }
+.expanded { display: flex; flex-direction: column; gap: calc(var(--u) * 20); max-width: calc(var(--u) * 620); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 0.4s ease, transform 0.5s ease; }
+.tab[data-active="true"] .expanded { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.15s; }
+.title { margin: 0; font-family: var(--ns-font-display); font-weight: 600; font-size: calc(var(--u) * 56); line-height: 1.1; letter-spacing: 0.04em; }
+.details { display: flex; flex-direction: column; align-items: flex-start; gap: calc(var(--u) * 24); }
+.subtitle { margin: 0; font-size: max(14px, calc(var(--u) * 20)); line-height: 1.6; color: rgba(255, 255, 255, 0.88); }
+.link { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: max(13px, calc(var(--u) * 16)); color: #ffffff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.5); padding-bottom: 4px; }
+.arrow { width: 18px; height: 18px; transition: transform 0.25s ease; }
+.link:hover .arrow { transform: translateX(4px); }
+.collapsedLabel { position: absolute; inset: 0; display: grid; place-items: center; opacity: 1; transition: opacity 0.3s ease; }
+.tab[data-active="true"] .collapsedLabel { opacity: 0; pointer-events: none; }
+.verticalText { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--ns-font-display); font-size: calc(var(--u) * 28); letter-spacing: 0.12em; color: #ffffff; white-space: nowrap; }

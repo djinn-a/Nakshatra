@@ -1,0 +1,4 @@
+// Auto-generated per-category lazy variant loaders via `npm run sync:sources`.
+import type { AnySectionComp, VariantLoader } from "../section-variant-loaders";
+export const LOADERS: Record<string, VariantLoader> = { "industry-cards-grid": () => import("./variants/industry-cards-grid").then((m) => ({ default: m.IndustryCardsGrid as AnySectionComp })), "marquee-cards": () => import("./variants/marquee-cards").then((m) => ({ default: m.MarqueeCardsIndustries as AnySectionComp })), "tall-sector-cards": () => import("./variants/tall-sector-cards").then((m) => ({ default: m.TallSectorCardsIndustries as AnySectionComp })), "vertical-strip-accordion": () => import("./variants/vertical-strip-accordion").then((m) => ({ default: m.VerticalStripAccordionIndustries as AnySectionComp })) };
+export const DEFAULT_KEY = "industry-cards-grid";

@@ -1,0 +1,33 @@
+.section { width: 100%; background: var(--ap-bg); padding: 32px 16px; transition: background-color 300ms ease, color 300ms ease; }
+.container { width: 100%; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.header { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-radius: 32px; }
+.eyebrowLine { display: inline-block; width: 25px; height: 1px; background: var(--ap-line); opacity: 0.45; flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--ap-heading); user-select: none; }
+.heading { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--ap-heading); font-size: 20px; line-height: 28px; margin: 0; }
+.contentRow { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.imageOuter { position: relative; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 384px; }
+.imageDesktop { display: none; width: 100%; }
+.imageMobile { display: block; width: 232px; height: 227px; overflow: hidden; border-radius: 16px; }
+.imgFluid { width: 100%; height: auto; aspect-ratio: 468 / 458; object-fit: contain; border-radius: 20px; user-select: none; }
+.imgFixed { width: 232px; height: 227px; object-fit: contain; user-select: none; }
+.copyCol { width: 100%; flex: 1; max-width: 672px; display: flex; flex-direction: column; gap: 16px; text-align: center; }
+.body { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; color: var(--ap-body); font-size: 16px; line-height: 24px; margin: 0; }
+@media (min-width: 640px) { .imageOuter { max-width: 448px; } }
+@media (min-width: 768px) {
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .heading { font-size: 32px; line-height: 40px; }
+  .imageDesktop { display: block; }
+  .imageMobile { display: none; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 60px 60px; }
+  .container { max-width: 1320px; gap: 60px; }
+  .header { gap: 16px; }
+  .heading { font-size: 48px; line-height: 68px; max-width: 700px; }
+  .contentRow { flex-direction: row; align-items: center; justify-content: space-between; gap: 80px; }
+  .copyCol { gap: 24px; text-align: left; }
+  .body { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 1280px) { .imageOuter { max-width: 512px; } }

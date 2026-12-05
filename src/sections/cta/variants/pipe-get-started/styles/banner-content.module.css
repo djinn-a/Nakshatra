@@ -1,0 +1,32 @@
+/* Single responsibility: Left column eyebrow, responsive titles/descriptions, and CTA wrapper for Get Started Banner. */
+.content { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; z-index: 10; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; user-select: none; }
+.eyebrowLine { width: 24px; height: 1px; background-color: var(--gs-banner-fg); opacity: 0.8; flex-shrink: 0; }
+.eyebrowText {
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 600; color: var(--gs-banner-fg); text-transform: uppercase;
+  font-size: 10px; line-height: 16px; letter-spacing: 1px;
+}
+.copyGroup { display: flex; flex-direction: column; gap: 16px; }
+.heading {
+  margin: 0; color: var(--gs-banner-fg);
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700; font-size: 20px; line-height: 28px;
+}
+.desc {
+  margin: 0; color: var(--gs-banner-fg); opacity: 0.9;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 400; font-size: 14px; line-height: 22px;
+}
+.mobileOnly { display: block; }
+.desktopOnly { display: none; }
+.ctaWrap { padding-top: 8px; }
+@media (min-width: 768px) {
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .heading { font-size: 40px; line-height: 54px; }
+  .desc { font-size: 20px; line-height: 32px; }
+  .mobileOnly { display: none; }
+  .desktopOnly { display: block; }
+}
+@media (min-width: 1024px) { .content { max-width: 448px; padding-bottom: 24px; } }
+@media (min-width: 1280px) { .content { max-width: 512px; } }

@@ -1,0 +1,44 @@
+/* Single responsibility: Split header & 3-step horizontal flow with desktop dashed connectors. */
+.section {
+  width: 100%; background: var(--cps-bg); color: var(--cps-fg);
+  font-family: var(--cps-font-body); padding: 40px 16px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container { width: 100%; max-width: 1240px; margin: 0 auto; }
+.header { display: flex; flex-direction: column; width: 100%; gap: 16px; }
+.eyebrow {
+  margin: 0; font-size: 10px; font-weight: 600; line-height: 1.5;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--cps-accent);
+}
+.headerRow { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: 100%; }
+.titleCol { width: 100%; }
+.title { margin: 0; font-family: var(--cps-font-display); font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--cps-fg); }
+.subtitleCol { width: 100%; }
+.subtitle { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--cps-muted); }
+.stepsTrack {
+  position: relative; display: flex; flex-direction: column;
+  align-items: center; justify-content: space-between;
+  width: 100%; gap: 40px; margin-top: 64px;
+}
+.stepSlot { position: relative; z-index: 2; width: 100%; display: flex; justify-content: center; }
+.connector { display: none; }
+.dot { width: 5px; height: 5px; border-radius: 9999px; background: var(--cps-dot); flex-shrink: 0; }
+.dashedLine { flex-grow: 1; height: 0; border-top: 1.5px dashed var(--cps-line); }
+
+@media (min-width: 768px) {
+  .section { padding: 56px 32px; }
+  .subtitle { font-size: 20px; line-height: 1.4; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 40px 80px; }
+  .eyebrow { font-size: 16px; line-height: 1; letter-spacing: 1px; }
+  .headerRow { flex-direction: row; gap: 94px; }
+  .titleCol { width: 650px; flex: none; }
+  .title { font-size: 48px; }
+  .subtitleCol { flex: 1; max-width: 500px; margin-top: 48px; }
+  .stepsTrack { flex-direction: row; align-items: flex-start; gap: 0; }
+  .connector { display: flex; align-items: center; position: absolute; top: 32px; z-index: 1; }
+}
+@media (min-width: 1280px) {
+  .titleCol { width: 700px; }
+}

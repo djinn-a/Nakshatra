@@ -1,0 +1,43 @@
+/* Single responsibility: 3-tier flowchart nodes, 70% hub width, and negative-overlap arrows. */
+.flow {
+  display: flex; flex-direction: column; align-items: center; width: 100%; gap: 16px;
+}
+.sourceGrid {
+  display: grid; grid-template-columns: 1fr; gap: 10px; width: 100%;
+}
+.nodeCard {
+  background: var(--af-surface); border-radius: 8px; padding: 12px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  width: 100%; border: 1px solid var(--af-card-border); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+.tierWrap { display: flex; justify-content: center; width: 100%; }
+.hubCard { padding: 16px; width: 100%; }
+.outcomeCard { padding: 16px; width: 100%; }
+.arrowWrap {
+  display: flex; justify-content: center; width: 100%; z-index: 10;
+  margin-block: -16px; color: var(--af-accent);
+}
+.tag {
+  font-size: 10px; line-height: 14px; letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--af-accent); margin-bottom: 4px;
+}
+.nodeTitle {
+  font-size: 12px; font-weight: 600; line-height: 16px; text-transform: uppercase;
+  color: var(--af-fg); margin: 0 0 4px;
+}
+.nodeDesc {
+  font-size: 12px; font-weight: 400; line-height: 16px; color: var(--af-muted); margin: 0;
+}
+@media (min-width: 768px) {
+  .flow { gap: 24px; }
+  .sourceGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .nodeCard { padding: 16px; }
+  .hubCard { width: 70%; padding: 24px; }
+  .outcomeCard { padding: 24px; }
+  .arrowWrap { margin-block: -24px; }
+}
+@media (min-width: 1024px) {
+  .tag { font-size: 12px; line-height: 16px; letter-spacing: 0; }
+  .nodeTitle { font-size: 16px; font-weight: 700; line-height: 24px; }
+  .nodeDesc { font-size: 12px; line-height: 16px; }
+}

@@ -1,0 +1,46 @@
+/* Product Hero media stage, floating badge slots & keyframes */
+.mediaOuter {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mediaInner { position: relative; width: 100%; max-width: 24rem; display: inline-flex; align-items: center; justify-content: center; }
+.imageFrame { position: relative; width: 100%; display: flex; align-items: center; justify-content: center; }
+.heroImg { width: 100%; height: auto; object-fit: contain; pointer-events: none; user-select: none; display: block; }
+
+.topBadge { position: absolute; top: 16px; right: 24px; z-index: 10; user-select: none; animation: floatSubtle 4s ease-in-out infinite; }
+.bottomBadge { position: absolute; bottom: 36px; left: 0; z-index: 10; user-select: none; animation: floatReverse 4.5s ease-in-out infinite; }
+.badgeMobile { display: block; }
+.badgeDesktop { display: none; }
+
+@keyframes floatSubtle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes floatReverse { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+@media (min-width: 640px) {
+  .topBadge { right: 32px; }
+  .bottomBadge { bottom: 40px; }
+}
+
+@media (min-width: 1024px) {
+  .mediaOuter { margin: 0 0 0 auto; max-width: 580px; align-self: center; aspect-ratio: 580 / 580; }
+  .mediaInner, .imageFrame { max-width: none; height: 100%; }
+  .heroImg { height: 100%; object-fit: fill; }
+  .badgeMobile { display: none; }
+  .badgeDesktop { display: block; }
+  .topBadge { top: 8%; right: 2%; left: auto; }
+  .bottomBadge { top: auto; bottom: 8%; left: 2%; }
+}
+
+@media (min-width: 1440px) {
+  .mediaOuter { max-width: 640px; aspect-ratio: 640 / 620; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topBadge, .bottomBadge { animation: none; }
+}

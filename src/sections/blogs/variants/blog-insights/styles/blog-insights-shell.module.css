@@ -1,0 +1,50 @@
+/* Single responsibility: Responsive container, padding & heading typography for BlogInsights. */
+.section {
+  width: 100%;
+  background: var(--bi-bg, #fafcff);
+  padding: 64px 0 32px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.headerBlock {
+  width: 100%;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.headingWrap { width: 100%; max-width: 580px; }
+
+.heading {
+  margin: 0;
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--bi-primary-txt, #011d46);
+}
+
+.listOuter { width: 100%; }
+
+@media (min-width: 768px) {
+  .section { padding: 48px 0 80px; }
+  .inner { gap: 56px; }
+  .headerBlock { padding: 0 24px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .listOuter { padding: 0 24px; }
+}
+
+@media (min-width: 1024px) { .section { padding: 48px 56px 80px; } }
+@media (min-width: 1280px) { .headerBlock, .listOuter { padding: 0; } }

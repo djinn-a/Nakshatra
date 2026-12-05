@@ -1,0 +1,45 @@
+/* Single responsibility: Slingshot CTA droplet tail elastic scale keyframes. */
+.dropletTail {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: calc(100% * 57 / 42);
+  color: var(--droplet-color);
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: right center;
+  will-change: transform, opacity;
+  transform: scaleX(1);
+  transition: transform 0.2s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.dropletTailActive {
+  animation: dropletScale 1.45s forwards;
+}
+
+.dropletPath {
+  will-change: d;
+}
+
+@keyframes dropletScale {
+  0%, 38% {
+    transform: scaleX(1);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  62% {
+    transform: scaleX(1.16);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  85% {
+    transform: scaleX(1.05);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropletTailActive { animation: none !important; }
+}

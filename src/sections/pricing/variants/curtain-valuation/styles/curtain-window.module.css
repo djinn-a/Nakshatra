@@ -1,0 +1,43 @@
+/* Single responsibility: Clipped fixed-curtain parallax window, 1440px stage rail, view-timeline glide, and static preview overrides. */
+
+.section { position: relative; width: 100%; background-color: var(--cv-shell-bg, #f5f2ea); transition: background-color 300ms ease; }
+.parallaxWindow {
+  position: relative; width: 100%; min-height: 580px; padding: 48px 16px; box-sizing: border-box;
+  overflow: clip; clip-path: inset(0); display: flex; align-items: center;
+  view-timeline: --valuation-window; --cv-glide: 28px;
+}
+.fixedBgCanvas { position: fixed; inset: 0; width: 100vw; height: 100lvh; pointer-events: none; z-index: 0; will-change: transform; }
+.bgImage { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.bgScrim { position: absolute; inset: 0; background: var(--cv-scrim); transition: background 300ms ease; }
+.stageRail { position: relative; z-index: 10; width: 100%; max-width: 1440px; margin-inline: auto; container-type: inline-size; }
+.parallaxCardTrack { width: 100%; display: flex; justify-content: center; will-change: transform; }
+
+@keyframes cardParallaxGlide {
+  from { transform: translate3d(0, var(--cv-glide, 28px), 0); }
+  to { transform: translate3d(0, calc(var(--cv-glide, 28px) * -1), 0); }
+}
+
+@media (min-width: 640px) {
+  .parallaxWindow { min-height: 640px; padding: 72px 32px; --cv-glide: 44px; }
+}
+@media (min-width: 1024px) {
+  .parallaxWindow { min-height: 700px; padding: 96px 60px; --cv-glide: 64px; }
+  .parallaxCardTrack { justify-content: flex-end; }
+}
+@media (min-width: 1536px) {
+  .parallaxWindow { min-height: 740px; padding: 112px 60px; }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .parallaxCardTrack {
+      animation: cardParallaxGlide linear both;
+      animation-timeline: --valuation-window;
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+:global([data-static-preview="true"]) .parallaxWindow { min-height: 100svh !important; height: 100svh !important; padding: 40px 24px !important; }
+:global([data-static-preview="true"]) .fixedBgCanvas { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+:global([data-static-preview="true"]) .parallaxCardTrack { animation: none !important; transform: none !important; }

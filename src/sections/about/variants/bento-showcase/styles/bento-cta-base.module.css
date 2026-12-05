@@ -1,0 +1,19 @@
+/* Single responsibility: Base container tokens & reduced-motion fallback for the Slingshot CTA. */
+.animatedButton {
+  --droplet-color: #ffffff;
+  --pull-back-x: 140px;
+  --center-label-x: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctaButton {
+  /* Retained for reduced-motion & scripting-none fallback */
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .ctaButton {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

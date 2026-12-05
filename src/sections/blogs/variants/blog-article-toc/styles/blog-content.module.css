@@ -1,0 +1,33 @@
+/* Single responsibility: Article content block typography, labeled items, bullets & subsections. */
+.blockWrap { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+.article { width: 100%; scroll-margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.h2 { width: 100%; margin: 0; color: var(--bat-ink); font-size: 20px; font-weight: 800; line-height: 28px; }
+.boldLead { width: 100%; margin: 0; text-align: justify; color: var(--bat-ink); font-size: 16px; font-weight: 600; line-height: 24px; }
+.paragraph { width: 100%; margin: 0; text-align: justify; color: var(--bat-ink-muted); font-size: 14px; font-weight: 400; line-height: 20px; }
+.stackList { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.labeledLine { width: 100%; margin: 0; text-align: justify; color: var(--bat-ink); font-size: 14px; line-height: 20px; }
+.labeledKey { font-weight: 700; }
+
+.bulletList { width: 100%; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.bulletItem { width: 100%; padding-left: 8px; display: flex; align-items: flex-start; gap: 8px; }
+.bulletDotWrap { padding-top: 8px; display: flex; flex-shrink: 0; }
+.bulletDot { width: 4px; height: 4px; border-radius: 9999px; background-color: var(--bat-ink-muted); }
+.bulletText { flex: 1; text-align: justify; color: var(--bat-ink-muted); font-size: 14px; line-height: 20px; }
+
+.tableSlot { width: 100%; padding-top: 8px; }
+.subSection { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.h3 { width: 100%; margin: 0; text-align: justify; color: var(--bat-ink); font-size: 16px; font-weight: 600; line-height: 28px; }
+
+@media (min-width: 768px) {
+  .blockWrap { gap: 40px; }
+  .article, .subSection { gap: 16px; }
+  .h2 { font-size: 32px; font-weight: 700; line-height: 40px; }
+  .boldLead { font-size: 20px; font-weight: 700; line-height: 32px; }
+  .paragraph, .labeledLine, .bulletText { font-size: 18px; line-height: 24px; }
+  .stackList, .bulletList { gap: 12px; }
+  .bulletItem { padding-left: 24px; gap: 12px; }
+  .bulletDotWrap { padding-top: 10px; }
+  .bulletDot { width: 6px; height: 6px; }
+  .tableSlot { padding-top: 16px; }
+  .h3 { font-size: 20px; font-weight: 700; line-height: 32px; }
+}

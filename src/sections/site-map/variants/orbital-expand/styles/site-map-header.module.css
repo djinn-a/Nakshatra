@@ -1,0 +1,42 @@
+/* Single responsibility: Editorial header typography, theme colors, and Phase 4 fade-out. */
+
+.headerContent { position: relative; z-index: 30; display: flex; width: 100%; max-width: 558px; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.headerTitleWrap { display: flex; width: 100%; max-width: 520px; flex-direction: column; align-items: center; gap: 8px; }
+
+.headerTitle {
+  margin: 0;
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+  font-size: clamp(22px, 4.5vw, 34px);
+  line-height: 1.25;
+  font-weight: 700;
+  color: var(--sm-heading, #292524);
+  transition: color 300ms ease;
+}
+
+.headerSubtitle {
+  margin: 0;
+  max-width: 551px;
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--sm-subtitle, #78716c);
+  transition: color 300ms ease;
+}
+
+.headerShift { opacity: 1; transform: none; }
+.headerFade { opacity: var(--header-fade-p, 1); transform: translate3d(0, calc(var(--expand-p, 0) * -20px), 0); transition: opacity 0.25s ease; }
+
+@media (min-width: 1024px) {
+  .headerContent { gap: 20px; }
+  .headerTitleWrap { gap: 24px; }
+  .headerTitle { font-size: 48px; line-height: 68px; font-weight: 600; }
+  .headerSubtitle { font-size: 20px; line-height: 32px; }
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { .headerFade { animation: headerFadeOnExpand cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --site-map-orbit; animation-range: contain 135svh contain 170svh; } }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .headerFade { animation: headerFadeOnExpand cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --site-map-orbit; animation-range: contain 195svh contain 245svh; } }
+}
+@media (prefers-reduced-motion: reduce) { .headerShift, .headerFade { opacity: 1 !important; transform: none !important; animation: none !important; } }
+:global([data-static-preview="true"]) .headerFade { opacity: 1 !important; transform: none !important; animation: none !important; }
+@keyframes headerFadeOnExpand { 0% { opacity: 1; transform: translate3d(0, 0, 0); } 100% { opacity: 0; transform: translate3d(0, -20px, 0); pointer-events: none; } }

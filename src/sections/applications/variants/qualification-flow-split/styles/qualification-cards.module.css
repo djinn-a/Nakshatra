@@ -1,0 +1,49 @@
+/* Single responsibility: Flow panel, arrow connectors & mobile/desktop cards. */
+.panel {
+  display: flex; flex-direction: column; width: 100%;
+  background: var(--qf-panel); border: 1px solid var(--qf-border);
+  border-radius: 16px; padding: 24px;
+}
+.panelHeader { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.eyebrowLeft { color: var(--qf-muted); }
+.eyebrowRight { color: var(--qf-accent); text-align: right; }
+.stackWrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.gridWrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.stepNode { display: flex; flex-direction: column; align-items: center; width: 100%; }
+.arrow { padding: 14px 0; color: var(--qf-accent); display: flex; align-items: center; }
+
+.gridCard {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  width: 100%; height: 100%; padding: 14px; border-radius: 16px;
+  background: var(--qf-card); border: 1px solid var(--qf-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); color: var(--qf-fg);
+}
+.cardAccent { background: var(--qf-accent); border-color: var(--qf-accent); color: var(--qf-accent-fg); }
+.gridTop { display: flex; flex-direction: column; gap: 4px; }
+.gridNum { font-size: 10px; font-weight: 800; color: var(--qf-accent); text-transform: uppercase; }
+.cardAccent .gridNum, .cardAccent .gridDesc { color: var(--qf-accent-fg); opacity: 0.85; }
+.gridTitle, .rowTitle { margin: 0; font-size: 15px; font-weight: 700; text-transform: uppercase; }
+.gridDesc, .rowDesc, .rowDescRight { margin: 0; font-size: 13px; color: var(--qf-muted); line-height: 1.45; }
+.rowDescRight { text-align: right; }
+.rowSplit, .rowNumbered { display: none; }
+.rowBadge {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 8px;
+  background: var(--qf-badge-bg); color: var(--qf-accent); font-size: 20px; font-weight: 600;
+}
+.rowCopy { display: flex; flex-direction: column; gap: 4px; }
+
+@media (min-width: 768px) {
+  .panel { padding: 36px; }
+  .gridWrap { gap: 16px; }
+  .gridCard { padding: 22px; }
+  .mobileOnly { display: none; }
+  .rowSplit, .rowNumbered {
+    display: flex; width: 100%; padding: 22px 24px; border-radius: 16px;
+    background: var(--qf-card); border: 1px solid var(--qf-border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05); align-items: center; gap: 20px;
+  }
+  .rowSplit { justify-content: space-between; }
+}
+@media (min-width: 1024px) { .panel { width: 55%; } }
+@media (min-width: 1280px) { .panel { width: 50%; } }

@@ -1,0 +1,50 @@
+/* Single responsibility: Bottom-left container-responsive Cormorant Garamond typewriter typography and stage-up transitions. */
+
+.headingDock {
+  position: absolute;
+  left: 0;
+  bottom: max(2.75rem, calc(env(safe-area-inset-bottom) + 2.25rem));
+  z-index: 10;
+  width: 100%;
+}
+
+.headingContainer {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1rem, 4.5cqi, 4rem);
+}
+
+.headingColumn { max-width: 48rem; }
+
+.heading {
+  min-height: 2.4em;
+  margin: 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2.15rem, 4.6cqi, 4.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  color: var(--ct-line1, #ffffff);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  transition: opacity 400ms ease, transform 400ms ease, color 300ms ease;
+}
+
+.headingVisible { opacity: 1; transform: translate3d(0, 0, 0); }
+.headingExiting { opacity: 0; transform: translate3d(0, -0.5rem, 0); }
+
+.lineOne {
+  display: block;
+  will-change: transform;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lineOneResting { transform: translate3d(0, 1.85rem, 0); }
+.lineOneShifted { transform: translate3d(0, 0, 0); }
+
+.lineTwo { display: block; font-style: italic; color: var(--ct-line2, #d7b45b); transition: color 300ms ease; }
+
+@container (min-width: 768px) {
+  .headingDock { bottom: clamp(3.25rem, 6.5svh, 5.25rem); }
+  .lineOneResting { transform: translate3d(0, 2.25rem, 0); }
+}

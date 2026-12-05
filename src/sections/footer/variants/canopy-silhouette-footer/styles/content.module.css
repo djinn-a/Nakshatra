@@ -1,0 +1,47 @@
+.brandCol { display: flex; flex-direction: column; gap: 18px; max-width: 300px; }
+.logoLink { display: inline-flex; align-items: center; text-decoration: none; }
+.logoImg { height: 34px; width: auto; max-width: 220px; object-fit: contain; object-position: left; display: block; }
+.description { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ns-muted); }
+.socials { display: flex; align-items: center; gap: 14px; padding-top: 4px; }
+.socialBtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 999px;
+  background: color-mix(in srgb, var(--ns-fg) 8%, transparent);
+  color: var(--ns-fg); transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
+.socialBtn:hover { background: color-mix(in srgb, var(--ns-fg) 15%, transparent); color: var(--ns-accent); transform: translateY(-1px); }
+.socialHighlight { color: var(--ns-accent); }
+.twoColGroup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.col, .contactCol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.heading {
+  margin: 0; color: var(--ns-accent); font-size: 13px; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.list, .contactList { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.link { color: var(--ns-fg); font-size: 15px; line-height: 1.5; text-decoration: none; transition: color 200ms ease; }
+.link:hover, .link:focus-visible { color: var(--ns-accent); }
+.hourItem { display: flex; flex-direction: column; gap: 2px; font-size: 14px; line-height: 1.5; }
+.hourLabel { color: var(--ns-fg); font-weight: 500; }
+.hourValue { color: var(--ns-muted); }
+.contactRow { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; }
+.contactIcon { color: var(--ns-accent); flex-shrink: 0; margin-top: 4px; }
+.addressText { color: var(--ns-fg); max-width: 240px; }
+.bottomBar {
+  margin-top: 44px; padding-top: 22px; border-top: 1px solid var(--ns-border);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 12px; font-size: 12px; color: var(--ns-muted);
+}
+.copyright { margin: 0; text-align: center; }
+.legalLinks { display: flex; align-items: center; gap: 14px; }
+.legalLink { color: var(--ns-muted); text-decoration: none; transition: color 200ms ease; }
+.legalLink:hover { color: var(--ns-fg); }
+@media (max-width: 340px) { .twoColGroup { grid-template-columns: 1fr; } }
+@media (min-width: 768px) { .bottomBar { flex-direction: row; } .copyright { text-align: left; } }
+@media (min-width: 1024px) {
+  .logoImg { height: 40px; }
+  .description { font-size: 15px; }
+  .heading { font-size: 14px; letter-spacing: 0.08em; }
+  .twoColGroup { display: flex; gap: clamp(24px, 3vw, 48px); }
+  .col { width: 190px; }
+  .contactCol { width: 250px; }
+}

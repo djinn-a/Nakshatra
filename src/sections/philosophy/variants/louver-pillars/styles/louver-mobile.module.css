@@ -1,0 +1,43 @@
+/* Single responsibility: Mobile & tablet (<1024px) --ns-louver-pillars view-timeline, 3D louver & label ignition. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mTrack { view-timeline-name: --ns-louver-pillars; view-timeline-axis: block; }
+    .mPillarCard {
+      backface-visibility: hidden; transform-origin: top center; will-change: transform, opacity;
+      animation: m-pillar-louver 1s linear both; animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--m-start, 14%) contain var(--m-end, 44%);
+    }
+    .mPillarPhoto {
+      will-change: transform; animation: m-pillar-zoom 1s linear both; animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--m-start, 14%) contain 78%;
+    }
+    .mPillarLabel {
+      will-change: opacity, color, translate; animation: m-label-ignite 1s linear both; animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--m-start, 14%) contain var(--m-end, 44%);
+    }
+    .mBrassLine {
+      transform-origin: left center; animation: m-brass-draw 1s linear both; animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--m-start, 14%) contain var(--m-end, 46%);
+    }
+  }
+}
+
+@keyframes m-pillar-louver {
+  0% { opacity: 0; transform: perspective(900px) rotateX(-36deg) translate3d(0, 18px, 0) scale(0.95); }
+  65% { opacity: 1; transform: perspective(900px) rotateX(2deg) translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 1; transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1); }
+}
+@keyframes m-pillar-zoom { 0% { transform: scale(1.22); } 100% { transform: scale(1); } }
+@keyframes m-label-ignite {
+  0% { opacity: 0; translate: var(--m-slide-x, -18px) 0; color: var(--lp-brass); }
+  65% { opacity: 1; translate: 0 0; color: var(--lp-gold); }
+  100% { opacity: 1; translate: 0 0; color: var(--lp-fg); }
+}
+@keyframes m-brass-draw { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
+:global([data-static-preview="true"]) .mTrack { view-timeline-name: none !important; }
+:global([data-static-preview="true"]) .mPillarCard,
+:global([data-static-preview="true"]) .mPillarPhoto,
+:global([data-static-preview="true"]) .mPillarLabel,
+:global([data-static-preview="true"]) .mBrassLine { animation: none !important; opacity: 1 !important; transform: none !important; translate: none !important; }

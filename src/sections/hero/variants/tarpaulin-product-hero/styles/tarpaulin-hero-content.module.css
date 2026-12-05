@@ -1,0 +1,44 @@
+/* Single responsibility: TarpaulinProductHero content column, adaptive breadcrumb & typography. */
+.contentCol {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 420px;
+  flex-shrink: 0;
+  margin: 0 auto;
+  padding: 16px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.breadcrumbNav { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; }
+.breadcrumbList { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; row-gap: 4px; text-transform: uppercase; list-style: none; padding: 0; margin: 0; }
+.crumbItem { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.crumbItemCurrent { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.crumbLink, .crumbText, .crumbCurrent { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 11px; line-height: 16px; letter-spacing: 0.9px; text-decoration: none; white-space: nowrap; transition: color 200ms ease; }
+.crumbLink, .crumbText { color: var(--tph-crumb-mobile); }
+.crumbCurrent { color: var(--tph-crumb-current-mobile); }
+.crumbSep { font-weight: 700; font-size: 11px; line-height: 16px; color: var(--tph-crumb-sep-mobile); user-select: none; }
+.copyGroup { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.title { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 26px; line-height: 32px; color: var(--tph-heading-mobile); }
+.description { margin: 0; max-width: 340px; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 14px; line-height: 22px; color: var(--tph-body-mobile); }
+.ctaWrap { padding-top: 4px; }
+
+@media (min-width: 768px) {
+  .crumbLink, .crumbText, .crumbCurrent, .crumbSep { font-size: 13px; line-height: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .contentCol { margin: 0; max-width: 520px; padding: 64px 0 96px; align-items: flex-start; align-self: center; text-align: left; }
+  .breadcrumbNav { justify-content: flex-start; overflow: hidden; white-space: nowrap; }
+  .breadcrumbList { justify-content: flex-start; flex-wrap: nowrap; }
+  .crumbLink, .crumbText, .crumbSep { color: var(--tph-desktop-fg); }
+  .crumbCurrent { color: var(--tph-desktop-accent); }
+  .copyGroup { align-items: flex-start; }
+  .title { font-size: 56px; line-height: 70px; color: var(--tph-desktop-fg); white-space: nowrap; }
+  .description { max-width: none; font-size: 18px; line-height: 30px; color: var(--tph-desktop-fg); }
+  .ctaWrap { padding-top: 8px; }
+}

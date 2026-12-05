@@ -1,0 +1,50 @@
+/* Single responsibility: Container-query responsive 2-column editorial layout for FAQ section. */
+
+.sectionRoot {
+  position: relative;
+  width: 100%;
+  overflow: clip;
+  container-type: inline-size;
+  background-color: var(--faq-bg);
+  color: var(--faq-heading);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.stageInner {
+  margin-inline: auto;
+  display: grid;
+  width: 100%;
+  max-width: 1280px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: clamp(3rem, 7cqi, 7.5rem) clamp(1.25rem, 4cqi, 4.5rem);
+}
+
+.leftColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.accordionStack {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+@container (min-width: 820px) {
+  .stageInner {
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+    align-items: start;
+    gap: clamp(2.5rem, 5cqi, 5.5rem);
+  }
+  .leftColumn {
+    position: sticky;
+    top: 7rem;
+    align-items: flex-start;
+    text-align: left;
+  }
+}

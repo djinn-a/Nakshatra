@@ -1,0 +1,46 @@
+/* Single responsibility: Pure-CSS --projects-arch-hero view-timeline track, sticky stage, and 300:365 oval arch tokens. */
+.heroTrack {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  background-color: var(--arch-bg, #f5f2ea);
+  transition: background-color 300ms ease;
+}
+.stickyViewport {
+  --arch-w: min(60vw, 33svh, 256px);
+  --arch-h: calc(var(--arch-w) * 365 / 300);
+  --vision-gap: clamp(1.35rem, 3svh, 2rem);
+  --vision-h: 6.5rem;
+  --arch-top: max(5.5rem, calc(4.25rem + (100svh - 4.25rem - var(--arch-h) - var(--vision-gap) - var(--vision-h)) / 2));
+  --arch-expand-scale: 7.5;
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+@media (min-width: 768px) {
+  .stickyViewport {
+    --arch-h: min(49svh, 44vw, 485px);
+    --arch-w: calc(var(--arch-h) * 300 / 365);
+    --vision-gap: clamp(1.5rem, 3.2svh, 2.25rem);
+    --vision-h: 6.25rem;
+    --arch-top: max(6rem, calc(4.75rem + (100svh - 4.75rem - var(--arch-h) - var(--vision-gap) - var(--vision-h)) / 2));
+  }
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .heroTrack { height: 200svh; view-timeline: --projects-arch-hero block; }
+    .stickyViewport { position: sticky; top: 0; height: 100svh; }
+  }
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .heroTrack { height: 260svh; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroTrack { height: auto !important; }
+}
+:global([data-static-preview="true"]) .heroTrack { height: 100svh !important; }
+:global([data-static-preview="true"]) .stickyViewport { position: relative !important; height: 100svh !important; }

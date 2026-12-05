@@ -1,0 +1,41 @@
+/* Single responsibility: Blue leaf CTA button & 1.45s slingshot droplet keyframes. */
+.button {
+  --droplet-color: #ffffff; --pull-back-x: 140px; --center-label-x: 28px;
+  position: relative; overflow: hidden; display: inline-flex; align-items: center;
+  justify-content: space-between; gap: 8px; padding: 4px 16px; border: 0;
+  border-radius: 24px 0 24px 0; color: #ffffff; cursor: pointer; flex-shrink: 0;
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.2) 100%), linear-gradient(0deg, #004aad, #004aad);
+  font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 14px; line-height: 22px;
+}
+.labelTrack { display: inline-block; position: relative; will-change: transform, opacity; transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+.labelTrackActive { animation: labelSeq 1.45s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+.iconTrack { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; will-change: transform, opacity; }
+.iconTrackActive { animation: iconMove 1.45s forwards, iconFade 1.45s forwards; }
+.dropletTail { position: absolute; right: 0; top: 0; height: 100%; width: calc(100% * 57 / 42); color: var(--droplet-color); pointer-events: none; z-index: 0; transform-origin: right center; }
+.dropletTailActive { animation: dropScale 1.45s forwards; }
+.arrowImg { position: relative; z-index: 1; width: 32px; height: 32px; flex-shrink: 0; display: block; }
+@keyframes labelSeq {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 1; }
+  34% { transform: translate3d(-24px, 0, 0) scale(0.2); opacity: 0; }
+  72% { transform: translate3d(var(--center-label-x), 0, 0) scale(0.6); opacity: 0; }
+  100% { transform: translate3d(var(--center-label-x), 0, 0) scale(1); opacity: 1; }
+}
+@keyframes iconMove {
+  0% { transform: translate3d(0, 0, 0); }
+  38% { transform: translate3d(calc(-1 * var(--pull-back-x)), 0, 0); }
+  100% { transform: translate3d(56px, 0, 0); }
+}
+@keyframes iconFade { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dropScale {
+  0%, 38% { transform: scaleX(1); }
+  62% { transform: scaleX(1.16); }
+  85% { transform: scaleX(1.05); }
+  100% { transform: scaleX(1); }
+}
+@media (min-width: 768px) {
+  .button { padding: 8px 24px; font-size: 16px; line-height: 24px; gap: 12px; }
+  .arrowImg { width: 36px; height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .labelTrackActive, .iconTrackActive, .dropletTailActive { animation: none !important; }
+}

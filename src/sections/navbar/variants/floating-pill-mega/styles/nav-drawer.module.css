@@ -1,0 +1,46 @@
+/* Mobile full-screen drawer enter/exit transition */
+.mobileDrawer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-8px);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 240ms;
+}
+.mobileDrawer::-webkit-scrollbar { display: none; }
+.mobileDrawerOpen {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 240ms ease, transform 240ms ease, visibility 0s linear 0s;
+}
+.mobileNavItem {
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.mobileDrawerOpen .mobileNavItem { opacity: 1; transform: translateY(0); }
+.categoryAccordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease, margin-top 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.categoryAccordionExpanded {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  margin-top: 16px;
+}
+.drillDownEnter {
+  animation: drillDownFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes drillDownFadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drillDownEnter { animation: none; }
+  .mobileDrawer, .mobileDrawerOpen, .mobileNavItem, .categoryAccordion { transition: none; }
+}

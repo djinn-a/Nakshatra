@@ -1,0 +1,47 @@
+/* Single responsibility: Cinematic Typewriter Hero 100svh shell, Ken Burns backdrop, scrims, and static preview rules. */
+
+.heroSection {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  min-height: 540px;
+  overflow: hidden;
+  background-color: var(--ct-bg, #141612);
+  container-type: inline-size;
+  transition: background-color 300ms ease;
+}
+
+.bgLayer {
+  pointer-events: none;
+  user-select: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bgImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform-origin: center center;
+  animation: ctKenBurns 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes ctKenBurns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  100% { transform: scale(1.07) translate3d(-1%, -0.8%, 0); }
+}
+
+.topScrim { position: absolute; inset: 0 0 auto 0; height: 7rem; background: var(--ct-top-scrim); transition: background 300ms ease; }
+.bottomScrim { position: absolute; inset: 0; background: var(--ct-bottom-scrim); transition: background 300ms ease; }
+
+@container (min-width: 1024px) { .topScrim { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bgImage { animation: none; transform: none; } }
+
+:global([data-static-preview="true"]) .heroSection { height: 100svh !important; min-height: 100svh !important; }
+:global([data-static-preview="true"]) .bgImage { animation: none !important; transform: none !important; }

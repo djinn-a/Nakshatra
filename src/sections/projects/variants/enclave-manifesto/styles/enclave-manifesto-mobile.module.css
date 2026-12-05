@@ -1,0 +1,41 @@
+/* Single responsibility: Container-aware Tablet (560-819px) & Mobile (<560px) split-stage diagonal relay keyframes. */
+
+@container manifesto (max-width: 819px) { .mCard01 { transform-origin: 14cqi 10svh; } }
+@container manifesto (max-width: 559px) { .mCard01 { transform-origin: 8cqi 9svh; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    @container manifesto (min-width: 560px) and (max-width: 819px) {
+      .mCard01 { animation: card01Tab linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+      .mCard02 { animation: card02Tab linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+      .mCard03 { animation: card03Tab linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-start) contain var(--relay-end); }
+    }
+    @container manifesto (max-width: 559px) {
+      .mCard01 { animation: card01Mob linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-mobile-start) contain var(--relay-mobile-end); }
+      .mCard02 { animation: card02Mob linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-mobile-start) contain var(--relay-mobile-end); }
+      .mCard03 { animation: card03Mob linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-mobile-start) contain var(--relay-mobile-end); }
+    }
+  }
+}
+
+@keyframes card01Tab {
+  0%, 7% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(18% 14% 30% 14% round 22px); opacity: 1; }
+  17%, 28% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; }
+  36%, 50% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(10% 14% 52% 14% round 22px); opacity: 1; }
+  61%, 74% { z-index: 26; transform: translate3d(-8cqi, 1svh, 0) scale(0.22); clip-path: inset(10% 14% 52% 14% round 72px); opacity: 1; }
+  85%, 100% { z-index: 26; transform: translate3d(-10cqi, -6svh, 0) scale(0.15); clip-path: inset(10% 14% 52% 14% round 72px); opacity: 0; }
+}
+@keyframes card02Tab {
+  0%, 33% { z-index: 26; opacity: 0; transform: translate3d(64cqi, 34svh, 0) scale(0.16); border-radius: 72px; }
+  38%, 50% { z-index: 26; opacity: 1; transform: translate3d(62cqi, 32svh, 0) scale(0.22); border-radius: 72px; }
+  61%, 74% { z-index: 21; opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 22px; }
+  85%, 100% { z-index: 26; opacity: 1; transform: translate3d(-8cqi, 1svh, 0) scale(0.22); border-radius: 72px; }
+}
+@keyframes card03Tab {
+  0%, 33% { z-index: 26; opacity: 0; transform: translate3d(64cqi, 34svh, 0) scale(0.16); border-radius: 72px; }
+  38%, 50% { z-index: 26; opacity: 1; transform: translate3d(62cqi, 32svh, 0) scale(0.22); border-radius: 72px; }
+  61%, 100% { z-index: 21; opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 22px; }
+}
+@keyframes card01Mob { 0%, 7% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(6% 8% 36% 8% round 20px); opacity: 1; } 17%, 28% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; } 36%, 50% { z-index: 21; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(9% 8% 57% 8% round 18px); opacity: 1; } 61%, 74% { z-index: 26; transform: translate3d(-5cqi, 1.5svh, 0) scale(0.22); clip-path: inset(9% 8% 57% 8% round 64px); opacity: 1; } 85%, 100% { z-index: 26; transform: translate3d(-5cqi, 1.5svh, 0) scale(0.22); clip-path: inset(9% 8% 57% 8% round 64px); opacity: 1; } }
+@keyframes card02Mob { 0%, 33% { z-index: 26; opacity: 0; transform: translate3d(68cqi, 30svh, 0) scale(0.16); border-radius: 64px; } 38%, 50% { z-index: 26; opacity: 1; transform: translate3d(66cqi, 28svh, 0) scale(0.22); border-radius: 64px; } 61%, 74% { z-index: 21; opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 18px; } 85%, 100% { z-index: 26; opacity: 1; transform: translate3d(-5cqi, 1.5svh, 0) scale(0.22); border-radius: 64px; } }
+@keyframes card03Mob { 0%, 33% { z-index: 26; opacity: 0; transform: translate3d(68cqi, 30svh, 0) scale(0.16); border-radius: 64px; } 38%, 50% { z-index: 26; opacity: 1; transform: translate3d(66cqi, 28svh, 0) scale(0.22); border-radius: 64px; } 61%, 100% { z-index: 21; opacity: 1; transform: translate3d(0, 0, 0) scale(1); border-radius: 18px; } }

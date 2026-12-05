@@ -1,0 +1,39 @@
+/* Single responsibility: Sticky --ns-video-contact scroll track, overlay reveal & 100svh static-preview lock. */
+
+.track { position: relative; width: 100%; background-color: var(--vc-bg, var(--ns-bg, #f5f2ea)); transition: background-color 300ms ease; }
+.stage { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 100svh; overflow: clip; }
+.overlayLayer {
+  position: absolute; inset: 0; z-index: 20; display: flex; align-items: flex-start; justify-content: center;
+  overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; opacity: 1;
+}
+@media (min-width: 1024px) { .overlayLayer { align-items: center; overflow-y: hidden; } }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .track { height: 220svh; view-timeline: --ns-video-contact block; }
+    .stage { position: sticky; top: 0; height: 100svh; }
+    .overlayLayer {
+      opacity: 0; will-change: transform, opacity;
+      animation: fs-overlay-reveal 1s linear both;
+      animation-timeline: --ns-video-contact;
+      animation-range: contain 42% contain 60%;
+    }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .track { height: 330svh; }
+    .overlayLayer { animation-range: contain 48% contain 66%; }
+  }
+}
+
+@keyframes fs-overlay-reveal {
+  0% { opacity: 0; transform: translate3d(0, 28px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+:global([data-static-preview="true"]) .track { height: 100svh !important; view-timeline: none !important; }
+:global([data-static-preview="true"]) .stage { position: relative !important; top: auto !important; height: 100svh !important; min-height: 100svh !important; }
+:global([data-static-preview="true"]) .overlayLayer { animation: none !important; opacity: 1 !important; transform: none !important; align-items: center !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .overlayLayer { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

@@ -1,0 +1,38 @@
+/* Single responsibility: Responsive layout, curved bottom arc & typography for BlogHero. */
+.section {
+  position: relative; z-index: 0; width: 100%; min-height: 497px; overflow: hidden;
+  background: var(--bh-bg, #fafcff); display: flex; flex-direction: column; align-items: center;
+  padding: 0 16px 24px; transition: background-color 300ms ease, color 300ms ease;
+}
+.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; user-select: none; }
+.bannerImg { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.scrim { position: absolute; inset: 0; background: var(--bh-scrim, rgba(0, 0, 0, 0.4)); }
+.curveSvg { position: absolute; bottom: -1px; left: 0; width: 100%; height: 96px; display: block; }
+.content {
+  position: relative; z-index: 10; width: 100%; max-width: 358px; padding-top: 112px;
+  display: flex; flex-direction: column; align-items: center; gap: 24px;
+}
+.copyStack { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.heading {
+  width: 100%; max-width: 358px; margin: 0; text-align: center; color: var(--bh-hero-fg, #fff);
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-weight: 700; font-size: 24px; line-height: 32px;
+}
+.subtitle {
+  width: 100%; max-width: 320px; margin: 0; text-align: center; color: var(--bh-hero-fg, #fff);
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 400; font-size: 16px; line-height: 24px;
+}
+@media (min-width: 768px) {
+  .section { height: 540px; min-height: 540px; padding-bottom: 0; }
+  .curveSvg { height: 110px; }
+  .content { max-width: 513px; padding-top: 160px; gap: 32px; }
+  .copyStack { gap: 20px; }
+  .heading { max-width: 465px; font-size: 48px; line-height: 68px; }
+  .subtitle { max-width: 513px; font-size: 20px; line-height: 32px; }
+}
+@media (min-width: 1024px) {
+  .section { height: 672px; min-height: 672px; }
+  .curveSvg { height: 133px; }
+  .content { padding-top: 206px; }
+}

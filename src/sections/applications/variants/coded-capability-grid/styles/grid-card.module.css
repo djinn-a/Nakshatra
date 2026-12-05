@@ -1,0 +1,34 @@
+/* Single responsibility: Capability card geometry, hover lift & stretched ::after link. */
+.card {
+  position: relative; display: flex; flex-direction: column;
+  width: 100%; max-width: 286px; min-height: 190px; height: 100%;
+  border-radius: 15px; border: 1px solid var(--ccg-border);
+  background: var(--ccg-surface); padding: 12px; margin: 0 auto;
+  transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+.card:hover, .card:focus-within {
+  background: var(--ccg-hover-bg); border-color: transparent;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+.metaRow { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 24px; }
+.metaText, .metaCat { font-size: 10px; line-height: 1.4; letter-spacing: 0.6px; color: var(--ccg-muted); }
+.metaCat { text-transform: uppercase; }
+.body { display: flex; flex-direction: column; flex-grow: 1; }
+.title { margin: 0 0 8px; font-size: 16px; font-weight: 600; line-height: 1.25; color: var(--ccg-fg); }
+.desc { margin: 0 0 16px; font-size: 12px; line-height: 1.6; color: var(--ccg-muted); flex-grow: 1; }
+.cta {
+  margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 600; color: var(--ccg-accent); text-decoration: none;
+}
+.cta::after { content: ""; position: absolute; inset: 0; border-radius: 15px; }
+.arrow { transition: transform 250ms ease; }
+.card:hover .arrow { transform: translateX(4px); }
+
+@media (min-width: 1024px) {
+  .card { padding: 30px 24px; }
+  .metaRow { margin-bottom: 56px; }
+  .metaText, .metaCat { font-size: 16px; color: var(--ccg-accent); }
+  .title { font-size: 24px; line-height: 1.2; }
+  .desc { font-size: 16px; margin-bottom: 24px; }
+  .cta { font-size: 14px; }
+}

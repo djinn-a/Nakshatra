@@ -1,0 +1,32 @@
+/* Single responsibility: Mobile & Tablet (< 1024px) sticky scroll timeline & 2-wave push choreography. */
+@media (max-width: 1023px) {
+  .mChar::after { content: attr(data-char); grid-area: 1 / 1; visibility: hidden; font-weight: 500; pointer-events: none; user-select: none; }
+  .mCharBase, .mCharActive, .mPillCapsule { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mTrack { position: relative; height: calc(100svh + 560px); view-timeline-name: --cards; view-timeline-axis: block; }
+    .mStage { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .mStageInner { position: relative; justify-content: flex-start; padding-top: calc(7svh + 20px); }
+    .mCardsPlacement { position: absolute; top: 56%; left: 50%; width: min(calc(100% - 2rem), 680px); margin: 0; transform: translate(-50%, -50%); }
+    .mCardsArea { --m-gap: 14px; display: grid; }
+    .mRowOne, .mRowTwo { grid-area: 1 / 1; }
+    .mWaveOneOdd { will-change: transform; animation: m-w1-odd linear both; animation-timeline: --cards; animation-range: contain 0% contain 77.78%; }
+    .mWaveOneEven { will-change: transform; animation: m-w1-even linear both; animation-timeline: --cards; animation-range: contain 0% contain 100%; }
+    .mWaveTwo { will-change: transform; animation: m-r2 linear both; animation-timeline: --cards; animation-range: contain 80% contain 100%; }
+  }
+}
+
+:global([data-static-preview="true"]) .mTrack { height: auto !important; }
+:global([data-static-preview="true"]) .mStage { position: relative !important; height: auto !important; }
+:global([data-static-preview="true"]) .mCardsPlacement { position: relative !important; top: auto !important; left: auto !important; height: auto !important; transform: none !important; }
+:global([data-static-preview="true"]) .mRowOne,
+:global([data-static-preview="true"]) .mRowTwo { grid-area: auto !important; }
+:global([data-static-preview="true"]) .mWaveOneOdd,
+:global([data-static-preview="true"]) .mWaveOneEven,
+:global([data-static-preview="true"]) .mWaveTwo { animation: none !important; transform: none !important; }
+
+@keyframes m-w1-odd { 0% { transform: translate3d(0, 26svh, 0); } 74.29% { transform: translate3d(0, 20svh, 0); } 100% { transform: translate3d(0, 0, 0); } }
+@keyframes m-w1-even { 0% { transform: translate3d(0, 34svh, 0); } 57.78% { transform: translate3d(0, 28svh, 0); } 77.78%, 88.89% { transform: translate3d(0, calc(100% + var(--m-gap, 12px)), 0); } 100% { transform: translate3d(0, 0, 0); } }
+@keyframes m-r2 { from { transform: translate3d(0, 56svh, 0); } to { transform: translate3d(0, calc(100% + var(--m-gap, 12px)), 0); } }

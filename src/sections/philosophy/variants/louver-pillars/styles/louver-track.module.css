@@ -1,0 +1,41 @@
+/* Single responsibility: Pure-CSS 420svh --ns-louver-pillars view-timeline track, sticky stage & static-preview 100svh lock. */
+
+.philosophyTrack {
+  position: relative;
+  width: 100%;
+  --track-len: 420svh;
+  --copy-start-x: 56px;
+  --copy-start-y: 28px;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .philosophyTrack {
+      height: var(--track-len);
+      view-timeline-name: --ns-louver-pillars;
+      view-timeline-axis: block;
+    }
+    .stickyViewport { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .narrativeStage {
+      will-change: transform, opacity;
+      animation: narrative-stage-move 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: entry 35% contain 32%;
+    }
+  }
+}
+
+@keyframes narrative-stage-move {
+  0% { opacity: 0; transform: translate3d(var(--copy-start-x), calc(var(--copy-start-y) + 24px), 0); }
+  28%, 55% { opacity: 1; transform: translate3d(var(--copy-start-x), var(--copy-start-y), 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+:global([data-static-preview="true"]) .philosophyTrack { height: 100svh !important; view-timeline-name: none !important; }
+:global([data-static-preview="true"]) .stickyViewport { position: relative !important; top: auto !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .narrativeStage { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .narrativeStage { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+

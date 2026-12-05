@@ -1,0 +1,46 @@
+/* Single responsibility: Mobile (< 1024px) click-to-expand vertical accordion geometry & tall hero photo frame. */
+
+.mobileWrapper {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 40px);
+}
+
+@media (min-width: 1024px) {
+  .mobileWrapper { display: none; }
+}
+
+.mobileStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+}
+
+.mCardItem { position: relative; width: 100%; }
+
+.mBarBtn {
+  width: 100%; height: 52px; overflow: hidden;
+  border-bottom: 1px solid var(--ea-border, rgba(36, 37, 31, 0.16));
+  background: transparent; cursor: pointer;
+}
+
+.mOpenContent {
+  display: flex; flex-direction: column; gap: 16px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid var(--ea-border, rgba(36, 37, 31, 0.16));
+}
+
+.mPhotoFrame {
+  position: relative; width: 100%;
+  height: clamp(285px, 44svh, 360px);
+}
+
+.mPhotoClip {
+  position: absolute; inset: 0;
+  overflow: hidden; border-radius: 24px 24px 0 24px; background: var(--ea-photo-bg, #e8e3d6);
+  transition: background-color 300ms ease;
+}

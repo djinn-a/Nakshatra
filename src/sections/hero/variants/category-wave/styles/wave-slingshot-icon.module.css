@@ -1,0 +1,37 @@
+/* Single responsibility: Slingshot icon circle, SMIL droplet tail, and flight keyframes. */
+.iconTrack {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0; position: relative; width: 30px; height: 30px;
+  will-change: transform, opacity; transform: translate3d(0, 0, 0); opacity: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.iconTrackActive { animation: cwIconMove 1.45s forwards, cwIconFade 1.45s forwards; }
+@keyframes cwIconMove {
+  0% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  38% { transform: translate3d(calc(-1 * var(--pull-back-x, 140px)), 0, 0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: translate3d(56px, 0, 0); }
+}
+@keyframes cwIconFade {
+  0%, 85% { opacity: 1; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  100% { opacity: 0; }
+}
+.dropletTail {
+  position: absolute; right: 0; top: 0; height: 100%; width: calc(100% * 57 / 42);
+  color: var(--droplet-color); pointer-events: none; z-index: 0;
+  transform-origin: right center; will-change: transform, opacity; transform: scaleX(1);
+}
+.dropletTailActive { animation: cwDropletScale 1.45s forwards; }
+@keyframes cwDropletScale {
+  0%, 38% { transform: scaleX(1); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  62% { transform: scaleX(1.16); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  85% { transform: scaleX(1.05); animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1); }
+  100% { transform: scaleX(1); }
+}
+.dropletPath { will-change: d; }
+.arrowCircle {
+  position: relative; z-index: 1; display: inline-flex; width: 100%; height: 100%;
+  align-items: center; justify-content: center; border-radius: 9999px;
+  background-color: var(--cw-cta-fg); color: var(--cw-cta-bg);
+}
+@media (min-width: 768px) { .iconTrack { width: 36px; height: 36px; } }
+@media (prefers-reduced-motion: reduce) { .iconTrackActive, .dropletTailActive { animation: none !important; } }

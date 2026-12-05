@@ -1,0 +1,48 @@
+/* Single responsibility: Scrollable WAI-ARIA category tab bar styles for BlogInsights. */
+.tablist {
+  width: 100%;
+  display: inline-flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tablist::-webkit-scrollbar { display: none; }
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  line-height: 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.tabActive {
+  background: var(--bi-tab-active-bg);
+  color: var(--bi-tab-active-fg, #ffffff);
+  border: 1px solid transparent;
+}
+
+.tabInactive {
+  background: var(--bi-surface, #ffffff);
+  color: var(--bi-primary-txt, #011d46);
+  border: 1px solid var(--bi-tab-border, #e8f1ff);
+}
+
+.tabInactive:hover { border-color: var(--bi-tab-hover-border); }
+
+@media (min-width: 768px) {
+  .tablist { gap: 16px; }
+  .tab { min-width: 144px; padding: 8px 24px; font-size: 14px; line-height: 20px; }
+}

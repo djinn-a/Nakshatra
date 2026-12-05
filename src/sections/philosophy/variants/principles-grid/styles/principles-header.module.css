@@ -1,0 +1,33 @@
+/* Single responsibility: Responsive split header styles for Principles Grid. */
+.section {
+  width: 100%; background: var(--pg-bg); color: var(--pg-ink);
+  font-family: var(--font-mulish), "Mulish", ui-sans-serif, system-ui, sans-serif;
+  padding: 2.5rem 1rem;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container { width: 100%; max-width: 80rem; margin: 0 auto; }
+.headerRow { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-bottom: 2.5rem; }
+.headerLeft { display: flex; flex-direction: column; gap: 0.5rem; width: 100%; }
+.headerRight { width: 100%; }
+.eyebrow {
+  font-size: 10px; font-weight: 700; line-height: 1.4; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--pg-primary); margin: 0 0 0.25rem;
+}
+.title { font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--pg-ink); margin: 0; }
+.description { font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--pg-ink-muted); margin: 0; }
+
+@media (min-width: 360px) { .title { font-size: 24px; } }
+@media (min-width: 480px) {
+  .headerLeft { gap: 0.75rem; }
+  .eyebrow { font-size: 16px; font-weight: 600; line-height: 1; margin-bottom: 0.5rem; }
+  .title { font-size: 48px; }
+}
+@media (min-width: 768px) {
+  .section { padding: 4rem 2rem; }
+  .headerRow { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 4rem; margin-bottom: 4rem; }
+  .headerLeft { width: 50%; }
+  .headerRight { width: 50%; padding-left: 2rem; }
+  .description { font-size: 20px; }
+}
+@media (min-width: 1024px) { .section { padding: 5rem 3.75rem; } .headerRow { margin-bottom: 5rem; } }
+@media (min-width: 1536px) { .container { max-width: 1400px; } }

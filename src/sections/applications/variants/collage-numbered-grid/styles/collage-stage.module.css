@@ -1,0 +1,29 @@
+/* Single responsibility: Proportional 532/539 collage stage & exact tile coordinates. */
+.stage {
+  position: relative;
+  width: 100%;
+  max-width: 324px;
+  aspect-ratio: 532 / 539;
+  flex-shrink: 0;
+  margin: 0 auto;
+}
+
+.tile1 { position: absolute; left: 0.19%; top: 0; width: 48.87%; height: 71.24%; overflow: hidden; }
+.tile2 { position: absolute; left: 51.13%; top: 0; width: 48.87%; height: 39.89%; overflow: hidden; }
+.tile3 { position: absolute; left: 51.13%; top: 28.76%; width: 48.87%; height: 71.24%; overflow: hidden; }
+
+.tileSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .stage { max-width: 532px; }
+}
+
+@media (min-width: 1024px) {
+  .stage { margin: 0; }
+}

@@ -1,0 +1,34 @@
+/* Single responsibility: Responsive xl-reversed split layout & 600/484 media frame. */
+.section {
+  width: 100%; background: var(--snm-bg); color: var(--snm-fg);
+  font-family: var(--snm-font-body); padding: 40px 16px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container {
+  width: 100%; max-width: 1400px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: space-between; gap: 40px;
+}
+.mediaCol { width: 100%; order: 2; }
+.imageFrame {
+  position: relative; width: 100%; aspect-ratio: 600 / 484;
+  border-radius: 23.56px; overflow: hidden;
+  border: 1px solid var(--snm-border);
+}
+.image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.contentCol { width: 100%; order: 1; display: flex; flex-direction: column; align-items: flex-start; }
+.contentInner { width: 100%; max-width: 600px; display: flex; flex-direction: column; gap: 20px; }
+
+@media (min-width: 768px) {
+  .section { padding: 56px 32px; }
+  .container { gap: 48px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 40px; }
+  .container { gap: 64px; }
+}
+@media (min-width: 1280px) {
+  .container { flex-direction: row; align-items: center; }
+  .mediaCol { width: 41.6667%; order: 1; }
+  .contentCol { width: 58.3333%; order: 2; align-items: flex-end; }
+}

@@ -1,0 +1,21 @@
+/* Single responsibility: Pure-CSS botanical leaf rotation (-90deg closed -> 0deg open). */
+
+.leafSvg {
+  overflow: visible;
+}
+
+.leafMainGroup {
+  transform-origin: 24px 24px;
+  transform: rotate(-90deg);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.leafMainGroup[data-open="true"] {
+  transform: rotate(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leafMainGroup {
+    transition: none;
+  }
+}

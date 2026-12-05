@@ -1,0 +1,42 @@
+/* Single responsibility: Responsive layout & glowing board container for Pipeline Stage Flow. */
+.section {
+  width: 100%; background: var(--pf-bg); color: var(--pf-fg);
+  font-family: var(--pf-font-body), sans-serif;
+  padding: 40px 16px; transition: background-color 0.3s ease, color 0.3s ease;
+}
+.container { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; }
+.header { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.headerLeft { display: flex; flex-direction: column; gap: 8px; }
+.headerRight { display: flex; flex-direction: column; justify-content: flex-end; }
+.eyebrow { margin: 0; font-size: 10px; font-weight: 800; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--pf-accent); }
+.title { margin: 0; font-family: var(--pf-font-display), sans-serif; font-size: 24px; font-weight: 800; line-height: 32px; color: var(--pf-fg); }
+.desc { margin: 0; font-size: 16px; line-height: 1.5; color: var(--pf-muted); }
+.board {
+  background: var(--pf-board); border: 1px solid var(--pf-border); border-radius: 16px;
+  padding: 32px 20px; width: 100%;
+  box-shadow: 0 1px 2px 0 var(--pf-glow-1), 0 2px 6px 2px var(--pf-glow-2);
+}
+.flowBar { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 24px; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+.flowLeft { color: var(--pf-muted); }
+.flowRight { color: var(--pf-accent); text-align: right; }
+.stages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: stretch; margin-bottom: 28px; }
+.legend { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; font-size: 10px; color: var(--pf-muted); }
+.legendLeft { display: flex; align-items: center; gap: 8px; }
+.legendDot { width: 8px; height: 8px; border-radius: 9999px; background: var(--pf-accent); flex-shrink: 0; }
+
+@media (min-width: 768px) {
+  .section { padding: 56px 32px; }
+  .headerLeft { gap: 16px; }
+  .eyebrow { font-size: 16px; font-weight: 600; }
+  .title { font-size: 48px; line-height: 1.3; }
+  .desc { font-size: 20px; line-height: 1.4; }
+  .flowBar { font-size: 12px; margin-bottom: 32px; }
+  .legend { flex-direction: row; align-items: center; font-size: 12px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 48px 80px; }
+  .header { flex-direction: row; margin-bottom: 56px; }
+  .headerLeft, .headerRight { width: 48%; }
+  .board { padding: 48px 32px; }
+  .stages { display: flex; flex-direction: row; gap: 16px; }
+}

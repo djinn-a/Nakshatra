@@ -1,0 +1,44 @@
+/* Single responsibility: Locally-scoped Beat scroll-timeline animations, keyframes, and gold shimmer text. */
+.goldText {
+  background: linear-gradient(110deg, #8a5a14 0%, #e7c27a 28%, #b98128 46%, #f3dca6 62%, #a8741f 82%, #8a5a14 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .beat {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1);
+      animation-fill-mode: both, forwards;
+      animation-direction: normal, reverse;
+      animation-timeline: --ns-pf;
+      animation-range: var(--b-r, contain 0% contain 0%), var(--b-o, contain 100% contain 100%);
+    }
+    .inFade { animation-name: paFade, none; }
+    .inOutFade { animation-name: paFade, paFade; }
+    .inBelowSm { animation-name: paBelowSm, none; }
+    .inBelowSmOutFade { animation-name: paBelowSm, paFade; }
+    .inBelowSmOutAbove { animation-name: paBelowSm, paAbove; }
+    .inBlurOutFade { animation-name: paBlur, paFade; }
+    .inLift { animation-name: paLift, none; }
+    .inShimmer { animation-name: paShimmer, none; }
+    .outAbove { animation-name: none, paAbove; }
+    .outShiftO { animation-name: none, paShiftO; }
+  }
+}
+
+:global([data-static-preview="true"]) .beat { animation: none !important; opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .beat { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+@keyframes paFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes paBelowSm { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes paAbove { from { opacity: 0; transform: translate3d(0, -32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes paBlur { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(1.03); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes paLift { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes paShiftO { from { opacity: var(--oo, 0); transform: translate3d(var(--ox, 0px), var(--oy, 0px), 0) scale(var(--os, 1)); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes paShimmer { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }

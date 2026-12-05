@@ -1,0 +1,37 @@
+/* Single responsibility: Responsive 2-col grid to xl horizontal flex 4-stat strip for Category Wave Hero. */
+.list {
+  margin: 0; display: grid; width: 100%; max-width: 353px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: flex-start; justify-content: flex-start;
+  column-gap: 24px; row-gap: 16px;
+}
+.item { display: flex; align-items: flex-start; gap: 12px; }
+.value {
+  margin: 0; flex-shrink: 0;
+  font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif;
+  font-size: 20px; line-height: 28px; font-weight: 700; color: var(--cw-fg);
+  transition: color 300ms ease;
+}
+.label {
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-size: 14px; line-height: 22px; font-weight: 400; color: var(--cw-muted);
+  transition: color 300ms ease;
+}
+.label0 { max-width: 106px; }
+.label1 { max-width: 120px; }
+.label2 { max-width: 106px; }
+.label3 { max-width: 106px; }
+@media (min-width: 640px) { .list { max-width: none; } }
+@media (min-width: 768px) {
+  .item { align-items: center; gap: 16px; }
+  .value { font-size: 32px; line-height: 40px; }
+  .label { font-size: 16px; line-height: 24px; }
+  .label0 { max-width: 131px; }
+  .label1 { max-width: 119px; }
+  .label2 { max-width: 85px; }
+  .label3 { max-width: 122px; }
+}
+@media (min-width: 1280px) {
+  .list { display: flex; width: 739px; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 24px; }
+  .item { flex-shrink: 0; }
+}

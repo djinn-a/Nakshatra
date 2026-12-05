@@ -1,0 +1,37 @@
+/* Single responsibility: Responsive 2-up mobile snap carousel -> 2-col -> 4-col grid and shadow-numeral cards. */
+.carouselWrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.track {
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.card { width: calc(50% - 8px); min-width: 156px; flex-shrink: 0; scroll-snap-align: start; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.numeralStage { position: relative; display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-top: 8px; user-select: none; }
+.numeralClip { overflow: hidden; padding: 4px 4px 0; }
+.numeral { display: block; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 48px; line-height: 0.76; letter-spacing: -0.025em; color: var(--gwu-numeral); transform: translateY(2px); }
+.shadowWrap { pointer-events: none; position: relative; z-index: 10; margin-top: -5px; display: flex; justify-content: center; }
+.shadowSvg { width: 48px; height: auto; opacity: 0.85; }
+.cardCopy { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+.cardTitle { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: var(--gwu-heading); }
+.cardDesc { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 14px; line-height: 22px; color: var(--gwu-body); text-wrap: balance; }
+
+@media (min-width: 768px) {
+  .carouselWrap { gap: 32px; }
+  .track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; overflow: visible; padding-bottom: 0; }
+  .card { width: 100%; min-width: 0; gap: 24px; }
+  .numeral { font-size: 56px; }
+  .shadowSvg { width: 65px; }
+  .cardCopy { gap: 12px; }
+  .cardTitle { font-size: 20px; line-height: 28px; }
+  .cardDesc { font-size: 16px; line-height: 24px; }
+}
+@media (min-width: 1024px) {
+  .track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

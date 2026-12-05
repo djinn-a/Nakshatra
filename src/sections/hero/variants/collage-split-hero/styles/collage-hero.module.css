@@ -1,0 +1,48 @@
+/* Single responsibility: Responsive 50/45 split layout, breadcrumb & media collage styles. */
+.section {
+  width: 100%; background: var(--ch-bg); color: var(--ch-fg);
+  font-family: var(--ch-font-body), sans-serif;
+  padding: 24px 16px 48px; transition: background-color 0.3s ease, color 0.3s ease;
+}
+.container { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+.breadcrumbList { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.breadcrumbItem { display: flex; align-items: center; gap: 8px; }
+.crumbLink { color: var(--ch-fg); font-size: 14px; text-decoration: none; opacity: 0.85; }
+.crumbCurrent { color: var(--ch-accent); font-size: 14px; font-weight: 600; }
+.crumbChevron { width: 14px; height: 14px; color: var(--ch-fg); flex-shrink: 0; }
+
+.row { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 28px; }
+.textCol { display: flex; flex-direction: column; width: 100%; align-items: flex-start; }
+.eyebrow {
+  font-size: 10px; font-weight: 600; line-height: 16px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--ch-accent); margin-bottom: 10px;
+}
+.title {
+  margin: 0 0 14px; font-family: var(--ch-font-display), sans-serif;
+  font-size: 26px; font-weight: 800; line-height: 1.22; color: var(--ch-fg);
+}
+.desc { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: var(--ch-muted); }
+
+.mediaCol { position: relative; width: 100%; max-width: 600px; aspect-ratio: 600 / 484; flex-shrink: 0; }
+.mainSingle { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; }
+.mainCollage { position: absolute; right: 0; top: 0; width: 75%; aspect-ratio: 454 / 420; border-radius: 24px; overflow: hidden; }
+.secondaryCard {
+  position: absolute; left: 0; bottom: 20px; width: 42%; aspect-ratio: 256 / 240;
+  border-radius: 18px; border: 4px solid var(--ch-bg); overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+}
+.mediaImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@media (min-width: 768px) {
+  .section { padding: 48px 32px 64px; }
+  .eyebrow { font-size: 16px; line-height: 1; margin-bottom: 16px; }
+  .title { font-size: 52px; margin-bottom: 20px; }
+  .desc { font-size: 20px; line-height: 1.5; margin-bottom: 24px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 48px; }
+  .crumbLink, .crumbCurrent { font-size: 16px; }
+  .row { flex-direction: row; gap: 50px; }
+  .textCol { width: 50%; }
+  .mediaCol { width: 45%; }
+}

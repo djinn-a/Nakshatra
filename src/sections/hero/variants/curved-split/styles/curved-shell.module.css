@@ -1,0 +1,50 @@
+/* Single responsibility: Curved Split Hero 100svh root shell, theme gradient, and container-query layout. */
+
+.section {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  container-type: inline-size;
+  background: linear-gradient(180deg, var(--cs-bg-end) 0%, var(--cs-bg-start) 55%, var(--cs-bg-start) 100%);
+  color: var(--cs-fg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.inner {
+  position: relative;
+  z-index: 10;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 256px 16px 32px;
+}
+
+.col {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 638px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+@container (min-width: 640px) {
+  .inner { padding-left: 24px; padding-right: 24px; }
+}
+
+@container (min-width: 768px) {
+  .section { justify-content: center; }
+  .inner { padding: 64px 32px; }
+}
+
+@container (min-width: 1024px) {
+  .inner { padding: 80px 48px; }
+  .col { padding-right: 10px; }
+}
+
+:global([data-static-preview="true"]) .section { height: 100svh !important; min-height: 100svh !important; }

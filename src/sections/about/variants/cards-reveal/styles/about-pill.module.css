@@ -1,0 +1,40 @@
+/* Single responsibility: Scroll-driven pill trajectory, leaf swell, and capsule unfurl animations on --cards. */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .pillTrajectory { will-change: transform; transform-origin: center; animation: pill-traj linear both; animation-timeline: --cards; animation-range: contain 0% contain 70%; }
+    .pillCapsule { will-change: clip-path, transform, opacity; transform-origin: left center; animation: pill-cap linear both; animation-timeline: --cards; animation-range: contain 0% contain 70%; }
+    .pillIcon { will-change: transform; transform-origin: center; animation: pill-ico linear both; animation-timeline: --cards; animation-range: contain 0% contain 70%; }
+    .pillLabel { will-change: transform, opacity; animation: pill-lbl linear both; animation-timeline: --cards; animation-range: contain 0% contain 70%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillTrajectory, .pillCapsule, .pillIcon, .pillLabel { animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+:global([data-static-preview="true"]) .pillTrajectory,
+:global([data-static-preview="true"]) .pillCapsule,
+:global([data-static-preview="true"]) .pillIcon,
+:global([data-static-preview="true"]) .pillLabel {
+  animation: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; align-self: center !important;
+}
+
+@keyframes pill-traj {
+  0%, 74.29% { transform: translate3d(var(--pill-start-x), var(--pill-start-y), 0); }
+  100% { transform: translate3d(var(--pill-end-x), var(--pill-end-y), 0); }
+}
+@keyframes pill-cap {
+  0% { opacity: 0; clip-path: inset(0 calc(100% - 44px) 0 0 round 999px); transform: scale(0.35); }
+  8.57% { opacity: 1; clip-path: inset(0 calc(100% - 44px) 0 0 round 999px); transform: scale(0.72); }
+  31.43% { opacity: 1; clip-path: inset(0 calc(100% - 44px) 0 0 round 999px); transform: scale(1.6); }
+  48.57%, 100% { opacity: 1; clip-path: inset(0 0% 0 0 round 999px); transform: scale(1.6); }
+}
+@keyframes pill-ico {
+  0% { transform: rotate(-36deg) scale(0.55); }
+  8.57% { transform: rotate(-20deg) scale(0.82); }
+  31.43% { transform: rotate(4deg) scale(1.26); }
+  48.57%, 100% { transform: rotate(0deg) scale(1.24); }
+}
+@keyframes pill-lbl {
+  0%, 31.43% { opacity: 0; transform: translate3d(-14px, 0, 0); }
+  48.57%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}

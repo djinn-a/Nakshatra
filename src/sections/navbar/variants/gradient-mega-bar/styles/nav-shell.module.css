@@ -1,0 +1,28 @@
+.root { width: 100%; position: relative; font-family: var(--ns-font-body); }
+.topBar { width: 100%; background: var(--ns-accent); color: var(--ns-accent-fg); padding: 6px 16px; position: relative; z-index: 50; }
+.topBarInner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: flex-end; align-items: center; font-size: 12px; font-weight: 500; letter-spacing: 0.025em; flex-wrap: wrap; gap: 4px; }
+.topBarLink { display: inline-flex; align-items: center; color: inherit; text-decoration: none; transition: opacity 180ms; }
+.topBarLink:hover, .topBarBtn:hover { opacity: 0.8; }
+.topBarIcon { width: 14px; height: 14px; margin-right: 6px; flex-shrink: 0; }
+.topBarDivider { margin: 0 12px; opacity: 0.5; }
+.topBarBtn { background: transparent; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.nav { width: 100%; position: sticky; top: 0; z-index: 50; background: linear-gradient(90deg, var(--ns-accent) 0%, color-mix(in srgb, var(--ns-accent) 22%, #050811) 100%); color: #ffffff; }
+.mobileBar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+.desktopBar { display: none; max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+.desktopRow { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+.leftGroup { display: flex; align-items: center; gap: 64px; }
+.brandLink { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; text-decoration: none; font-family: var(--ns-font-display); font-weight: 700; font-size: 20px; }
+.logoMobile { height: 40px; width: auto; filter: brightness(0) invert(1); }
+.logoDesktop { height: 44px; width: auto; filter: brightness(0) invert(1); }
+.navList { display: flex; align-items: center; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.navTrigger { color: #ffffff; font-weight: 600; font-size: 16px; padding: 24px 0; display: inline-flex; align-items: center; gap: 6px; background: transparent; border: 0; cursor: pointer; text-decoration: none; transition: opacity 180ms; }
+.navTrigger:hover { opacity: 0.82; }
+.megaWrap { position: absolute; top: 80px; left: 0; width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28); background: linear-gradient(90deg, var(--ns-accent) 0%, color-mix(in srgb, var(--ns-accent) 22%, #050811) 100%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 260ms ease, visibility 260ms ease; }
+.megaWrapOpen { opacity: 1; visibility: visible; pointer-events: auto; }
+.menuToggle { padding: 8px; margin-right: -8px; background: transparent; border: 0; color: #ffffff; cursor: pointer; display: inline-flex; }
+.chev { width: 16px; height: 16px; transition: transform 200ms ease; }
+.chevOpen { transform: rotate(180deg); }
+@media (min-width: 480px) { .topBar { padding: 6px 24px; } .mobileBar { padding: 12px 24px; } }
+@media (min-width: 1024px) { .topBar { padding: 6px 32px; } .mobileBar { display: none; } .desktopBar { display: block; } }
+@media (min-width: 1536px) { .topBarInner, .desktopBar { max-width: 1400px; } }
+@media (min-width: 1920px) { .topBarInner, .desktopBar { max-width: 1600px; } }

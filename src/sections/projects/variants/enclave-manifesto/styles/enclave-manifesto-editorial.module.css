@@ -1,0 +1,32 @@
+/* Single responsibility: Container-aware editorial card layout and fluid typography across Mobile, Tablet, and Desktop. */
+
+.editorialArticle {
+  position: absolute; top: 48svh; left: 6cqi; right: 6cqi;
+  display: flex; flex-direction: column; justify-content: flex-start; transition: color 300ms ease;
+}
+.editorialHeading {
+  margin-top: 0.25rem; text-align: left; font-size: clamp(1.15rem, 5cqi, 1.45rem);
+  line-height: 1.3; font-weight: 700; color: var(--em-heading);
+}
+.editorialBody {
+  margin-top: 0.75rem; text-align: left; font-size: clamp(0.875rem, 3.6cqi, 1rem);
+  line-height: 1.55; color: var(--em-body);
+}
+.mobileHeading { display: inline; }
+.desktopHeading, .desktopFooter { display: none; }
+.mobileMeta { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+
+@container manifesto (min-width: 560px) and (max-width: 819px) {
+  .editorialArticle { top: 53svh; left: 10cqi; right: 10cqi; }
+  .editorialHeading { font-size: clamp(1.35rem, 3.2cqi, 1.85rem); }
+  .editorialBody { font-size: clamp(0.95rem, 2.2cqi, 1.1rem); max-width: 36rem; }
+}
+
+@container manifesto (min-width: 820px) {
+  .editorialArticle { top: 20svh; left: 65cqi; right: 4cqi; }
+  .editorialHeading { font-size: clamp(1.35rem, 2.5cqi, 2.85rem); line-height: 1.28; font-weight: 600; }
+  .editorialBody { margin-top: 1.25rem; font-size: clamp(0.9rem, 1.35cqi, 1.2rem); line-height: 1.6; max-width: 28rem; }
+  .mobileHeading, .mobileIndex { display: none; }
+  .desktopHeading, .mobileMeta { display: block; }
+  .desktopFooter { display: flex; }
+}

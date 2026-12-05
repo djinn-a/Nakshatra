@@ -1,0 +1,43 @@
+/* Single responsibility: Responsive definition-list & custom bullet-list styles. */
+.defList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+}
+
+.defRow {
+  width: 100%;
+  text-align: justify;
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.defTerm { display: inline; font-weight: 700; color: var(--bda-primary-txt, #011d46); }
+.defDescPrimary { display: inline; margin: 0; font-weight: 400; color: var(--bda-primary-txt, #011d46); }
+.defDescSecondary { display: inline; margin: 0; font-weight: 400; color: var(--bda-secondary-txt, #5e676d); }
+
+.bulletList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.bulletItem { width: 100%; padding-left: 8px; display: flex; align-items: flex-start; gap: 8px; }
+.bulletDot { width: 4px; height: 4px; margin-top: 8px; border-radius: 9999px; background-color: var(--bda-secondary-txt, #5e676d); flex-shrink: 0; }
+.bulletText { flex: 1; text-align: justify; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 14px; line-height: 22px; color: var(--bda-secondary-txt, #5e676d); }
+
+@media (min-width: 768px) {
+  .defList, .bulletList { gap: 12px; }
+  .defRow, .bulletText { font-size: 18px; line-height: 30px; }
+  .bulletItem { padding-left: 24px; gap: 12px; }
+  .bulletDot { width: 8px; height: 8px; margin-top: 12px; }
+}

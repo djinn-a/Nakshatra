@@ -1,0 +1,48 @@
+/* Single responsibility: Mobile (< 1024px) Phase 4 sticky rise & scale-in for Results panel. */
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mCollageStage {
+      display: block !important;
+      position: absolute !important;
+      inset: 0;
+      z-index: 20;
+    }
+    .mStageDimVeil {
+      display: none !important;
+    }
+    .mResultsPanel {
+      position: absolute !important;
+      inset: 0;
+      height: 100svh;
+      z-index: 35;
+      overflow: hidden;
+      will-change: transform, border-radius;
+      animation: mResultsRise linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .mResultsInner {
+      animation: mResultsInner linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes mResultsRise {
+  0%, 64% { transform: translate3d(0, 102%, 0) scale3d(0.84, 0.84, 1); border-radius: 28px; }
+  75% { transform: translate3d(0, 16%, 0) scale3d(0.9, 0.9, 1); border-radius: 24px; }
+  88%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); border-radius: 0px; }
+}
+@keyframes mResultsInner {
+  0%, 72% { opacity: 0; transform: translate3d(0, 22px, 0); }
+  88%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mCollageStage, .mResultsPanel, .mResultsInner {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

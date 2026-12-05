@@ -1,0 +1,38 @@
+/* Single responsibility: Responsive layout, map, card watermark & hover lift for Visit Cards. */
+.outer { width: 100%; background-color: var(--vc-bg); padding: 32px 16px 64px; transition: background-color 300ms; }
+.inner { margin: 0 auto; display: flex; max-width: 1280px; flex-direction: column; }
+.section { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.heading { margin: 0; width: 100%; max-width: 896px; text-align: center; color: var(--vc-heading); font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 24px; line-height: 32px; font-weight: 700; }
+.mapWrap { position: relative; display: flex; width: 100%; max-width: 768px; justify-content: center; overflow: hidden; }
+.mapImg { width: 100%; height: auto; object-fit: contain; user-select: none; pointer-events: none; filter: var(--vc-map-filter); }
+.grid { display: grid; width: 100%; grid-template-columns: 1fr; gap: 24px; }
+.card {
+  position: relative; display: flex; height: 100%; flex-direction: column; justify-content: space-between;
+  overflow: hidden; border-radius: 24px; background-color: var(--vc-card-bg); border: 1px solid var(--vc-card-border);
+  padding: 24px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: transform 200ms ease, background-color 300ms, border-color 300ms;
+}
+.card:hover { transform: translateY(-2px); }
+.decor { pointer-events: none; position: absolute; right: -56px; top: -64px; width: 160px; height: 160px; user-select: none; opacity: var(--vc-decor-opacity); }
+.decorImg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cardBody { position: relative; z-index: 10; display: flex; min-width: 0; max-width: 320px; flex-direction: column; align-items: flex-start; gap: 16px; }
+.cardTitle { margin: 0; align-self: stretch; color: var(--vc-title); font-weight: 600; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 20px; line-height: 28px; }
+.channelRow { display: flex; align-items: flex-start; gap: 16px; text-decoration: none; transition: color 150ms; }
+.channelLink:hover .channelText, .channelLink:focus-visible .channelText { text-decoration: underline; text-underline-offset: 4px; color: var(--vc-primary); }
+.icon { width: 28px; height: 28px; flex-shrink: 0; color: var(--vc-primary); }
+.channelText { min-width: 0; overflow-wrap: anywhere; color: var(--vc-body); font-weight: 400; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 14px; line-height: 22px; transition: color 150ms; }
+@media (min-width: 640px) {
+  .outer { padding-left: 24px; padding-right: 24px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .outer { padding-bottom: 90px; }
+  .section { gap: 36px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .card { padding: 32px; }
+  .decor { right: -64px; top: -80px; width: 200px; height: 200px; }
+  .cardTitle { font-size: 24px; line-height: 32px; }
+  .icon { width: 32px; height: 32px; }
+  .channelText { font-size: 18px; line-height: 30px; }
+}
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

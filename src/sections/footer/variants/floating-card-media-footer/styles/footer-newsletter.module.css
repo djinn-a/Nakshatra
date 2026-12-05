@@ -1,0 +1,17 @@
+.wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; width: 100%; max-width: 768px; }
+.copy { display: flex; flex-direction: column; max-width: 280px; }
+.heading { margin: 0 0 4px; font-family: var(--ns-font-display); font-size: 16px; font-weight: 600; color: var(--ns-fg); }
+.desc { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ns-muted); }
+.form { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.inputRow { display: flex; width: 100%; gap: 8px; }
+.input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 7px; border: 1px solid var(--ns-border); background: var(--ns-bg); color: var(--ns-fg); font-size: 14px; outline: none; }
+.input:focus { border-color: var(--ns-accent); }
+.submitBtn { padding: 10px 20px; border-radius: 7px; border: 0; background: var(--ns-accent); color: var(--ns-accent-fg); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.consent { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--ns-muted); line-height: 1.4; cursor: pointer; }
+.checkbox { margin-top: 2px; width: 14px; height: 14px; flex-shrink: 0; accent-color: var(--ns-accent); }
+.privacyLink { color: var(--ns-accent); text-decoration: none; }
+.privacyLink:hover { text-decoration: underline; }
+.error { margin: 0; font-size: 12px; color: #ef4444; }
+.success { margin: 0; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ns-fg); }
+.checkIcon { width: 20px; height: 20px; color: #00d95f; flex-shrink: 0; }
+@media (min-width: 1024px) { .wrap { flex-direction: row; align-items: center; gap: 36px; width: auto; margin-left: auto; } .form { width: auto; } .inputRow { width: auto; gap: 12px; } .input { flex: none; width: 240px; } }

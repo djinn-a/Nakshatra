@@ -1,0 +1,43 @@
+/* Mobile/tablet horizontal snap-scroll carousel & prev/next controls */
+.wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 24px; }
+.trackOuter { width: 100%; overflow: hidden; position: relative; }
+
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  gap: 20px;
+  padding-inline: 16px;
+}
+
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline: 2px solid var(--pr-ring); outline-offset: 2px; }
+.slide { display: flex; flex-shrink: 0; scroll-snap-align: start; }
+
+.nav { display: flex; width: 100%; align-items: center; justify-content: space-between; padding-inline: 16px; }
+
+.navBtn {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  border: 1px solid var(--pr-nav-bg);
+  background-color: var(--pr-nav-bg);
+  color: var(--pr-nav-fg);
+  cursor: pointer;
+  transition: color 200ms ease-out, background-color 200ms ease-out, opacity 200ms ease-out;
+}
+
+.navBtn:hover { opacity: 0.9; }
+.navBtn:disabled { background-color: var(--pr-nav-disabled-bg); color: var(--pr-nav-disabled-fg); cursor: not-allowed; opacity: 1; }
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) {
+  .nav { padding-inline: 0; }
+}

@@ -1,0 +1,43 @@
+.section { width: 100%; background: var(--app-bg); padding: 32px 16px; transition: background-color 300ms ease, color 300ms ease; }
+.container { width: 100%; max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.header { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-radius: 32px; }
+.eyebrowLine { display: inline-block; width: 25px; height: 1px; background: var(--app-line); opacity: 0.45; flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--app-heading); user-select: none; }
+.heading { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--app-heading); font-size: 20px; line-height: 28px; margin: 0; }
+.description { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; color: var(--app-body); font-size: 16px; line-height: 24px; max-width: 1030px; margin: 0 auto; }
+.splitRow { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.imageShell { position: relative; margin: 0 auto; flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 100%; max-width: 358px; }
+.imageDesktop { display: none; width: 100%; align-items: center; justify-content: center; }
+.imageMobile { display: flex; width: 100%; align-items: center; justify-content: center; }
+.imgDesktop { width: 578px; height: 420px; object-fit: contain; border-radius: 20px; user-select: none; }
+.imgMobile { width: 100%; height: auto; aspect-ratio: 358 / 260; object-fit: contain; border-radius: 16px; user-select: none; }
+.grid { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.item { display: flex; align-items: flex-start; gap: 8px; }
+.itemNum { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--app-heading); font-size: 16px; line-height: 24px; flex-shrink: 0; user-select: none; }
+.itemBody { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 4px; }
+.itemTitle { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--app-heading); font-size: 16px; line-height: 24px; margin: 0; }
+.itemDesc { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; color: var(--app-body); font-size: 14px; line-height: 22px; margin: 0; }
+@media (min-width: 768px) {
+  .section { padding: 60px 24px; }
+  .container { gap: 60px; }
+  .header { gap: 16px; }
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .description { font-size: 18px; line-height: 30px; }
+  .imageShell { max-width: 578px; }
+  .imageDesktop { display: flex; }
+  .imageMobile { display: none; }
+  .grid { gap: 24px; }
+  .item { gap: 16px; }
+  .itemNum, .itemTitle { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .itemBody { gap: 8px; }
+  .itemDesc { font-size: 16px; line-height: 24px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .splitRow { flex-direction: row; align-items: center; gap: 80px; }
+  .imageShell { margin: 0; width: 578px; }
+  .grid { flex: 1; align-self: center; }
+}

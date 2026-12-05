@@ -1,0 +1,22 @@
+.cardShell { position: relative; flex-shrink: 0; display: flex; flex-direction: column; width: 182px; height: 288px; padding: 22px 14px 10px; overflow: visible; }
+.rotatedBack { position: absolute; transform-origin: top left; border-radius: 12px; width: 155.78px; height: 239.88px; left: 58.08px; top: 10.92px; transform: rotate(16deg); transition: transform 300ms ease; }
+.cardShell:hover .rotatedBack { transform: rotate(18deg); }
+.accentNavy { background: var(--ac-navy); }
+.accentPrimary { background: var(--ac-primary); }
+.cardFront { position: relative; z-index: 10; flex: 1; width: 100%; background: var(--ac-card-bg); border-radius: 12px; border: 1px solid var(--ac-card-border); display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; padding: 24px 8px 16px; gap: 16px; transition: background-color 300ms ease, border-color 300ms ease; }
+.cardTitle { width: 100%; text-wrap: balance; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 16px; line-height: 24px; font-weight: 700; margin: 0; }
+.titleNavy { color: var(--ac-navy-text); }
+.titlePrimary { color: var(--ac-primary-text); }
+.cardDesc { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; color: var(--ac-body); font-size: 12px; line-height: 16px; margin: 0; }
+.badgeCircle { position: absolute; z-index: 20; left: 50%; transform: translateX(-50%); top: 0; width: 32px; height: 32px; border-radius: 9999px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #ffffff; box-shadow: 0 2px 6px rgba(1, 29, 70, 0.16); user-select: none; }
+.badgeNum { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 12px; }
+@media (min-width: 768px) {
+  .cardShell { width: 320px; height: auto; min-height: 384px; padding: 32px 20px 8px; margin: 0 auto; scroll-snap-align: start; }
+  .rotatedBack { border-radius: 21px; width: 240px; height: 320px; left: 118px; top: 8px; transform: rotate(25.06deg); }
+  .cardShell:hover .rotatedBack { transform: rotate(27deg); }
+  .cardFront { border-radius: 21px; border-width: 2px; padding: 56px 20px 16px; gap: 8px; }
+  .cardTitle { font-size: 24px; line-height: 32px; font-weight: 600; }
+  .cardDesc { font-size: 16px; line-height: 24px; }
+  .badgeCircle { top: 5.5px; width: 56px; height: 56px; }
+  .badgeNum { font-size: 20px; }
+}

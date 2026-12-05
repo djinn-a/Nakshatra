@@ -1,0 +1,37 @@
+/* Single responsibility: Mobile horizontal snap-scroll track and arrow nav buttons for GranuleGridProducts. */
+.carouselWrap { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 20px; }
+.viewportClip { width: 100%; overflow: hidden; position: relative; }
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 16px;
+  gap: 20px;
+  padding: 12px 16px;
+  margin: -12px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.track::-webkit-scrollbar { display: none; }
+.slide { flex-shrink: 0; scroll-snap-align: start; }
+.navRow { display: flex; width: 100%; align-items: center; justify-content: space-between; padding: 0 16px; }
+.navBtn {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40px;
+  border: 1px solid var(--gg-nav-bg);
+  background-color: var(--gg-nav-bg);
+  color: var(--gg-nav-fg);
+  cursor: pointer;
+  transition: opacity 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+}
+.navBtn:hover:not(:disabled) { opacity: 0.9; }
+.navBtn:disabled { background-color: var(--gg-bg); color: var(--gg-nav-bg); cursor: not-allowed; opacity: 0.5; }
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) { .navRow { padding: 0; } }
+@media (min-width: 1024px) { .navRow { display: none; } }

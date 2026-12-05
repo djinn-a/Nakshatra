@@ -1,0 +1,44 @@
+/* Single responsibility: Pure-CSS --lifestyle-scroll track, sticky 100svh viewport, Fluid Ink heading & Editorial Rise header. */
+.lifestyleTrack { position: relative; width: 100%; background-color: var(--ls-bg, #f5f2ea); transition: background-color 300ms ease; }
+.fluidNatureText {
+  background-image: var(--ls-ink-grad, linear-gradient(110deg, #1d4734 0%, #2f6b4f 22%, #d29b42 42%, #1d4734 56%, #a8a29e 68%, #a8a29e 100%));
+  background-size: 280% 100%;
+  background-position: 0% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .lifestyleTrack { height: 480svh; view-timeline-name: --lifestyle-scroll; view-timeline-axis: block; }
+    .stickyViewport { position: sticky; top: 0; height: 100svh; width: 100%; overflow: clip; background-color: var(--ls-bg, #f5f2ea); transition: background-color 300ms ease; }
+    .fluidNatureText {
+      background-position: 100% 50%;
+      will-change: background-position;
+      animation: fluid-ink-inject linear both;
+      animation-timeline: --lifestyle-scroll;
+      animation-range: entry 40% contain 10%;
+    }
+    .v2HeaderTop {
+      position: absolute; top: 36px; left: 50%;
+      width: min(1313px, calc(100% - 32px)); transform: translate3d(-50%, 0, 0); z-index: 10;
+      will-change: transform, opacity;
+      animation: v2-header-up linear both;
+      animation-timeline: --lifestyle-scroll;
+      animation-range: contain 8% contain 22%;
+    }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .lifestyleTrack { height: 560svh; }
+    .v2HeaderTop { top: 48px; width: min(1313px, calc(100% - 80px)); }
+  }
+}
+@media (max-width: 1023px) { .v2HeaderTop { padding-top: 36px; } }
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) { .v2HeaderTop { padding-top: 0; } }
+}
+@keyframes fluid-ink-inject { 0% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes v2-header-up { from { transform: translate3d(-50%, 0, 0); opacity: 1; } to { transform: translate3d(-50%, -280px, 0); opacity: 0; } }
+:global([data-static-preview="true"]) .lifestyleTrack { height: 100svh !important; }
+:global([data-static-preview="true"]) .stickyViewport { position: relative !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .v2HeaderTop { animation: none !important; transform: translate3d(-50%, 0, 0) !important; opacity: 1 !important; }

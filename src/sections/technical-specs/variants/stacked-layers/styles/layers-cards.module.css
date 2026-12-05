@@ -1,0 +1,26 @@
+/* Single responsibility: Elevated 4-card vertical layer stack styles. */
+.stack {
+  display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%;
+}
+.card {
+  width: 100%; background: var(--sl-surface); border-radius: 12px; padding: 16px;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 1px solid var(--sl-card-border);
+  box-shadow: 0 10px 12px 6px rgba(0, 0, 0, 0.05);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.tag {
+  font-size: 12px; font-weight: 400; line-height: 16px;
+  text-transform: uppercase; color: var(--sl-accent);
+}
+.cardTitle {
+  font-size: 16px; font-weight: 700; line-height: 24px;
+  text-transform: uppercase; color: var(--sl-fg); margin: 4px 0 0;
+}
+.cardDesc {
+  font-size: 12px; font-weight: 400; line-height: 16px; color: var(--sl-muted); margin: 0;
+}
+@media (min-width: 768px) {
+  .stack { gap: 16px; }
+  .card { padding: 24px; }
+}

@@ -1,0 +1,44 @@
+/* Single responsibility: Mobile/tablet full-bleed sticky heading, 3D deck stage & static-preview lock. */
+
+.mStickyViewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-height: 100svh;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.mSection { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; max-width: 100%; height: 100%; gap: clamp(20px, 3svh, 28px); }
+.mHeader { position: relative; z-index: 20; display: flex; flex-direction: column; align-items: center; width: 100%; gap: 12px; }
+.mTitleGroup { display: flex; flex-direction: column; align-items: center; width: 100%; gap: 10px; }
+.mTitle { margin: 0; width: 100%; color: var(--hd-title); font-family: var(--font-playfair), serif; font-size: 20px; font-weight: 700; line-height: 26px; text-align: center; }
+.mSubtitle { margin: 0; width: 100%; color: var(--hd-subtitle); font-family: var(--font-dm-sans), sans-serif; font-size: 13px; font-weight: 400; line-height: 18px; text-align: center; }
+.mDeckStage {
+  --harmony-mobile-card-height: clamp(280px, 42svh, 340px);
+  position: relative; width: 100%; max-width: 100%; height: calc(var(--harmony-mobile-card-height) + 36px); min-height: calc(var(--harmony-mobile-card-height) + 36px); flex-shrink: 0;
+  border-radius: 14px; clip-path: inset(-36px -16px -8px -16px);
+  perspective: 900px; transform-style: preserve-3d;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .mStickyViewport { padding: 24px; }
+  .mTitle { font-size: 28px; line-height: 36px; }
+  .mSubtitle { max-width: 640px; font-size: 15px; line-height: 22px; }
+  .mDeckStage { --harmony-mobile-card-height: clamp(340px, 42svh, 400px); border-radius: 18px; clip-path: inset(-36px -24px -8px -24px); }
+}
+
+@media (min-width: 1024px) { .mStickyViewport { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .mStickyViewport { position: relative !important; height: auto !important; max-height: none !important; padding: 48px 16px !important; }
+  .mDeckStage { height: auto !important; clip-path: none !important; display: flex !important; flex-direction: column !important; gap: 16px !important; }
+}
+
+:global([data-static-preview="true"]) .mStickyViewport { position: relative !important; top: auto !important; height: 100svh !important; max-height: 100svh !important; }

@@ -1,0 +1,43 @@
+/* Single responsibility: Compositor-only Beat scroll animation primitives and theme-adaptive gold shimmer text. */
+
+.goldText {
+  background: var(--ft-gold-grad, linear-gradient(110deg, #8a5a14 0%, #e7c27a 28%, #b98128 46%, #f3dca6 62%, #a8741f 82%, #8a5a14 100%));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .beat {
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1);
+      animation-fill-mode: both, forwards;
+      animation-direction: normal, reverse;
+      animation-timeline: --triptych-film;
+      animation-range: var(--b-r, contain 0% contain 0%), var(--b-o, contain 100% contain 100%);
+    }
+    .inFade { animation-name: ftFade, none; }
+    .inOutFade { animation-name: ftFade, ftFade; }
+    .inBelow { animation-name: ftBelow, none; }
+    .inBelowSm { animation-name: ftBelowSm, none; }
+    .outAbove { animation-name: none, ftAbove; }
+    .inSettle { animation-name: ftSettle, none; }
+    .inLift { animation-name: ftLift, none; }
+    .inDezoom { animation-name: ftDezoom, none; }
+    .inShimmer { animation-name: ftShimmer, none; }
+  }
+}
+
+@keyframes ftFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ftBelow { from { opacity: 0; transform: translate3d(0, 32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ftBelowSm { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ftAbove { from { opacity: 0; transform: translate3d(0, -32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes ftSettle { from { opacity: 0; transform: translate3d(0, 10px, 0) scale(1.03); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes ftLift { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes ftDezoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+@keyframes ftShimmer { from { background-position: 100% 50%; } to { background-position: 0% 50%; } }
+:global([data-static-preview="true"]) .beat { animation: none !important; opacity: 1 !important; transform: none !important; }

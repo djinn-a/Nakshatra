@@ -1,0 +1,38 @@
+.card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 28px;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--ci-accent) 22%, var(--ci-border));
+  background: linear-gradient(102deg, color-mix(in srgb, var(--ci-accent) 16%, transparent) 0%, color-mix(in srgb, var(--ci-accent) 10%, transparent) 28%, transparent 100%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+.mediaWrap { position: relative; order: 2; width: 100%; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; background: var(--ci-accent); }
+.img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mobileScrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(2, 6, 23, 0.45), transparent); }
+.content { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.metaRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ci-accent); }
+.pill { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--ci-border); background: var(--ci-card-bg); font-size: 11px; font-weight: 600; color: var(--ci-muted); }
+.title { margin: 0; font-size: 20px; font-weight: 800; line-height: 1.25; color: var(--ci-fg); }
+.desc { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.55; color: var(--ci-muted); }
+.cta { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ci-accent); text-decoration: none; transition: gap 180ms ease; }
+.cta:hover { gap: 10px; }
+.arrow { width: 15px; height: 15px; }
+@media (min-width: 768px) {
+  .card { flex-direction: row; align-items: center; gap: 32px; padding: 36px 40px; border-radius: 32px; box-shadow: none; }
+  .mediaWrap { order: 0; width: 48%; border-radius: 14px; }
+  .mobileScrim { display: none; }
+  .label, .pill { font-size: 12px; }
+  .title { font-size: 26px; }
+  .desc { font-size: 16px; }
+  .cta { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .card { gap: 64px; padding: 40px 60px; }
+  .mediaWrap { width: 486px; height: 280px; aspect-ratio: auto; flex-shrink: 0; }
+  .title { font-size: 30px; }
+}

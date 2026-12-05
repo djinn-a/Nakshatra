@@ -1,0 +1,49 @@
+/* Single responsibility: Mobile stacked cards (<768px) + fluid 3-col grid comparison table (md+). */
+.card {
+  width: 100%;
+  background-color: var(--bat-surface);
+  border-radius: 12px;
+  border: 1px solid var(--bat-border-card);
+  box-shadow: var(--bat-shadow-help);
+  overflow: hidden;
+}
+
+.headerRow { display: none; }
+.body { width: 100%; display: flex; flex-direction: column; }
+
+.row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--bat-border-card);
+}
+.row:last-child { border-bottom: 0; }
+
+.cellLayer { display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 9999px; background-color: var(--bat-primary); flex-shrink: 0; }
+.layerText { color: var(--bat-ink); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.cellBlock { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mobileLabel { color: var(--bat-primary); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+.focusText { color: var(--bat-ink-muted); font-size: 14px; font-weight: 400; line-height: 1.5; }
+.benefitText { color: var(--bat-ink-muted); font-size: 14px; font-weight: 600; line-height: 1.5; }
+
+@media (min-width: 768px) {
+  .headerRow {
+    display: grid;
+    grid-template-columns: minmax(140px, 1.1fr) minmax(180px, 1.7fr) minmax(160px, 1.3fr);
+    background-color: var(--bat-primary-pale);
+    border-bottom: 1px solid var(--bat-border-card);
+  }
+  .headerCell { padding: 14px 16px; color: var(--bat-ink); font-size: 14px; font-weight: 700; text-transform: uppercase; }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(140px, 1.1fr) minmax(180px, 1.7fr) minmax(160px, 1.3fr);
+    align-items: start;
+    gap: 0;
+    padding: 0;
+  }
+  .cellLayer, .cellBlock { padding: 16px; }
+  .mobileLabel { display: none; }
+}

@@ -1,0 +1,40 @@
+/* Single responsibility: Section shell, centered header & split body row for CollageNumberedGrid. */
+.section {
+  width: 100%;
+  background-color: var(--cng-bg);
+  padding: 32px 16px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.header { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+.eyebrowLine { width: 24px; height: 1px; background-color: var(--cng-line); flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--cng-heading); user-select: none; }
+.heading { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 20px; line-height: 28px; color: var(--cng-heading); }
+.description { margin: 0; max-width: 1030px; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 16px; line-height: 24px; color: var(--cng-body); }
+.splitRow { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+@media (min-width: 768px) {
+  .section { padding: 60px 24px; }
+  .container { gap: 60px; }
+  .header { gap: 16px; }
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .description { font-size: 18px; line-height: 30px; }
+}
+
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .splitRow { flex-direction: row; align-items: center; gap: 80px; }
+}

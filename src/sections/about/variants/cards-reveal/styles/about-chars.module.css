@@ -1,0 +1,34 @@
+/* Single responsibility: Scroll-driven heading rise and character-level illumination on --cards. */
+@media (min-width: 1024px) {
+  .char::after {
+    content: attr(data-char);
+    grid-area: 1 / 1;
+    visibility: hidden;
+    font-weight: 500;
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .headingMove { will-change: transform; animation: ar-head-move linear both; animation-timeline: --cards; animation-range: contain 52% contain 70%; }
+    .charBase, .charActive { animation: ar-char-out linear both; animation-timeline: --cards; animation-range: contain var(--char-start, 24%) contain var(--char-end, 52%); }
+    .charActive { opacity: 0; animation-name: ar-char-in; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headingMove, .charBase, .charActive { animation: none !important; transform: none !important; }
+  .charActive { opacity: 1 !important; }
+}
+:global([data-static-preview="true"]) .headingMove { animation: none !important; transform: none !important; }
+:global([data-static-preview="true"]) .charBase { animation: none !important; opacity: 0 !important; }
+:global([data-static-preview="true"]) .charActive { animation: none !important; opacity: 1 !important; }
+
+@keyframes ar-head-move {
+  from { transform: translate3d(var(--content-start-x), var(--heading-start-y), 0); }
+  to { transform: translate3d(var(--content-end-x), var(--heading-end-y), 0); }
+}
+@keyframes ar-char-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ar-char-out { from { opacity: 1; } to { opacity: 0; } }

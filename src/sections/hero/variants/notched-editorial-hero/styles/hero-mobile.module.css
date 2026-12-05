@@ -1,0 +1,8 @@
+@media (max-width: 767px) {
+  .hero { padding: calc(var(--m) * 8) calc(var(--m) * 8) 0; }
+  .frame { height: calc(var(--m) * 620); border-radius: calc(var(--m) * 10); }
+  .notch { --r: calc(var(--m) * 8); width: calc(var(--m) * 148); height: calc(var(--m) * 56); }
+  .title { left: calc(var(--m) * 24); right: calc(var(--m) * 24); bottom: calc(var(--m) * 32); gap: calc(var(--m) * 4); }
+  .line1 { font-size: calc(var(--m) * 32); line-height: calc(var(--m) * 40); }
+  .line2 { margin-top: 0; font-size: calc(var(--m) * 40); line-height: calc(var(--m) * 44); }
+}

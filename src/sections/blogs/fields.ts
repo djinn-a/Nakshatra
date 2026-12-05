@@ -1,0 +1,42 @@
+import type { SectionField } from "@/types";
+
+export const BLOGS_FIELDS: readonly SectionField[] = [
+  { key: "heading", label: "Section Heading", type: "text", required: true },
+  { key: "allCategoriesLabel", label: "All Tab Label", type: "text", required: true },
+  { key: "emptyStateMessage", label: "Empty State Message", type: "text", required: true },
+  { key: "clearFiltersLabel", label: "Clear Filters Label", type: "text", required: true },
+  {
+    key: "articles",
+    label: "Blog Articles",
+    type: "item-list",
+    minItems: 1,
+    maxItems: 20,
+    itemFields: [
+      { key: "categoryLabel", label: "Category", type: "text", required: true },
+      { key: "title", label: "Title", type: "text", required: true },
+      { key: "description", label: "Description", type: "textarea", required: true },
+      { key: "readTime", label: "Read Time", type: "text", required: true },
+      { key: "publishedDate", label: "Published Date", type: "text", required: true },
+      { key: "imageSrc", label: "Thumbnail Image", type: "asset", required: true },
+      { key: "ctaLabel", label: "CTA Label", type: "text", required: true },
+    ],
+    defaultItem: {
+      id: "new-insight-article",
+      categoryId: "manufacturing",
+      categoryLabel: "Manufacturing",
+      title: "Next-Gen Polymer Extrusion Trends",
+      description: "Practical breakthroughs in extrusion line precision and material quality control.",
+      readTime: "5 min read",
+      publishedDate: "15 May 2026",
+      imageSrc: "/assets/images/alpine-ridge-sunrise.webp",
+      imageAlt: "Next-Gen Polymer Extrusion Trends",
+      href: "#new-insight-article",
+      ctaLabel: "Read more",
+    },
+  },
+  { key: "detailHeroImageSrc", label: "Detail Hero Banner Image", type: "asset" },
+  { key: "detailTitle", label: "Detail Article Title", type: "text" },
+  { key: "detailNewsletterHeading", label: "Newsletter Heading", type: "text" },
+  { key: "detailNewsletterDescription", label: "Newsletter Description", type: "textarea" },
+  { key: "detailNewsletterButtonText", label: "Newsletter Button Label", type: "text" },
+];

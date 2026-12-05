@@ -1,0 +1,46 @@
+/* Single responsibility: Pure CSS Scroll-Driven Morph & Side-Column Reveal (Phases 1-3). */
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .centerHero {
+      position: absolute;
+      left: 50%;
+      z-index: 20;
+      overflow: hidden;
+      will-change: top, width, height, border-radius, transform;
+      animation: morphHero linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .leftRail,
+    .rightRail {
+      position: absolute;
+      top: 50%;
+      z-index: 15;
+      will-change: opacity, transform;
+      animation: revealRail linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .leftRail { left: max(0px, calc(50% - 720px)); --rail-shift: -48px; }
+    .rightRail { right: max(0px, calc(50% - 720px)); --rail-shift: 48px; }
+  }
+}
+
+@keyframes morphHero {
+  0%, 8% { top: var(--pill-top, 414px); width: min(1280px, 88.8vw); height: min(564px, 54svh); border-radius: 999px; transform: translate3d(-50%, var(--pill-ty, 0px), 0); }
+  28%, 37% { top: 50%; width: 100vw; height: 100svh; border-radius: 0px; transform: translate3d(-50%, -50%, 0); }
+  55%, 100% { top: 50%; width: min(703px, 48.8vw); height: min(764px, 92svh); border-radius: 0px; transform: translate3d(-50%, -50%, 0); }
+}
+
+@keyframes revealRail {
+  0%, 38% { opacity: 0; transform: translate3d(var(--rail-shift, 0px), -50%, 0); pointer-events: none; }
+  55%, 100% { opacity: 1; transform: translate3d(0, -50%, 0); pointer-events: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .centerHero, .leftRail, .rightRail { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
+:global([data-static-preview="true"]) .centerHero { position: relative !important; left: auto !important; top: auto !important; width: min(1120px, 88vw) !important; height: min(440px, 48svh) !important; border-radius: 999px !important; transform: none !important; animation: none !important; }
+:global([data-static-preview="true"]) .leftRail, :global([data-static-preview="true"]) .rightRail { display: none !important; animation: none !important; }

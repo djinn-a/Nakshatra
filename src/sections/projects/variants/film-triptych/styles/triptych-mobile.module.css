@@ -1,0 +1,49 @@
+/* Single responsibility: Mobile & tablet (< 1024px) vertical stack, accordion unfold & static Frame 0 geometry. */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mRoot { --tri-top: 48.5svh !important; }
+    .mP1 { animation-name: mTriP1 !important; } .mP2 { animation-name: mTriP2 !important; } .mP3 { animation-name: mTriP3 !important; }
+    .mV1 { animation-name: mTriV1 !important; } .mV2 { animation-name: mTriV2 !important; } .mV3 { animation-name: mTriV3 !important; }
+  }
+}
+@media (max-width: 1023px) {
+  .mVerbStay { left: 0 !important; }
+  :global([data-static-preview="true"]) .mP1 { clip-path: inset(48.5% 4% 37.5% 4% round 16px) !important; }
+  :global([data-static-preview="true"]) .mP2 { clip-path: inset(65% 4% 21% 4% round 16px) !important; }
+  :global([data-static-preview="true"]) .mP3 { clip-path: inset(81.5% 4% 4.5% 4% round 16px) !important; }
+  :global([data-static-preview="true"]) .mV1 { left: 50% !important; top: 55.5% !important; }
+  :global([data-static-preview="true"]) .mV2 { left: 50% !important; top: 72% !important; }
+  :global([data-static-preview="true"]) .mV3 { left: 50% !important; top: 88.5% !important; }
+}
+@keyframes mTriP1 {
+  0%, 10% { clip-path: inset(48.5% 4% 37.5% 4% round 16px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { clip-path: inset(0% 0% 10% 0% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  53%, 100% { clip-path: inset(0% 0% 95% 0% round 0px); }
+}
+@keyframes mTriP2 {
+  0%, 10% { clip-path: inset(65% 4% 21% 4% round 16px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { clip-path: inset(90% 0% 5% 0% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  53%, 71% { clip-path: inset(5% 0% 5% 0% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%, 100% { clip-path: inset(5% 0% 90% 0% round 0px); }
+}
+@keyframes mTriP3 {
+  0%, 10% { clip-path: inset(81.5% 4% 4.5% 4% round 16px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 71% { clip-path: inset(95% 0% 0% 0% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%, 100% { clip-path: inset(10% 0% 0% 0% round 0px); }
+}
+@keyframes mTriV1 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(5.5svh - 50%), 0) scale(1.15); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  18%, 40% { opacity: 0; transform: translate3d(calc(50cqi - 50%), -46svh, 0) scale(0.9); }
+  53%, 100% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(-47.5svh - 50%), 0) scale(0.92); }
+}
+@keyframes mTriV2 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(22svh - 50%), 0) scale(1.15); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(42.5svh - 50%), 0) scale(0.92); }
+  48%, 71% { opacity: 0; transform: translate3d(calc(50cqi - 50%), 42.5svh, 0) scale(0.9); }
+  84%, 100% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(-42.5svh - 50%), 0) scale(0.92); }
+}
+@keyframes mTriV3 {
+  0%, 10% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(38.5svh - 50%), 0) scale(1.15); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 71% { opacity: 1; transform: translate3d(calc(50cqi - 50%), calc(47.5svh - 50%), 0) scale(0.92); }
+  79%, 100% { opacity: 0; transform: translate3d(calc(50cqi - 50%), 47.5svh, 0) scale(0.9); }
+}

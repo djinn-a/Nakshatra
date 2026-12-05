@@ -1,0 +1,9 @@
+.controls { display: flex; align-items: center; justify-content: space-between; }
+.dots { display: flex; align-items: center; gap: 6px; }
+.dot { width: 6px; height: 6px; border-radius: 999px; border: 0; padding: 0; background: var(--ns-border); cursor: pointer; transition: background-color 200ms; }
+.dotActive { background: var(--ns-fg); }
+.navBtns { display: flex; align-items: center; gap: 12px; }
+.navBtn { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--ns-border); background: transparent; color: var(--ns-muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color 180ms, border-color 180ms; }
+.navBtn:hover:not(:disabled) { color: var(--ns-fg); border-color: var(--ns-fg); }
+.navBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.icon { width: 16px; height: 16px; }

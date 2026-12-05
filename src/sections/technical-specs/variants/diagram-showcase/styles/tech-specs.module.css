@@ -1,0 +1,28 @@
+.section { width: 100%; background: var(--ts-bg); padding: 32px 16px; transition: background-color 300ms ease, color 300ms ease; }
+.container { margin: 0 auto; display: flex; width: 100%; max-width: 1320px; flex-direction: column; gap: 24px; }
+.header { margin: 0 auto; display: flex; width: 100%; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.titleGroup { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-radius: 32px; }
+.eyebrowLine { display: inline-block; width: 25px; height: 1px; background: var(--ts-line); opacity: 0.45; flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--ts-heading); user-select: none; }
+.heading { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 24px; line-height: 28px; font-weight: 700; color: var(--ts-heading); margin: 0; }
+.description { font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 16px; line-height: 24px; font-weight: 400; color: var(--ts-body); margin: 0; }
+.placeholder { display: flex; min-height: 240px; width: 100%; align-items: center; justify-content: center; border-radius: 16px; border: 1px solid var(--ts-border); background: var(--ts-card-bg); padding: 16px; text-align: center; font-family: var(--font-poppins), sans-serif; font-size: 16px; color: var(--ts-body); }
+.desktopWrap { display: none; width: 100%; height: 528px; flex-shrink: 0; align-self: stretch; }
+.desktopImg { width: 100%; height: 100%; object-fit: contain; display: block; }
+.mobileWrap { width: 100%; }
+.mobileImg { width: 100%; height: auto; object-fit: contain; display: block; }
+@media (min-width: 768px) {
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .placeholder { min-height: 340px; }
+  .desktopWrap { display: block; }
+  .mobileWrap { display: none; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 64px 60px; }
+  .container { gap: 60px; }
+  .titleGroup { gap: 20px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .description { font-size: 18px; line-height: 30px; white-space: pre-line; }
+}

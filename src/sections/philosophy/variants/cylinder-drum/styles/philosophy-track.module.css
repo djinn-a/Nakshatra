@@ -1,0 +1,33 @@
+/* Single responsibility: 800svh sticky track, --philosophy view-timeline choreography, sunbeams & static-preview 100svh lock. */
+
+.sunbeamLayer {
+  position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.85;
+  background: var(--ph-sunbeam);
+}
+.leafConvergenceBridge { position: absolute; bottom: 1.25rem; left: 50%; transform: translateX(-50%); pointer-events: none; z-index: 25; display: none; }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .philosophyTrack { position: relative; height: var(--philosophy-track, 800svh); view-timeline: --philosophy block; }
+    .philosophyStage { position: sticky; top: 0; height: 100svh; overflow: clip; contain: paint; padding-block: clamp(4.75rem, 8.2svh, 5.75rem) clamp(2.25rem, 4.5svh, 3.25rem) !important; }
+    .headerTitleAnim { will-change: transform, opacity; animation: phil-title-in cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-timeline: --philosophy; animation-range: entry 12% contain 2%; }
+    .headerManifestoAnim { will-change: transform, opacity; animation: phil-manifesto-in cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-timeline: --philosophy; animation-range: entry 22% contain 5%; }
+    .stageBodyAnim { will-change: transform, opacity; animation: phil-stage-bloom cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-timeline: --philosophy; animation-range: entry 18% contain 6%; }
+    .leafConvergenceBridge { display: flex; will-change: transform, opacity; animation: phil-convergence-pulse cubic-bezier(0.22, 1, 0.36, 1) both; animation-timeline: --philosophy; animation-range: contain 86% exit 75%; }
+    .stageInnerWrap { will-change: transform, opacity; animation: phil-convergence-stage-out cubic-bezier(0.33, 1, 0.68, 1) forwards; animation-timeline: --philosophy; animation-range: contain 94% exit 88%; }
+  }
+}
+
+:global([data-static-preview="true"]) .philosophyTrack { height: 100svh !important; view-timeline: none !important; }
+:global([data-static-preview="true"]) .philosophyStage { position: relative !important; top: auto !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .headerTitleAnim,
+:global([data-static-preview="true"]) .headerManifestoAnim,
+:global([data-static-preview="true"]) .stageBodyAnim,
+:global([data-static-preview="true"]) .stageInnerWrap { animation: none !important; opacity: 1 !important; transform: none !important; }
+:global([data-static-preview="true"]) .leafConvergenceBridge { display: none !important; }
+
+@keyframes phil-title-in { from { opacity: 0; transform: translate3d(0, 28px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes phil-manifesto-in { from { opacity: 0; transform: translate3d(18px, 22px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes phil-stage-bloom { from { opacity: 0; transform: translate3d(0, 32px, 0) scale(0.94); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
+@keyframes phil-convergence-pulse { 0% { opacity: 0; transform: translate3d(-50%, -18px, 0) scaleY(0.3); } 50% { opacity: 1; transform: translate3d(-50%, 0, 0) scaleY(1); } 100% { opacity: 0.9; transform: translate3d(-50%, 16px, 0) scaleY(1.15); } }
+@keyframes phil-convergence-stage-out { from { opacity: 1; transform: translate3d(0, 0, 0); } to { opacity: 0.2; transform: translate3d(0, -24px, 0) scale(0.98); } }

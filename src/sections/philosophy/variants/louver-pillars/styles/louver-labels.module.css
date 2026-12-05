@@ -1,0 +1,30 @@
+/* Single responsibility: Desktop vertical pillar label gold-to-foreground ignite animation & static-preview lock. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .pillarLabel {
+      will-change: opacity, color, translate;
+      animation: label-ignite 1s linear both;
+      animation-timeline: --ns-louver-pillars;
+      animation-range: contain var(--col-start, 14%) contain var(--col-end, 70%);
+    }
+  }
+}
+
+@keyframes label-ignite {
+  0% { opacity: 0; translate: 0 var(--label-slide-y, 24px); color: var(--lp-brass); }
+  65% { opacity: 1; translate: 0 0; color: var(--lp-gold); }
+  100% { opacity: 1; translate: 0 0; color: var(--lp-fg); }
+}
+
+:global([data-static-preview="true"]) .pillarLabel {
+  animation: none !important;
+  opacity: 1 !important;
+  translate: none !important;
+  color: var(--lp-fg) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pillarLabel { animation: none !important; opacity: 1 !important; translate: none !important; color: var(--lp-fg) !important; }
+}
+

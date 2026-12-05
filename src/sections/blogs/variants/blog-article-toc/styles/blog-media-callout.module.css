@@ -1,0 +1,38 @@
+/* Single responsibility: 2-column soft-gradient inline media callout with hover-zoom play badge. */
+.card {
+  width: 100%;
+  padding: 16px;
+  background-image: var(--bat-grad-soft);
+  border-radius: 24px;
+  border: 1px solid var(--bat-border-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.thumbLink { width: 100%; display: block; flex-shrink: 0; text-decoration: none; }
+.thumbWrap { position: relative; width: 100%; height: 192px; border-radius: 8px; overflow: hidden; background-color: var(--bat-surface); }
+.thumbImg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 300ms ease; }
+.thumbWrap:hover .thumbImg { transform: scale(1.05); }
+.scrim { position: absolute; inset: 0; background-color: var(--bat-scrim); display: flex; align-items: center; justify-content: center; transition: background-color 200ms ease; }
+.thumbWrap:hover .scrim { background-color: var(--bat-scrim-hover); }
+.playBadge { width: 28px; height: 28px; border-radius: 6.4px; background-color: var(--bat-surface); box-shadow: var(--bat-shadow-help); display: flex; align-items: center; justify-content: center; }
+.playIcon { width: 12px; height: 12px; color: var(--bat-primary); margin-left: 2px; }
+
+.copyCol { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.title { margin: 0; color: var(--bat-ink); font-size: 20px; font-weight: 800; line-height: 28px; }
+.desc { margin: 0; color: var(--bat-ink-muted); font-size: 16px; line-height: 1.5; }
+.ctaLink { padding-top: 8px; display: inline-flex; align-items: center; gap: 12px; color: var(--bat-primary); font-size: 14px; font-weight: 600; text-transform: uppercase; text-decoration: none; transition: color 200ms ease; }
+.ctaLink:hover { color: var(--bat-primary-hover); }
+.arrowIcon { width: 16px; height: 16px; transition: transform 200ms ease; }
+.ctaLink:hover .arrowIcon { transform: translateX(2px); }
+
+@media (min-width: 768px) {
+  .card { flex-direction: row; align-items: center; padding: 32px; gap: 32px; }
+  .thumbLink, .thumbWrap { width: 320px; }
+  .playBadge { width: 32px; height: 32px; }
+  .playIcon { width: 14px; height: 14px; }
+  .copyCol { flex: 1; gap: 12px; }
+  .title { font-weight: 700; line-height: 32px; }
+}

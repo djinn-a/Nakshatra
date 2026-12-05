@@ -1,0 +1,37 @@
+/* Single responsibility: Tactile FAQ pill badge with gentle botanical sprout breathe animation. */
+
+.faqPillBadge {
+  position: relative;
+  background-color: var(--faq-badge-bg);
+  color: var(--faq-badge-text);
+  box-shadow: var(--faq-badge-shadow);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease;
+}
+
+.badgeSproutAccent {
+  transform-origin: bottom center;
+  animation: badgeSproutBreathe 3.2s ease-in-out infinite;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes badgeSproutBreathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(6deg) scale(1.06); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faqPillBadge:hover {
+    transform: translate3d(0, -2px, 0);
+    background-color: var(--faq-badge-hover-bg);
+  }
+  .faqPillBadge:hover .badgeSproutAccent {
+    transform: rotate(10deg) scale(1.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faqPillBadge, .badgeSproutAccent { transition: none; animation: none; }
+}

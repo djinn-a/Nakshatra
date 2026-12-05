@@ -1,0 +1,49 @@
+/* Single responsibility: Desktop/tablet split frosted-glass pane, synced SVG mask text, and seam-flush left copy. */
+
+.glassPane { position: absolute; top: 0; left: 50.83%; z-index: 10; width: 49.17%; height: 100%; overflow: hidden; pointer-events: none; user-select: none; }
+.maskSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.glassSurface {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 0%, rgba(163, 163, 163, 0.28) 50%, rgba(255, 255, 255, 0.3) 100%);
+  box-shadow: inset 5px 5px 4px 0 rgba(255, 255, 255, 0.12), inset -5px -5px 250px 0 rgba(255, 255, 255, 0.03);
+  outline: 2px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.maskWord { font-family: var(--font-playfair), "Playfair Display", Georgia, serif; font-weight: 700; font-size: var(--eh-title-size); }
+.firstGlassWord { transform: translateY(0.015em); }
+
+.leftCopy {
+  position: absolute;
+  top: 50%;
+  right: 49.17%;
+  z-index: 10;
+  max-width: calc(50.83% - clamp(1rem, 3cqi, 2.5rem));
+  display: grid;
+  grid-template-columns: max-content;
+  pointer-events: none;
+}
+
+.leftHeading { grid-column: 1; font-family: var(--font-playfair), "Playfair Display", Georgia, serif; font-size: clamp(2rem, 6.2cqi, 8.25rem); line-height: 1; font-weight: 700; white-space: nowrap; color: #f5f5f4; user-select: none; }
+@media (min-width: 1024px) { .leftHeading { font-size: var(--eh-title-size); } }
+
+.subtitle {
+  grid-column: 1;
+  width: 0;
+  min-width: 100%;
+  margin: clamp(0.85rem, 2.2cqi, 1.85rem) 0 0;
+  text-align: left;
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
+  font-size: clamp(0.875rem, 1.45cqi, 1.35rem);
+  line-height: 1.55;
+  font-weight: 400;
+  color: #ffffff;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-height: 680px) {
+  .leftCopy, .maskTextGroup { transform: translateY(-6svh); }
+}

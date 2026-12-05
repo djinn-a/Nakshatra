@@ -1,0 +1,42 @@
+/* Single responsibility: Smooth editorial copy & notch dock reveal synchronized with 1.22s physical card unfold. */
+
+.copyCol {
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.copyCol[data-state="open"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.staggerIcon, .staggerTitle, .staggerDesc, .notchReveal {
+  will-change: transform, opacity;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.copyCol[data-state="open"] .staggerIcon,
+.copyCol[data-state="open"] .staggerTitle,
+.copyCol[data-state="open"] .staggerDesc,
+.notchReveal[data-state="open"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copyCol {
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .copyCol[data-state="open"] {
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.22s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.22s;
+  }
+  .staggerIcon, .staggerTitle, .staggerDesc, .notchReveal {
+    transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .copyCol[data-state="open"] .staggerIcon { transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.24s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s; }
+  .copyCol[data-state="open"] .staggerTitle { transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.32s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.32s; }
+  .copyCol[data-state="open"] .staggerDesc { transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s, transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s; }
+  .notchReveal[data-state="open"] { transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.3s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+}

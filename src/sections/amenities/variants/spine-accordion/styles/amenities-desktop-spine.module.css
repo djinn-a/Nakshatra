@@ -1,0 +1,48 @@
+/* Single responsibility: Interactive desktop vertical spine button width collapse & arrow flip motion. */
+
+.spineBtn {
+  position: relative;
+  z-index: 20;
+  width: clamp(48px, 4.6vw, 66px);
+  height: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-right: 1px solid var(--ea-border, rgba(36, 37, 31, 0.15));
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.3s ease;
+}
+
+.spineBtn:hover {
+  background-color: var(--ea-spine-hover, rgba(29, 71, 52, 0.045));
+}
+
+.spineBtn[data-state="open"] {
+  width: 0px;
+  opacity: 0;
+  border-right-color: transparent;
+  pointer-events: none;
+}
+
+.arrowIcon {
+  transform: scaleX(1);
+}
+
+.spineBtn[data-state="left"] .arrowIcon {
+  transform: scaleX(-1);
+}
+
+.spineVerticalCopy {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spineBtn {
+    transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.55s ease, background-color 0.25s ease;
+  }
+  .arrowIcon {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  }
+}

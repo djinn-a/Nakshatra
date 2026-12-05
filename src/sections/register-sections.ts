@@ -1,0 +1,48 @@
+import type { SectionRegistry } from "@/lib/registry";
+import { aboutSection } from "./about";
+import { amenitiesSection } from "./amenities";
+import { applicationsSection } from "./applications";
+import { blogsSection } from "./blogs";
+import { contactSection } from "./contact";
+import { ctaSection } from "./cta";
+import { faqSection } from "./faq";
+import { footerSection } from "./footer";
+import { gallerySection } from "./gallery";
+import { heroSection } from "./hero";
+import { industriesSection } from "./industries";
+import { lifestyleSection } from "./lifestyle";
+import { navbarSection } from "./navbar";
+import { philosophySection } from "./philosophy";
+import { pricingSection } from "./pricing";
+import { productsSection } from "./products";
+import { projectsSection } from "./projects";
+import { siteMapSection } from "./site-map";
+import { teamSection } from "./team";
+import { technicalSpecsSection } from "./technical-specs";
+import { trustedBySection } from "./trusted-by";
+import { whyChooseUsSection } from "./why-choose-us";
+
+export function registerLiveSections(registry: SectionRegistry): void {
+  registry.register(navbarSection);
+  registry.register(heroSection);
+  registry.register(aboutSection);
+  registry.register(philosophySection);
+  registry.register(teamSection);
+  registry.register(projectsSection);
+  registry.register(productsSection);
+  registry.register(pricingSection);
+  registry.register(faqSection);
+  registry.register(siteMapSection);
+  registry.register(gallerySection);
+  registry.register(amenitiesSection);
+  registry.register(lifestyleSection);
+  registry.register(ctaSection);
+  registry.register(contactSection);
+  registry.register(trustedBySection);
+  registry.register(whyChooseUsSection);
+  registry.register(industriesSection);
+  registry.register(technicalSpecsSection);
+  registry.register(applicationsSection);
+  registry.register(blogsSection);
+  registry.register(footerSection);
+}

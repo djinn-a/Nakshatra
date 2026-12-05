@@ -1,0 +1,28 @@
+/* Hamburger to X line morph animation */
+.menuIconLine {
+  transform-origin: center;
+  transition: transform 240ms cubic-bezier(0.4, 0, 0.2, 1), opacity 180ms ease;
+}
+.menuIconLineTop {
+  transform: translateY(-6px) rotate(0deg);
+}
+.menuIconLineMiddle {
+  opacity: 1;
+  transform: scaleX(1);
+}
+.menuIconLineBottom {
+  transform: translateY(6px) rotate(0deg);
+}
+.menuIconOpen .menuIconLineTop {
+  transform: translateY(0) rotate(45deg);
+}
+.menuIconOpen .menuIconLineMiddle {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.menuIconOpen .menuIconLineBottom {
+  transform: translateY(0) rotate(-45deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menuIconLine { transition: none; }
+}

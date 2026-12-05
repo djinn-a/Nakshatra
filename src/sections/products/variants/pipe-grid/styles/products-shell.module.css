@@ -1,0 +1,19 @@
+/* Single responsibility: Responsive outer shell, desktop grid, and mobile carousel toggle for Pipe Grid Products. */
+.section {
+  width: 100%; padding: 32px 0 64px;
+  background-color: var(--pp-bg); color: var(--pp-fg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container { width: 100%; max-width: 1440px; margin: 0 auto; }
+.headerWrap { padding: 0 16px; }
+.desktopGrid { display: none; width: 100%; margin: 0 auto; gap: 24px; align-items: stretch; }
+.mobileCarousel { display: block; width: 100%; }
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .headerWrap { padding: 0; }
+  .desktopGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mobileCarousel { display: none; }
+}
+@media (min-width: 1280px) {
+  .desktopGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

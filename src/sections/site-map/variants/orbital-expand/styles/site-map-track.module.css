@@ -1,0 +1,39 @@
+/* Single responsibility: Track height, sticky viewport, stage layers, and 100svh static-preview parity. */
+
+.sectionTrack { position: relative; width: 100%; background-color: var(--sm-track-bg, #f5f2ea); transition: background-color 300ms ease, color 300ms ease; }
+
+.stickyViewport {
+  --map-w: clamp(460px, 44vw, 640px);
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.headerLayer, .mapLayer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 0 clamp(16px, 3vw, 48px); box-sizing: border-box; }
+.headerLayer { z-index: 30; pointer-events: none; }
+.mapLayer { z-index: 20; }
+.mapStage { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .sectionTrack { height: 280svh; }
+  .stickyViewport { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 16px; gap: 24px; box-sizing: border-box; }
+  .headerLayer, .mapLayer { position: relative; inset: auto; width: 100%; padding: 0; }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .sectionTrack { height: calc(395svh + 120px); }
+  .stickyViewport { position: sticky; top: 0; height: 100svh; }
+  .headerLayer { align-items: flex-start; padding-top: 120px; }
+  .mapLayer { padding-top: 384px; }
+}
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) { .sectionTrack { view-timeline: --site-map-orbit block; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sectionTrack, .stickyViewport { height: auto !important; min-height: 0 !important; position: relative !important; }
+  .stickyViewport { display: flex; flex-direction: column; gap: 40px; padding: 64px 16px; }
+  .headerLayer, .mapLayer { position: relative !important; inset: auto !important; padding: 0 !important; }
+}
+:global([data-static-preview="true"]) .sectionTrack { height: 100svh !important; }
+:global([data-static-preview="true"]) .stickyViewport { position: relative !important; height: 100svh !important; }

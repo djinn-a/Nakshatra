@@ -1,0 +1,34 @@
+/* Single responsibility: Mobile & tablet (< 1024px) sticky 5-card full-screen scroll slide stage. */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .mV2Stage {
+      position: absolute; left: 0; top: 220px; width: 100%; height: calc(100svh - 220px); z-index: 20;
+      will-change: top, height;
+      animation: m-stage-rise linear both;
+      animation-timeline: --lifestyle-scroll;
+      animation-range: contain 8% contain 22%;
+    }
+    .mCard0 { z-index: 21; animation: m-card0-life linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 22% contain 42%; }
+    .mCard1 { z-index: 22; animation: m-card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 22% contain 61%; }
+    .mCard2 { z-index: 23; animation: m-card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 42% contain 80%; }
+    .mCard3 { z-index: 24; animation: m-card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 61% contain 100%; }
+    .mCard4 { z-index: 25; animation: m-card-last linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 80% contain 100%; }
+  }
+}
+@keyframes m-stage-rise { from { top: 220px; height: calc(100svh - 220px); } to { top: 0; height: 100svh; } }
+@keyframes m-card0-life {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  100% { transform: translate3d(0, calc(-100% - 40px), 0); opacity: 0.92; clip-path: inset(0% 4% 0% 4%); }
+}
+@keyframes m-card-cycle {
+  0% { transform: translate3d(0, calc(100% + 40px), 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  48%, 52% { transform: translate3d(0, 0, 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  100% { transform: translate3d(0, calc(-100% - 40px), 0); opacity: 0.92; clip-path: inset(0% 4% 0% 4%); }
+}
+@keyframes m-card-last { from { transform: translate3d(0, calc(100% + 40px), 0); } to { transform: translate3d(0, 0, 0); } }
+:global([data-static-preview="true"]) .mV2Stage { animation: none !important; top: 220px !important; height: calc(100svh - 220px) !important; }
+:global([data-static-preview="true"]) .mCard0 { animation: none !important; transform: none !important; opacity: 1 !important; }
+:global([data-static-preview="true"]) .mCard1,
+:global([data-static-preview="true"]) .mCard2,
+:global([data-static-preview="true"]) .mCard3,
+:global([data-static-preview="true"]) .mCard4 { animation: none !important; transform: translate3d(0, 120%, 0) !important; }

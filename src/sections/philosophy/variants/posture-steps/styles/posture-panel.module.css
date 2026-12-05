@@ -1,0 +1,49 @@
+/* Single responsibility: Right numbered-steps pale panel, cards, and arrow connectors. */
+.panel {
+  display: flex; flex-direction: column; width: 100%; padding: 20px;
+  border-radius: 12px; background: var(--ps-pale);
+  transition: background-color 300ms ease;
+}
+.panelHeader {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 24px;
+}
+.panelEyebrow {
+  font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--ps-muted);
+}
+.statusPill {
+  background: var(--ps-accent-soft); border-radius: 6px; padding: 4px 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ps-accent);
+}
+.stack { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.card {
+  width: 100%; background: var(--ps-surface); border-radius: 12px; padding: 16px;
+  display: flex; gap: 16px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--ps-card-border);
+}
+.cardStacked { flex-direction: column; }
+.cardRow { flex-direction: row; align-items: flex-start; }
+.numBox {
+  width: 40px; height: 40px; border-radius: 6px; background: var(--ps-pale);
+  color: var(--ps-accent); flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600;
+}
+.cardBody { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.longLabel {
+  font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--ps-accent); margin-bottom: 4px;
+}
+.cardTitle { font-size: 16px; font-weight: 700; line-height: 1.4; text-transform: uppercase; color: var(--ps-fg); margin: 0; }
+.cardDesc { font-size: 10px; font-weight: 400; line-height: 1.4; color: var(--ps-muted); margin: 0; }
+.arrowWrap { display: flex; justify-content: center; width: 100%; color: var(--ps-accent); }
+@media (min-width: 768px) {
+  .panel { padding: 32px; border-radius: 32px; }
+  .panelHeader { flex-direction: row; justify-content: space-between; align-items: center; gap: 0; }
+  .panelEyebrow { font-weight: 700; }
+  .statusPill { padding: 4px 8px; border-radius: 4px; font-size: 10px; letter-spacing: 0.1em; }
+  .stack { gap: 16px; }
+  .longLabel { margin-bottom: 8px; }
+  .cardDesc { font-size: 12px; line-height: 1.5; }
+}
+@media (min-width: 1024px) { .panel { flex: 1; } }

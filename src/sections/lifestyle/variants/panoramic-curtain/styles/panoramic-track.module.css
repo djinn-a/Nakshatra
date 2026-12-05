@@ -1,0 +1,43 @@
+/* Single responsibility: Sticky viewport stage, fluid row height tokens, and static-preview 100svh lock. */
+
+.panoramaTrack {
+  position: relative;
+  width: 100%;
+  --row-h: clamp(86px, calc((100svh - 252px) / 4), 104px);
+  --p0: 0;
+  --p1: 0;
+  --p2: 0;
+  --p3: 0;
+  --photo-scale: 1.05;
+}
+
+@media (min-width: 1024px) {
+  .panoramaTrack { --row-h: clamp(98px, calc((100svh - 268px) / 4), 124px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panoramaTrack { height: 250svh; }
+  .stickyStage {
+    position: sticky;
+    top: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .panoramaTrack { height: 280svh; }
+}
+
+:global([data-static-preview="true"]) .panoramaTrack { height: 100svh !important; }
+:global([data-static-preview="true"]) .stickyStage {
+  position: relative !important;
+  top: auto !important;
+  height: 100svh !important;
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}

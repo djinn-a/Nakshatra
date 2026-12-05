@@ -1,0 +1,23 @@
+.section { width: 100%; background: var(--sf-bg); padding: 32px 16px; transition: background-color 300ms ease, color 300ms ease; }
+.outer { width: 100%; max-width: 1280px; margin: 0 auto; }
+.splitRow { width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.header { width: 100%; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-radius: 32px; }
+.eyebrowLine { display: inline-block; width: 25px; height: 1px; background: var(--sf-line); opacity: 0.45; flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--sf-heading); user-select: none; }
+.heading { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--sf-heading); font-size: 20px; line-height: 1.25; margin: 0; }
+.description { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; color: var(--sf-body); font-size: 16px; line-height: 24px; max-width: 448px; margin: 0; }
+.ctaWrap { padding-top: 4px; }
+@media (min-width: 768px) {
+  .section { padding: 60px 24px; }
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .splitRow { flex-direction: row; gap: 64px; }
+  .header { max-width: 512px; align-items: flex-start; text-align: left; gap: 20px; }
+  .heading { font-size: 48px; line-height: 1.2; }
+  .description { font-size: 18px; line-height: 30px; max-width: 384px; }
+  .ctaWrap { padding-top: 8px; }
+}

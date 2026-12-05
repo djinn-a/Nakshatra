@@ -1,0 +1,47 @@
+/* Single responsibility: Slingshot icon track, droplet tail, and keyframes for GranuleProductHero. */
+.iconTrack {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  width: 32px;
+  height: 32px;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.iconTrackActive { animation: ghIconMove 1.45s forwards, ghIconFade 1.45s forwards; }
+.dropletTail {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: calc(100% * 57 / 42);
+  color: var(--droplet-color);
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: right center;
+  will-change: transform, opacity;
+}
+.dropletTailActive { animation: ghDropletScale 1.45s forwards; }
+.dropletPath { will-change: d; }
+.iconCircle { position: relative; z-index: 1; display: inline-flex; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 9999px; background-color: #ffffff; color: #004aad; }
+.arrowGlyph { width: 16px; height: 16px; }
+@keyframes ghIconMove {
+  0% { transform: translate3d(0, 0, 0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  38% { transform: translate3d(calc(-1 * var(--pull-back-x, 140px)), 0, 0); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: translate3d(56px, 0, 0); }
+}
+@keyframes ghIconFade {
+  0%, 85% { opacity: 1; animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+  100% { opacity: 0; }
+}
+@keyframes ghDropletScale {
+  0%, 38% { transform: scaleX(1); }
+  62% { transform: scaleX(1.16); }
+  85% { transform: scaleX(1.05); }
+  100% { transform: scaleX(1); }
+}
+@media (min-width: 768px) { .iconTrack, .iconCircle { width: 36px; height: 36px; } .arrowGlyph { width: 18px; height: 18px; } }
+@media (prefers-reduced-motion: reduce) { .iconTrackActive, .dropletTailActive { animation: none !important; } }

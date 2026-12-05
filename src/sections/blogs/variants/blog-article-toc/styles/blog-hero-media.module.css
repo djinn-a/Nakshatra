@@ -1,0 +1,46 @@
+/* Single responsibility: Hero banner image frame heights & justified intro paragraph. */
+.bannerWrap {
+  width: 100%;
+  background-color: var(--bat-primary-pale);
+  box-shadow: var(--bat-shadow-card);
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.bannerFrame {
+  position: relative;
+  width: 100%;
+  height: 144px;
+  overflow: hidden;
+}
+
+.bannerImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro {
+  width: 100%;
+  margin: 0;
+  text-align: justify;
+  color: var(--bat-ink-muted);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+@media (min-width: 480px) {
+  .bannerFrame { height: 256px; }
+}
+
+@media (min-width: 768px) {
+  .bannerWrap { border-radius: 24px; }
+  .bannerFrame { height: 400px; }
+  .intro { font-size: 24px; line-height: 32px; }
+}
+
+@media (min-width: 1280px) {
+  .bannerFrame { height: 497px; }
+}

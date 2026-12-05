@@ -1,0 +1,25 @@
+/* Single responsibility: Outer shell, 1440px container & 2-column TOC + content rail layout. */
+.root {
+  width: 100%;
+  background-color: var(--bat-bg);
+  color: var(--bat-ink);
+  font-family: var(--font-mulish), Arial, Helvetica, sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.shell { width: 100%; max-width: 1440px; margin: 0 auto; padding: 24px 16px 56px; }
+.container { width: 100%; max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.bodyGrid { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.rail { width: 100%; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+
+@media (min-width: 768px) {
+  .shell { padding: 80px 32px; }
+  .container { gap: 80px; }
+  .rail { gap: 40px; }
+}
+
+@media (min-width: 1024px) {
+  .shell { padding: 80px 60px; }
+  .bodyGrid { flex-direction: row; gap: 32px; }
+  .rail { flex: 1; }
+}

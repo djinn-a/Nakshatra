@@ -1,0 +1,33 @@
+/* Single responsibility: Pure-CSS scroll-driven timeline bindings & container-relative keyframes for Card 01. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    .warmCanvasAnim { animation: canvasToStone linear both; animation-timeline: --enclave-manifesto; animation-range: contain 0% contain 59.815%; }
+    .heroOverlayAnim { animation: stage2Caption linear both; animation-timeline: --enclave-manifesto; animation-range: contain 0% contain 59.815%; }
+    @container manifesto (min-width: 820px) {
+      .card01Anim { animation: card01Relay linear both; animation-timeline: --enclave-manifesto; animation-range: contain var(--relay-desktop-start) contain var(--relay-desktop-end); }
+    }
+  }
+}
+
+@keyframes canvasToStone {
+  0%, 24% { opacity: 0; }
+  34%, 100% { opacity: 1; }
+}
+
+@keyframes card01Relay {
+  0%, 7% { transform: translate3d(0, 0, 0) scale(0.92); clip-path: inset(13.5% 30% 22% 30% round 26px); opacity: 1; }
+  17%, 28% { transform: translate3d(0, 0, 0) scale(1); clip-path: inset(0% 0% 0% 0% round 0px); opacity: 1; }
+  36%, 50% { transform: translate3d(-9cqi, 0, 0) scale(1); clip-path: inset(12% 29% 12% 29% round 24px); opacity: 1; }
+  61%, 74% { transform: translate3d(-24cqi, 0, 0) scale(0.22); clip-path: inset(12% 29% 12% 29% round 86px); opacity: 1; }
+  85%, 100% { transform: translate3d(-24cqi, 0, 0) scale(0.22); clip-path: inset(12% 29% 12% 29% round 86px); opacity: 1; }
+}
+
+@keyframes stage2Caption {
+  0%, 13% { opacity: 0; transform: translate3d(0, 24px, 0); }
+  19%, 27% { opacity: 1; transform: translate3d(0, 0, 0); }
+  33%, 100% { opacity: 0; transform: translate3d(0, -18px, 0); }
+}
+:global([data-static-preview="true"]) .card01Anim { animation: none !important; transform: scale(0.92); clip-path: inset(13.5% 30% 22% 30% round 26px); opacity: 1; }
+:global([data-static-preview="true"]) .warmCanvasAnim,
+:global([data-static-preview="true"]) .heroOverlayAnim { animation: none !important; opacity: 0; }

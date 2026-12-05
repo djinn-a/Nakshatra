@@ -1,0 +1,35 @@
+/* Single responsibility: Responsive inline BlogNewsletterCard container & copy styles. */
+.card {
+  width: 100%;
+  padding: 16px;
+  background-color: var(--bda-surface, #ffffff);
+  border-radius: 24px;
+  border: 1px solid var(--bda-stroke, #dadde2);
+  box-shadow: var(--bda-card-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.copyCol, .formCol { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.heading { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 20px; line-height: 28px; color: var(--bda-primary-txt, #011d46); }
+.description { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 14px; line-height: 22px; color: var(--bda-secondary-txt, #5e676d); }
+.disclaimer { margin: 0; width: 100%; text-align: center; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 10px; line-height: 14px; color: var(--bda-secondary-txt, #5e676d); }
+
+@media (min-width: 768px) {
+  .card { padding: 40px 24px; }
+  .copyCol { gap: 16px; }
+  .formCol { gap: 12px; }
+  .heading { font-size: 32px; line-height: 40px; }
+  .description { font-size: 16px; line-height: 24px; }
+  .disclaimer { font-size: 12px; line-height: 16px; }
+}
+
+@media (min-width: 1024px) {
+  .card { flex-direction: row; gap: 56px; }
+  .copyCol, .formCol { flex: 1; }
+  .disclaimer { text-align: left; }
+}

@@ -1,0 +1,45 @@
+/* Single responsibility: Spacious FAQ accordion card surface, hover lift, and open elevation. */
+
+.faqCard {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 20px;
+  background-color: var(--faq-card-bg);
+  outline: 1px solid var(--faq-card-outline);
+  outline-offset: -1px;
+  transition:
+    background-color 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    outline-color 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faqCard:hover {
+    outline-color: var(--faq-card-hover-outline);
+    background-color: var(--faq-card-hover-bg);
+    transform: translate3d(0, -2px, 0);
+    box-shadow: var(--faq-shadow-hover);
+  }
+}
+
+.faqCard:active { transform: scale(0.995); }
+
+.faqCard[data-open="true"] {
+  background-color: var(--faq-card-open-bg);
+  outline: 1.5px solid var(--faq-card-open-outline);
+  box-shadow: var(--faq-shadow-open);
+  transform: translate3d(0, 0, 0);
+}
+
+.questionText {
+  color: var(--faq-question);
+  transition: color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faqCard[data-open="true"] .questionText { color: var(--faq-question-open); }
+
+@media (prefers-reduced-motion: reduce) {
+  .faqCard, .questionText { transition: none; }
+}

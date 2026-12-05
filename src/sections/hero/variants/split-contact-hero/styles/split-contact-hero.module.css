@@ -1,0 +1,45 @@
+/* Single responsibility: Responsive asymmetric 42/55 layout & typography for Split Contact Hero. */
+.section {
+  width: 100%;
+  background-color: var(--sch-bg);
+  font-family: var(--font-mulish), Arial, Helvetica, sans-serif;
+  padding: 72px 16px 28px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.shell { width: 100%; max-width: 1440px; margin: 0 auto; }
+.container { width: 100%; max-width: 80rem; margin: 0 auto; }
+.row { display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 24px; }
+.textCol { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.textStack { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.eyebrow { margin: 0 0 4px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--sch-primary); }
+.title { margin: 0 0 24px; font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--sch-ink); }
+.description { margin: 0; max-width: 42rem; font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--sch-muted); }
+.mediaCol { width: 100%; position: relative; display: flex; justify-content: flex-end; margin-top: 8px; }
+.mediaCard { position: relative; width: 100%; height: 238px; border-radius: 2rem; overflow: hidden; box-shadow: var(--sch-img-shadow); }
+.mediaImg { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 480px) {
+  .textStack { gap: 12px; }
+  .eyebrow { margin-bottom: 8px; font-size: 11px; }
+}
+@media (min-width: 768px) {
+  .section { padding: 72px 32px 40px; }
+  .textCol, .textStack { align-items: flex-start; text-align: left; }
+  .title { font-size: 40px; }
+  .description { font-size: 20px; }
+  .mediaCard { height: 500px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 72px 60px 40px; }
+  .row { flex-direction: row; gap: 64px; }
+  .textCol { width: 42%; }
+  .eyebrow { font-size: 16px; font-weight: 600; line-height: 1; }
+  .title { font-size: 48px; }
+  .mediaCol { width: 55%; margin-top: 0; }
+  .mediaCard { height: 420px; }
+}
+@media (min-width: 1280px) {
+  .title { font-size: 56px; }
+  .mediaCard { height: 460px; }
+}
+@media (min-width: 1536px) { .container { max-width: 1400px; } }
+@media (min-width: 1920px) { .container { max-width: 1600px; } }

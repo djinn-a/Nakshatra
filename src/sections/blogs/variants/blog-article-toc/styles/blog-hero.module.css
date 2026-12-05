@@ -1,0 +1,41 @@
+/* Single responsibility: Soft-gradient hero header card, category badge, date & H1 typography. */
+.heroStack { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.headerGroup { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+
+.headerCard {
+  width: 100%;
+  padding: 20px 16px;
+  background-image: var(--bat-grad-soft);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.badge {
+  padding: 4px 12px;
+  background-color: var(--bat-primary-badge);
+  border-radius: 6.4px;
+  color: var(--bat-primary);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.date { color: var(--bat-ink-muted); font-size: 10px; font-weight: 400; line-height: 1.5; }
+.title { width: 100%; margin: 0; color: var(--bat-ink); font-size: 24px; font-weight: 800; line-height: 28px; }
+
+@media (min-width: 768px) {
+  .heroStack { gap: 80px; }
+  .headerCard { padding: 32px; border-radius: 24px; gap: 12px; }
+  .badge { font-size: 12px; }
+  .date { font-size: 14px; }
+  .title { font-size: 32px; line-height: 40px; }
+}
+
+@media (min-width: 1024px) {
+  .title { font-size: 48px; line-height: 60px; }
+}

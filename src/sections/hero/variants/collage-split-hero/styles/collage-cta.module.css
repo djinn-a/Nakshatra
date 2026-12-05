@@ -1,0 +1,36 @@
+/* Single responsibility: 1.5s dual-arrow hover CTA button animation for Collage Split Hero. */
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 42px; padding: 10px 18px; border-radius: 8px;
+  background: var(--ch-accent); color: var(--ch-accent-fg);
+  font-size: 14px; font-weight: 600; line-height: 22px;
+  text-decoration: none; overflow: hidden; white-space: nowrap;
+  transition: filter 0.25s ease;
+}
+.button:hover { filter: brightness(0.92); }
+.inner { display: inline-flex; align-items: center; justify-content: center; }
+.textAnim { position: relative; display: inline-flex; align-items: center; white-space: nowrap; }
+.arrowRight { position: relative; display: inline-flex; margin-left: 8px; }
+.arrowLeft {
+  position: absolute; right: 100%; margin-right: 8px; top: 0; bottom: 0;
+  display: flex; align-items: center; opacity: 0;
+}
+.button:hover .arrowRight { animation: flyOutRight 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.button:hover .arrowLeft { animation: flyInLeft 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+.button:hover .textAnim { animation: textShiftRight 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+
+@keyframes textShiftRight {
+  0% { transform: translateX(0); }
+  35%, 100% { transform: translateX(14px); }
+}
+@keyframes flyOutRight {
+  0% { transform: translateX(0); opacity: 1; }
+  35%, 100% { transform: translateX(40px); opacity: 0; }
+}
+@keyframes flyInLeft {
+  0%, 25% { transform: translateX(-40px); opacity: 0; }
+  55%, 100% { transform: translateX(0); opacity: 1; }
+}
+@media (min-width: 768px) {
+  .button { height: 48px; padding: 12px 24px; font-size: 16px; line-height: 24px; }
+}

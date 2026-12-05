@@ -1,0 +1,32 @@
+/* Single responsibility: Desktop optical pan/scale parallax for the 3 triptych hero photographs. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .media1, .media2, .media3 {
+      will-change: transform;
+      transform-origin: 50% 50%;
+      animation-timing-function: linear; animation-fill-mode: both;
+      animation-timeline: --triptych-film;
+      animation-range: contain 0% contain 100%;
+    }
+    .media1 { animation-name: triM1; }
+    .media2 { animation-name: triM2; }
+    .media3 { animation-name: triM3; }
+    .media1 > div, .media2 > div, .media3 > div { animation: none !important; transform: none !important; }
+  }
+}
+
+@keyframes triM1 {
+  0%, 10% { transform: translate3d(-34%, 15.5%, 0) scale(0.68); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+}
+@keyframes triM2 {
+  0%, 10% { transform: translate3d(-8%, 15.5%, 0) scale(0.68); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { transform: translate3d(0%, 0%, 0) scale(1.06); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  53%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+}
+@keyframes triM3 {
+  0%, 10% { transform: translate3d(24%, 15.5%, 0) scale(0.68); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 71% { transform: translate3d(0%, 0%, 0) scale(1.06); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+}

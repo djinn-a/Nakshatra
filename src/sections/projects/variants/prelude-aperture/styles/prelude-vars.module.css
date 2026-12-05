@@ -1,0 +1,44 @@
+/* Single responsibility: Responsive layout geometry & aperture choreography CSS variables for prelude-aperture. */
+.root {
+  position: relative;
+  background: var(--pa-bg, #f5f2ea);
+  --nt-pad-top: 4.5rem;
+  --nt-pad-x: 1.25rem;
+  --ap-top: 43svh;
+  --ap-h: 44svh;
+  --ap-ratio: 0.92;
+  --ap-w: min(86vw, calc(var(--ap-h) * var(--ap-ratio)));
+  --ap-ox: 0px;
+  --ap-oy: -14svh;
+  --ap-os: 0.92;
+  --hdr-left-ox: 0px;
+  --hdr-left-oy: -12px;
+  --hdr-left-os: 0.84;
+  --hdr-left-oo: 1;
+  --hdr-right-ox: 0px;
+  --hdr-right-oy: -14px;
+  --hdr-right-os: 0.88;
+  --hdr-right-oo: 0;
+}
+
+@media (min-width: 640px) {
+  .root { --nt-pad-x: 2rem; --ap-ratio: 1.05; --ap-w: min(86vw, calc(var(--ap-h) * var(--ap-ratio))); }
+}
+
+@media (min-width: 1024px) {
+  .root {
+    --nt-pad-top: 5.5rem;
+    --nt-pad-x: 3.5rem;
+    --ap-top: 37svh;
+    --ap-h: 55svh;
+    --ap-ratio: 0.92;
+    --ap-w: min(86vw, calc(var(--ap-h) * var(--ap-ratio)));
+    --ap-ox: 0px;
+    --ap-oy: -15.5svh;
+    --ap-os: 0.9;
+    --hdr-left-oy: -8px;
+    --hdr-left-os: 0.78;
+    --hdr-right-oy: -38px;
+    --hdr-right-oo: 1;
+  }
+}

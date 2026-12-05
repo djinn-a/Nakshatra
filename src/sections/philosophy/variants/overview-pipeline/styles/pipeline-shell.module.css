@@ -1,0 +1,46 @@
+/* Single responsibility: Overview Pipeline shell, header, and responsive panel container. */
+.section {
+  width: 100%; background: var(--op-bg); color: var(--op-fg);
+  font-family: var(--font-mulish), var(--op-font-body), sans-serif;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.inner {
+  width: 100%; max-width: 1440px; margin: 0 auto;
+  padding: 24px 16px 56px; display: flex; flex-direction: column; gap: 24px;
+}
+.header { display: flex; flex-direction: column; align-items: flex-start; width: 100%; }
+.eyebrow {
+  font-size: 10px; font-weight: 600; line-height: 1.5; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--op-accent); margin-bottom: 8px;
+}
+.title { font-size: 24px; font-weight: 800; line-height: 1.2; color: var(--op-fg); margin: 0 0 8px; }
+.description { font-size: 14px; font-weight: 400; line-height: 1.5; color: var(--op-muted); max-width: 64rem; margin: 0; }
+.panel {
+  display: flex; flex-direction: column; gap: 24px; margin: 0 -16px; padding: 20px 16px;
+  background: var(--op-pale); transition: background-color 300ms ease, border-color 300ms ease;
+}
+.topBar {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 12px; width: 100%;
+  border-bottom: 1px solid var(--op-border); padding-bottom: 12px;
+}
+.metaLabel {
+  font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--op-muted);
+}
+.tagPill {
+  background: var(--op-accent-soft); border-radius: 6px; padding: 4px 10px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--op-accent);
+}
+@media (min-width: 768px) {
+  .inner { padding: 48px 32px 80px; gap: 80px; }
+  .eyebrow { font-size: 16px; line-height: 1; letter-spacing: 0; margin-bottom: 16px; }
+  .title { font-size: 48px; line-height: 1.417; margin-bottom: 20px; }
+  .description { font-size: 20px; line-height: 1.4; }
+  .panel {
+    margin: 0; padding: 24px 40px; gap: 0; border-radius: 24px; border: 1px solid var(--op-card-border);
+    background: linear-gradient(102deg, var(--op-grad-a) 0%, var(--op-grad-b) 23.47%, transparent 109.89%);
+  }
+  .topBar { flex-direction: row; justify-content: space-between; align-items: center; border: 0; padding: 0; margin-bottom: 24px; }
+  .tagPill { background: var(--op-surface); border: 1px solid var(--op-card-border); border-radius: 9999px; font-size: 10px; }
+}
+@media (min-width: 1024px) { .inner { padding-inline: 60px; } }

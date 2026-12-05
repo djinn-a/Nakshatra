@@ -1,0 +1,39 @@
+/* Single responsibility: Desktop 2-wave card push choreography on --cards + Compose Mode settled grid. */
+@media (min-width: 1024px) {
+  .cardsArea, .rowOne, .rowTwoWrapper { gap: var(--gap, 24px); }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .cardsArea { display: grid; }
+    .rowOne, .rowTwoWrapper { grid-area: 1 / 1; }
+    .rowOneWaveOne { will-change: transform; animation: ar-w1-odd linear both; animation-timeline: --cards; animation-range: contain 0% contain 70%; }
+    .rowOnePushed { will-change: transform; animation: ar-w1-even linear both; animation-timeline: --cards; animation-range: contain 0% contain 90%; }
+    .rowTwoPusher { will-change: transform; animation: ar-rise-r2 linear both; animation-timeline: --cards; animation-range: contain 72% contain 90%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rowOneWaveOne, .rowOnePushed, .rowTwoPusher { animation: none !important; transform: none !important; }
+}
+:global([data-static-preview="true"]) .rowOne,
+:global([data-static-preview="true"]) .rowTwoWrapper { grid-area: auto !important; }
+:global([data-static-preview="true"]) .rowOneWaveOne,
+:global([data-static-preview="true"]) .rowOnePushed,
+:global([data-static-preview="true"]) .rowTwoPusher { animation: none !important; transform: none !important; }
+
+@keyframes ar-rise-r2 {
+  from { transform: translate3d(var(--content-end-x, 0px), 100svh, 0); }
+  to { transform: translate3d(var(--content-end-x, 0px), calc(100% + var(--gap) + var(--cards-end-y, 105px)), 0); }
+}
+@keyframes ar-w1-odd {
+  0% { transform: translate3d(var(--content-start-x, 0px), 38svh, 0); }
+  74.29% { transform: translate3d(var(--content-start-x, 0px), 32svh, 0); }
+  100% { transform: translate3d(var(--content-end-x, 0px), var(--cards-end-y, 105px), 0); }
+}
+@keyframes ar-w1-even {
+  0% { transform: translate3d(var(--content-start-x, 0px), 48svh, 0); }
+  57.78% { transform: translate3d(var(--content-start-x, 0px), 42svh, 0); }
+  77.78%, 88.89% { transform: translate3d(var(--content-end-x, 0px), calc(100% + var(--gap) + var(--cards-end-y, 105px)), 0); }
+  100% { transform: translate3d(var(--content-end-x, 0px), var(--cards-end-y, 105px), 0); }
+}

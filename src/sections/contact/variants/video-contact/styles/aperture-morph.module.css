@@ -1,0 +1,42 @@
+/* Single responsibility: Expanding trapezoid SVG-cutout morph, image zoom-out & static-preview full-bleed lock. */
+
+.shape { position: relative; width: 100%; height: 100svh; overflow: hidden; will-change: width, height; background-color: var(--vc-bg, var(--ns-bg, #f5f2ea)); }
+.media { pointer-events: none; position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.desktopMask { display: block; }
+.mobileMask { display: none; }
+.desktopPath, .mobilePath { fill: var(--vc-bg, var(--ns-bg, #f5f2ea)); will-change: d; transition: fill 300ms ease; }
+@media (max-width: 639px) { .desktopMask { display: none; } .mobileMask { display: block; } }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shape { width: min(1341.5px, 92vw); height: calc(min(1341.5px, 92vw) * 0.34); animation: shape-box-expand 1s linear both; animation-timeline: --ns-video-contact; animation-range: contain 0% contain 54%; }
+    .desktopPath { animation: shape-path-morph 1s linear both; animation-timeline: --ns-video-contact; animation-range: contain 0% contain 54%; }
+    .media { animation: media-zoom-out 1s linear both; animation-timeline: --ns-video-contact; animation-range: contain 0% contain 54%; }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .shape, .desktopPath, .mobilePath, .media { animation-range: contain 0% contain 50%; }
+  }
+  @media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+    .shape { width: min(364px, calc(100vw - 24px)); height: 356px; animation-name: mobile-shape-box-expand; }
+    .mobilePath { animation: mobile-shape-path-morph 1s linear both; animation-timeline: --ns-video-contact; animation-range: contain 0% contain 50%; }
+  }
+}
+
+@keyframes shape-box-expand { 0% { width: min(1341.5px, 92vw); height: calc(min(1341.5px, 92vw) * 0.34); } 55% { width: 100vw; height: 82svh; } 100% { width: 100vw; height: 100svh; } }
+@keyframes mobile-shape-box-expand { 0% { width: min(364px, calc(100vw - 24px)); height: 356px; } 55% { width: 100vw; height: 82svh; } 100% { width: 100vw; height: 100svh; } }
+@keyframes shape-path-morph {
+  0% { d: path("M -20 -20 H 1318 V 464 H -20 Z M 49.79 81.32 L 2.39 323.82 C -9.68 385.57 37.61 443 100.53 443 H 1196.84 C 1260.52 443 1307.98 384.27 1294.62 322.01 L 1242.55 79.51 C 1232.66 33.42 1191.92 0.5 1144.78 0.5 H 147.94 C 100.11 0.5 58.97 34.37 49.79 81.32 Z"); }
+  55% { d: path("M -20 -20 H 1318 V 464 H -20 Z M 28 18 L 0 426 C -2 440 8 444 24 444 H 1274 C 1290 444 1300 440 1298 426 L 1270 18 C 1266 4 1252 0 1234 0 H 64 C 46 0 32 4 28 18 Z"); }
+  100% { d: path("M -20 -20 H 1318 V 464 H -20 Z M 0 0 L 0 444 C 0 444 0 444 0 444 H 1298 C 1298 444 1298 444 1298 444 L 1298 0 C 1298 0 1298 0 1298 0 H 0 C 0 0 0 0 0 0 Z"); }
+}
+@keyframes mobile-shape-path-morph {
+  0% { d: path("M -10 -10 H 373 V 366 H -10 Z M 0.0300248 343.159 L 23.3446 11.1594 C 23.786 4.87365 29.014 0 35.3152 0 H 330.331 C 336.678 0 341.927 4.94168 342.309 11.2766 L 362.36 343.277 C 362.777 350.176 357.294 356 350.382 356 H 12.0005 C 5.04214 356 -0.457427 350.101 0.0300248 343.159 Z"); }
+  55% { d: path("M -10 -10 H 373 V 366 H -10 Z M 0 350 L 8 6 C 8.5 2 12 0 16 0 H 347 C 351 0 354.5 2 355 6 L 363 350 C 363 354 360 356 356 356 H 7 C 3 356 0 354 0 350 Z"); }
+  100% { d: path("M -10 -10 H 373 V 366 H -10 Z M 0 356 L 0 0 C 0 0 0 0 0 0 H 363 C 363 0 363 0 363 0 L 363 356 C 363 356 363 356 363 356 H 0 C 0 356 0 356 0 356 Z"); }
+}
+@keyframes media-zoom-out { 0% { transform: scale(1.12); } 100% { transform: scale(1); } }
+
+:global([data-static-preview="true"]) .shape { animation: none !important; width: 100% !important; height: 100svh !important; }
+:global([data-static-preview="true"]) .media { animation: none !important; transform: scale(1) !important; }
+:global([data-static-preview="true"]) .desktopMask, :global([data-static-preview="true"]) .mobileMask { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .desktopMask, .mobileMask { display: none !important; } .shape { width: 100%; height: 100svh; } }

@@ -1,0 +1,32 @@
+/* Single responsibility: Outer shell & 5/12 + 7/12 responsive split for Inquiry & Process Split. */
+.section {
+  width: 100%;
+  background-color: var(--ips-bg);
+  color: var(--ips-ink);
+  font-family: var(--font-mulish), Arial, Helvetica, sans-serif;
+  padding: 28px 16px 56px;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.inner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.split {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.formCol { width: 100%; }
+.infoCol { width: 100%; display: flex; flex-direction: column; gap: 24px; }
+
+@media (min-width: 768px) {
+  .section { padding: 40px 32px 80px; }
+  .infoCol { gap: 32px; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 40px 60px 80px; }
+  .split { flex-direction: row; gap: 24px; align-items: flex-start; }
+  .formCol { width: 41.666667%; flex-shrink: 0; }
+  .infoCol { width: 58.333333%; min-width: 0; }
+}

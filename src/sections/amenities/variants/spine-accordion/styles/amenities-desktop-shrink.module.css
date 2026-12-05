@@ -1,0 +1,32 @@
+/* Single responsibility: Slow, buttery physical flex-width expansion (1.22s) & subtle Ken Burns photo motion. */
+
+.cardFlex {
+  flex: 0 0 clamp(48px, 4.6vw, 66px);
+}
+
+.cardFlex[data-state="open"] {
+  flex: 1 1 0%;
+}
+
+.photoBase {
+  will-change: transform;
+  opacity: 1;
+}
+
+.kenBurnsImg {
+  will-change: transform;
+  transform: scale(1.1);
+}
+
+.photoBase[data-state="open"] .kenBurnsImg {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cardFlex {
+    transition: flex 1.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .kenBurnsImg {
+    transition: transform 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}

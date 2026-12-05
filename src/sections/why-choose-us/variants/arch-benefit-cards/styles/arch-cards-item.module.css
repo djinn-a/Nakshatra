@@ -1,0 +1,41 @@
+/* Single responsibility: Alternating circular arch-bottom & arch-top card geometry. */
+.card {
+  position: relative;
+  width: calc(50% - 8px);
+  min-width: 156px;
+  height: 264px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--abc-border);
+  margin: 0 auto;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.cardBottom { background-color: var(--abc-arch-bottom); }
+.cardTop { background: var(--abc-arch-top); }
+.circleMask { position: absolute; left: 50%; transform: translateX(-50%); width: 290px; height: 320px; background-color: var(--abc-surface); border-radius: 9999px; pointer-events: none; transition: background-color 300ms ease; }
+.maskBottom { top: -96px; }
+.maskTop { top: 38px; }
+.content { position: absolute; left: 0; right: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 12px; }
+.contentBottom { top: 20px; }
+.contentTop { top: 48px; }
+.number { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 20px; line-height: 28px; color: var(--abc-body); user-select: none; }
+.copyGroup { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 4px; }
+.title { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 16px; line-height: 24px; color: var(--abc-heading); }
+.description { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 12px; line-height: 16px; color: var(--abc-body); }
+
+@media (min-width: 768px) {
+  .card { width: 100%; min-width: 0; max-width: 320px; height: 384px; border-radius: 24px; }
+  .circleMask { width: 480px; height: 530px; }
+  .maskBottom { top: -210px; }
+  .maskTop { top: 54px; }
+  .content { padding: 0 24px; }
+  .contentBottom { top: 36px; }
+  .contentTop { top: 104px; }
+  .number { font-size: 32px; line-height: 40px; }
+  .copyGroup { gap: 8px; margin-top: 8px; }
+  .title { font-weight: 600; font-size: 24px; line-height: 32px; }
+  .description { font-size: 16px; line-height: 24px; }
+}

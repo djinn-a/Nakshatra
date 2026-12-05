@@ -1,0 +1,37 @@
+{
+  "name": "nakshatra-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --turbopack",
+    "prebuild": "npm run sync:sources",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "sync:sources": "tsx scripts/sync-section-sources.ts",
+    "verify:0.1": "tsx scripts/verify-phase-0.1.ts",
+    "verify:1b": "tsx --require ./scripts/css-hook.cjs scripts/verify-phase-1b.ts",
+    "verify:1e": "tsx --require ./scripts/css-hook.cjs scripts/verify-phase-1e.ts",
+    "verify:4": "tsx scripts/verify-phase-4.ts",
+    "verify:5": "tsx scripts/verify-phase-5.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "tailwindcss": "^4.0.9",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3"
+  }
+}

@@ -1,0 +1,50 @@
+/* Single responsibility: Bottom-left inverted-corner radial-gradient notch & Explore Now link. */
+.cutout {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  background-color: var(--cap-surface);
+  border-top-right-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  padding: 0.5rem 0.5rem 0 0;
+  box-shadow: 0 0 0 1px var(--cap-surface);
+  transition: background-color 300ms ease, box-shadow 300ms ease;
+}
+
+.curveTopLeft,
+.curveBottomRight {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  pointer-events: none;
+  background: radial-gradient(circle at top right, transparent 8px, var(--cap-surface) 0);
+}
+
+.curveTopLeft { bottom: 100%; left: 0; }
+.curveBottomRight { bottom: 0; left: 100%; }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  gap: 0.25rem;
+  padding: 0.25rem 0.375rem;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--cap-fg);
+  text-decoration: none;
+  transition: opacity 200ms ease;
+}
+
+.link:hover { opacity: 0.85; }
+
+.arrow { width: 1rem; height: 1.125rem; flex-shrink: 0; }
+
+@media (min-width: 1024px) {
+  .link { padding: 0.5rem 1rem; gap: 0.5rem; font-size: 14px; }
+  .arrow { width: 1rem; height: 1rem; }
+}

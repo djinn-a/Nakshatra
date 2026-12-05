@@ -1,0 +1,50 @@
+/* Single responsibility: Desktop Phase 4 scroll-driven rise & scale-in for Results panel. */
+
+.collageStage { display: contents; }
+.stageDimVeil { display: none; }
+
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .collageStage {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      will-change: transform;
+      animation: collagePushBack linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .stageDimVeil {
+      display: block;
+      position: absolute;
+      inset: 0;
+      z-index: 25;
+      background: #0b0f0a;
+      pointer-events: none;
+      animation: veilFadeIn linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .resultsPanel {
+      position: absolute;
+      inset: 0;
+      height: 100svh;
+      z-index: 30;
+      overflow: hidden;
+      will-change: transform, border-radius;
+      animation: resultsRiseScale linear both;
+      animation-timeline: --bento-hero;
+      animation-range: contain 0% contain 100%;
+    }
+    .resultsInner { animation: resultsInnerReveal linear both; animation-timeline: --bento-hero; animation-range: contain 0% contain 100%; }
+  }
+}
+
+@keyframes collagePushBack { 0%, 64% { transform: scale3d(1, 1, 1); } 88%, 100% { transform: scale3d(0.95, 0.95, 1); } }
+@keyframes veilFadeIn { 0%, 64% { opacity: 0; } 86%, 100% { opacity: 0.42; } }
+@keyframes resultsRiseScale { 0%, 64% { transform: translate3d(0, 102%, 0) scale3d(0.72, 0.72, 1); border-radius: 32px; } 75% { transform: translate3d(0, 18%, 0) scale3d(0.78, 0.78, 1); border-radius: 28px; } 88%, 100% { transform: translate3d(0, 0, 0) scale3d(1, 1, 1); border-radius: 0px; } }
+@keyframes resultsInnerReveal { 0%, 72% { opacity: 0; transform: translate3d(0, 28px, 0); } 88%, 100% { opacity: 1; transform: translate3d(0, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .collageStage, .resultsPanel, .resultsInner { animation: none !important; opacity: 1 !important; transform: none !important; } }
+:global([data-static-preview="true"]) .collageStage { display: contents !important; animation: none !important; transform: none !important; }
+:global([data-static-preview="true"]) .stageDimVeil, :global([data-static-preview="true"]) .resultsPanel { display: none !important; animation: none !important; }

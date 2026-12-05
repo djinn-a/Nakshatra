@@ -1,0 +1,30 @@
+/* Single responsibility: Container-aware Manifesto track, sticky stage, warm canvas, and base slots. */
+
+.manifestoTrack {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--em-track-bg, #ffffff);
+  transition: background-color 300ms ease;
+  container-type: inline-size;
+  container-name: manifesto;
+}
+.stickyStage { position: relative; width: 100%; display: grid; gap: 1.5rem; padding: 3rem 5cqi; }
+.warmCanvas { position: absolute; inset: 0; background-color: var(--em-canvas-bg, #eae5d9); transition: background-color 300ms ease; opacity: 1; }
+.card01Stage { position: relative; z-index: 20; aspect-ratio: 16 / 10; border-radius: 22px; overflow: hidden; transform-origin: 24% 12%; }
+.heroOverlay { position: relative; z-index: 30; opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: contain)) {
+    .manifestoTrack { height: 1180svh; view-timeline: --enclave-manifesto block; }
+    .stickyStage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: block; padding: 0; }
+    .warmCanvas { opacity: 0; }
+    .card01Stage { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+    .heroOverlay { position: absolute; left: 5cqi; right: 5cqi; bottom: 11svh; opacity: 0; }
+    @container manifesto (max-width: 819px) { .heroOverlay { left: 10cqi; right: 10cqi; bottom: 12svh; } }
+    @container manifesto (max-width: 559px) { .heroOverlay { left: 6cqi; right: 6cqi; bottom: 13svh; } }
+  }
+}
+
+:global([data-static-preview="true"]) .manifestoTrack { height: 100svh !important; }
+:global([data-static-preview="true"]) .stickyStage { position: relative !important; height: 100svh !important; display: block !important; padding: 0 !important; overflow: hidden !important; }
+:global([data-static-preview="true"]) .card01Stage { position: absolute !important; inset: 0 !important; aspect-ratio: auto !important; border-radius: 0 !important; }

@@ -1,0 +1,33 @@
+/* Single responsibility: Desktop accordion card flex expansion, visibility-safe crossfade & tablet math. */
+
+.cardShell {
+  height: 100%; position: relative; overflow: hidden; outline: none;
+  transition:
+    flex-grow 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cardCollapsed { flex: 118 1 0%; min-width: 0; max-width: 118px; border-radius: 24px; border: 1px solid transparent; }
+.cardCollapsed:focus-within { border-color: var(--ta-accent); }
+.cardExpanded { flex: 649 1 0%; min-width: 0; max-width: var(--expanded-panel-width); border-radius: 18px; }
+
+.collapsedLayer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.expandedLayer { position: absolute; inset: 0; }
+
+.layerVisible { z-index: 2; visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 240ms ease, visibility 0ms linear 0ms; }
+.layerHidden { z-index: 0; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 200ms ease, visibility 0ms linear 200ms; }
+
+.expandedVisible { z-index: 2; visibility: visible; opacity: 1; pointer-events: auto; transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1) 120ms, visibility 0ms linear 0ms; }
+.expandedHidden { z-index: 0; visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 160ms ease-out 0ms, visibility 0ms linear 160ms; }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .cardCollapsed { flex: 74 1 0%; max-width: 74px; border-radius: 18px; }
+  .cardExpanded { flex: 540 1 0%; max-width: var(--expanded-panel-width); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardShell, .layerVisible, .layerHidden, .expandedVisible, .expandedHidden {
+    transition-duration: 0.01ms !important; transition-delay: 0ms !important;
+  }
+}

@@ -1,0 +1,33 @@
+/* Single responsibility: Responsive outer section, rounded banner shell, and dual-column layout for Get Started Banner. */
+.section {
+  width: 100%; padding: 32px 0; background-color: var(--gs-outer-bg);
+  transition: background-color 300ms ease;
+}
+.outerWrap { width: 100%; margin: 0 auto; padding: 0 16px; }
+.banner {
+  position: relative; width: 100%; border-radius: 32px; overflow: hidden;
+  background-color: var(--gs-banner-bg); transition: background-color 300ms ease;
+}
+.bgLayer { position: absolute; inset: 0; pointer-events: none; user-select: none; }
+.bgImg { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.24; }
+.bgOverlay { position: absolute; inset: 0; background: var(--gs-banner-overlay); }
+.inner {
+  position: relative; z-index: 10; width: 100%; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  padding: 24px 24px 0; gap: 32px;
+}
+@media (min-width: 640px) {
+  .outerWrap { padding: 0 24px; }
+  .inner { padding: 36px 36px 0; }
+}
+@media (min-width: 768px) {
+  .section { padding: 48px 0; }
+  .inner { padding: 48px 48px 0; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 32px 60px; }
+  .outerWrap { padding: 0; max-width: 1320px; }
+  .banner { height: 600px; max-width: 1320px; margin: 0 auto; }
+  .inner { flex-direction: row; padding: 0 40px; gap: 24px; }
+}
+@media (min-width: 1280px) { .inner { padding: 0 60px; } }

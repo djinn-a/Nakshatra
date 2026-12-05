@@ -1,0 +1,42 @@
+/* Floating info cards & breadcrumb styling */
+.card {
+  background-color: var(--ph-card-bg);
+  border: 1px solid var(--ph-card-border);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px;
+  user-select: none;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+.avatars { display: flex; align-items: center; flex-shrink: 0; }
+.avatar { width: 24px; height: 24px; border-radius: 9999px; object-fit: cover; border: 1px solid var(--ph-card-border); flex-shrink: 0; }
+.avatarStacked { border: 2px solid var(--ph-card-bg); }
+.avatarOverlap { margin-left: -8px; }
+.textCol { display: flex; flex-direction: column; justify-content: center; text-align: left; }
+.name { color: var(--ph-card-fg); font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 12px; line-height: 16px; }
+.sub { color: var(--ph-card-muted); font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 10px; line-height: 16px; }
+
+.crumbNav { display: inline-flex; align-items: center; max-width: 100%; overflow: hidden; white-space: nowrap; }
+.crumbList { display: flex; align-items: center; gap: 4px; text-transform: uppercase; list-style: none; padding: 0; margin: 0; max-width: 100%; }
+.crumbItem { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+.crumbCurrentItem { min-width: 0; flex-shrink: 1; overflow: hidden; }
+.crumbText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--ph-fg); text-decoration: none; transition: color 200ms ease; }
+.crumbLink:hover { color: var(--ph-breadcrumb-current); }
+.crumbCurrent { color: var(--ph-breadcrumb-current); overflow: hidden; text-overflow: ellipsis; }
+.crumbSep { user-select: none; font-weight: 700; font-size: 10px; line-height: 16px; color: var(--ph-fg); }
+
+@media (min-width: 768px) {
+  .crumbText, .crumbSep { font-size: 16px; line-height: 16px; }
+}
+
+@media (min-width: 1280px) {
+  .card { border-radius: 12px; gap: 16px; padding: 12px; }
+  .avatar { width: 48px; height: 48px; }
+  .avatarOverlap { margin-left: -16px; }
+  .name { font-size: 20px; line-height: 28px; }
+  .sub { font-size: 16px; line-height: 24px; }
+}

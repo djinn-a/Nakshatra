@@ -1,0 +1,40 @@
+/* Single responsibility: Dual golden laser scan-line sweeping across map on desktop, tablet & mobile. */
+
+.mapFrame { position: relative; width: 100%; border-radius: 18px; overflow: hidden; }
+.scanOverlay { position: absolute; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; border-radius: inherit; }
+
+.scanBeam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 26%;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(202, 133, 34, 0.16) 55%, rgba(253, 230, 138, 0.78) 92%, var(--sm-gold, #ca8522) 97%, transparent 100%);
+  box-shadow: 4px 0 24px rgba(202, 133, 34, 0.45);
+  will-change: transform, opacity;
+}
+
+.scanBeamHandoff { opacity: calc(sin(var(--scan1-p, 0) * 3.14159)); transform: translate3d(calc(-120% + var(--scan1-p, 0) * 520%), 0, 0); }
+.scanBeamExpand { opacity: calc(sin(var(--scan2-p, 0) * 3.14159)); transform: translate3d(calc(-120% + var(--scan2-p, 0) * 520%), 0, 0); }
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .scanBeamHandoff { animation: goldenMapScan linear both; animation-timeline: --site-map-orbit; animation-range: contain 44svh contain 70svh; }
+    .scanBeamExpand { animation: goldenMapScan linear both; animation-timeline: --site-map-orbit; animation-range: contain 128svh contain 154svh; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .scanBeamHandoff { animation: goldenMapScan linear both; animation-timeline: --site-map-orbit; animation-range: contain 78svh contain 98svh; }
+    .scanBeamExpand { animation: goldenMapScan linear both; animation-timeline: --site-map-orbit; animation-range: contain 188svh contain 214svh; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) { .scanBeam { display: none; } }
+:global([data-static-preview="true"]) .scanBeam { display: none !important; }
+
+@keyframes goldenMapScan {
+  0% { opacity: 0; transform: translate3d(-120%, 0, 0); }
+  12% { opacity: 0.95; }
+  88% { opacity: 0.95; }
+  100% { opacity: 0; transform: translate3d(420%, 0, 0); }
+}

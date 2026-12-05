@@ -1,0 +1,45 @@
+/* Single responsibility: Split Pebble section shell, responsive wave coordinate lock & column layout. */
+.section {
+  position: relative; width: 100%; overflow: hidden;
+  background-color: var(--sp-bg); transition: background-color 300ms;
+}
+.desktopBg {
+  pointer-events: none; position: absolute; right: -188px; top: 50%; z-index: 1;
+  display: none; width: 1260px; height: 676px; transform: translateY(-50%); user-select: none;
+}
+.desktopBgImg { width: 100%; height: 100%; object-fit: fill; display: block; }
+.mobileTopSlice {
+  pointer-events: none; position: absolute; right: 0; top: 0; z-index: 1;
+  display: block; width: 100%; max-width: 390px; height: 186px; overflow: hidden; user-select: none;
+}
+.mobileTopInner { position: absolute; right: 0; top: 0; width: 100%; }
+.mobileBgImg { width: 100%; height: auto; display: block; }
+.row { position: relative; z-index: 10; display: flex; width: 100%; flex-direction: column; padding-top: 48px; }
+.formCol { width: 100%; padding: 0 16px 24px; }
+.infoCol { display: flex; width: 100%; justify-content: center; }
+@media (max-width: 379px) {
+  .mobileTopSlice { height: 160px; max-width: 335px; }
+}
+@media (min-width: 640px) {
+  .formCol { padding-left: 24px; padding-right: 24px; }
+}
+@media (min-width: 768px) {
+  .desktopBg { display: block; }
+  .mobileTopSlice { display: none; }
+  .row {
+    min-height: 672px; flex-direction: row; align-items: center;
+    justify-content: space-between; gap: 24px; padding: 64px 0 64px 24px;
+  }
+  .formCol { flex: 1; max-width: 465px; padding: 0; }
+  .infoCol { width: auto; flex-shrink: 0; justify-content: flex-end; }
+}
+@media (min-width: 1024px) {
+  .desktopBg { right: -140px; }
+  .row { min-height: 676px; gap: 0; padding-left: max(48px, calc((100vw - 1320px) / 2)); }
+  .formCol { width: 50%; max-width: 540px; }
+}
+@media (min-width: 1280px) {
+  .desktopBg { right: 0; width: 1440px; height: 772px; }
+  .row { min-height: 772px; padding-top: 80px; padding-bottom: 80px; }
+  .formCol { width: 46%; max-width: 580px; }
+}

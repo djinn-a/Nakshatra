@@ -1,0 +1,37 @@
+/* Single responsibility: Vertical collapsed strip button, high-contrast scrim & rotated label. */
+
+.stripBtn {
+  width: 100%; height: 100%; border-radius: inherit; position: relative; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+  padding: 22px 12px 18px; border: 0; background-color: var(--ta-surface); transition: transform 220ms ease;
+}
+.stripBtn:hover { transform: translateY(-2px); }
+
+.stripScrim {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(1, 29, 70, 0.8) 0%, rgba(1, 29, 70, 0.32) 52%, rgba(1, 29, 70, 0.84) 100%);
+}
+
+.verticalLabel {
+  position: relative; z-index: 2; writing-mode: vertical-rl; transform: rotate(180deg);
+  color: #ffffff; font-weight: 600; font-size: 16px; line-height: 1.1; white-space: nowrap;
+}
+
+.arrowBadge {
+  position: relative; z-index: 2; width: 34px; height: 34px; border-radius: 9999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85); color: #ffffff; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+.stripBtn:hover .arrowBadge { transform: scale(1.08); background-color: rgba(255, 255, 255, 0.16); }
+
+@media (min-width: 768px) and (max-width: 1100px) {
+  .stripBtn { padding: 14px 4px 12px; }
+  .verticalLabel { font-size: 13px; }
+  .arrowBadge { width: 28px; height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stripBtn, .arrowBadge { transition-duration: 0.01ms !important; }
+  .stripBtn:hover { transform: none; }
+}

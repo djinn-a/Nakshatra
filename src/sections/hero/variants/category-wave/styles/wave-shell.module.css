@@ -1,0 +1,41 @@
+/* Single responsibility: Responsive outer shell, mobile diagonal photo stage, and desktop S-curve layout. */
+.section {
+  position: relative; width: 100%; overflow: hidden;
+  background-color: var(--cw-bg); color: var(--cw-fg);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.bgWrap { position: relative; height: 290px; width: 100%; overflow: hidden; }
+.bgImg { width: 100%; height: 100%; object-fit: cover; object-position: center top; user-select: none; pointer-events: none; display: block; }
+.mobileWaveWrap { pointer-events: none; position: absolute; left: 0; right: 0; bottom: -1px; height: 112px; width: 100%; }
+.desktopWaveWrap { display: none; pointer-events: none; position: absolute; inset: auto 0 -1px 0; height: 540px; width: 100%; }
+.waveSvg { width: 100%; height: 100%; display: block; }
+.shell {
+  position: relative; z-index: 10;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 32px;
+  background-color: var(--cw-bg); padding: 0 16px 40px;
+  transition: background-color 300ms ease;
+}
+.leftCol { position: relative; width: 100%; margin-top: -18px; }
+.rightCol { display: flex; width: 100%; flex-direction: column; gap: 32px; }
+@media (min-width: 768px) {
+  .bgWrap { height: 360px; }
+  .mobileWaveWrap { height: 132px; }
+  .shell { padding: 0 24px 48px; }
+  .leftCol { margin-top: -24px; }
+}
+@media (min-width: 1024px) {
+  .bgWrap { position: absolute; inset: 0; height: 100%; }
+  .mobileWaveWrap { display: none; }
+  .desktopWaveWrap { display: block; }
+  .shell {
+    min-height: 876px; flex-direction: row; align-items: flex-end;
+    justify-content: space-between; gap: 24px;
+    background-color: transparent; padding: 404px 60px 44px;
+  }
+  .leftCol { width: auto; max-width: 45%; flex-shrink: 0; margin-top: 0; }
+  .rightCol { width: auto; max-width: 52%; flex-shrink: 0; align-items: flex-start; gap: 54px; padding-bottom: 43px; }
+}
+@media (min-width: 1280px) {
+  .leftCol { max-width: none; }
+  .rightCol { width: 739px; max-width: none; }
+}

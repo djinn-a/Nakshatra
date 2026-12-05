@@ -1,0 +1,14 @@
+.card { display: flex; flex-direction: column; height: 100%; min-height: 264px; padding: 16px; border-radius: 4px; color: #ffffff; transition: background-color 250ms ease; }
+.toneAccent { background: var(--ns-accent); color: var(--ns-accent-fg); }
+.toneInk { background: var(--ns-ink-card); color: var(--ns-ink-card-fg); }
+.toneSwapInkToAccent { background: var(--ns-ink-card); color: var(--ns-ink-card-fg); }
+.toneSwapAccentToInk { background: var(--ns-accent); color: var(--ns-accent-fg); }
+.topRow { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 56px; }
+.stepTitle { font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.dot { width: 4px; height: 4px; border-radius: 999px; background: currentColor; flex-shrink: 0; }
+.num { font-family: var(--ns-font-display); font-size: 48px; font-weight: 700; line-height: 1; }
+.descWrap { margin-top: 24px; }
+.desc { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.55; opacity: 0.9; }
+@media (min-width: 480px) { .card { min-height: 0; height: 400px; padding: 24px; } .stepTitle { font-size: 16px; font-weight: 700; } .dot { width: 6px; height: 6px; } .num { font-size: 80px; } .desc { font-size: 16px; font-weight: 400; } }
+@media (min-width: 768px) { .card { padding: 32px; } }
+@media (min-width: 1024px) { .desc { font-size: 14px; } .toneSwapInkToAccent { background: var(--ns-accent); color: var(--ns-accent-fg); } .toneSwapAccentToInk { background: var(--ns-ink-card); color: var(--ns-ink-card-fg); } }

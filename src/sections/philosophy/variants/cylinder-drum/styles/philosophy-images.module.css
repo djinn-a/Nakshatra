@@ -1,0 +1,21 @@
+/* Single responsibility: 3D Concave Panorama image drum perspective, soft cloud mask, and dark-adaptive plate. */
+
+.softCloudMask {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mix-blend-mode: var(--ph-img-blend, multiply);
+}
+
+.imageDrumPerspective {
+  perspective: 920px;
+  perspective-origin: 85% 50%;
+  transform-style: preserve-3d;
+}
+
+.drumImageCard {
+  transform-origin: 90% 50%;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  background: var(--ph-img-plate, transparent);
+  border-radius: 28px;
+}

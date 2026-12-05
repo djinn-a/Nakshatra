@@ -1,0 +1,38 @@
+/* Single responsibility: Manifesto typography, sunbeam line sweeps, mist-phrase beats & drawn underlines. */
+
+.beatsRoot { position: relative; }
+.manifestoBody {
+  margin: 0; display: flex; flex-direction: column; gap: 0.22rem;
+  font-family: var(--font-dm-sans), sans-serif; font-size: clamp(1.02rem, 1.38vw, 1.24rem);
+  line-height: 1.68; font-weight: 400; color: var(--ph-fg); letter-spacing: -0.008em;
+}
+.semanticLine { position: relative; display: block; border-radius: 6px; }
+.semanticLine::after {
+  content: ""; position: absolute; inset: -2px -6px; border-radius: 8px; pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(229, 189, 108, 0.22) 45%, rgba(255, 250, 235, 0.35) 55%, transparent 100%);
+  transform: translate3d(-35%, 0, 0); opacity: 0;
+  transition: transform 950ms cubic-bezier(0.16, 1, 0.3, 1), opacity 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.beatsRoot[data-active-line="0"] .semanticLine[data-line="0"]::after,
+.beatsRoot[data-active-line="1"] .semanticLine[data-line="1"]::after,
+.beatsRoot[data-active-line="2"] .semanticLine[data-line="2"]::after { transform: translate3d(35%, 0, 0); opacity: 1; }
+
+.phraseToken { display: inline; transition: opacity 620ms cubic-bezier(0.16, 1, 0.3, 1), transform 640ms cubic-bezier(0.16, 1, 0.3, 1), filter 620ms cubic-bezier(0.16, 1, 0.3, 1); }
+.phraseToken[data-visible="false"] { opacity: 0; filter: blur(5px); transform: translate3d(0, 7px, 0); }
+.phraseToken[data-visible="true"] { opacity: 1; filter: blur(0px); transform: translate3d(0, 0, 0); }
+
+.pureAirHighlight { font-weight: 500; color: var(--ph-brand); }
+.serifAccent { position: relative; display: inline-block; font-family: var(--font-playfair), serif; font-style: italic; font-weight: 600; color: var(--ph-brand); }
+.serifLegacy { font-family: var(--font-playfair), serif; font-style: italic; font-weight: 500; color: var(--ph-fg); }
+.wealthAccent { position: relative; display: inline-block; font-weight: 500; color: var(--ph-fg); }
+.drawnUnderline {
+  position: absolute; left: 0; right: 0; bottom: 1px; height: 1px; transform-origin: left center; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--ph-gold) 0%, var(--ph-brand-muted) 100%);
+  transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.beatsRoot[data-settled="true"] .drawnUnderline { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .phraseToken, .semanticLine::after { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .drawnUnderline { transform: scale(1) !important; }
+}

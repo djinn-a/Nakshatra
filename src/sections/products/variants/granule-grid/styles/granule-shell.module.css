@@ -1,0 +1,37 @@
+/* Single responsibility: Section shell, header, and responsive 2->3 col desktop grid for GranuleGridProducts. */
+.section {
+  width: 100%;
+  background-color: var(--gg-bg);
+  padding: 32px 0 64px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.container { width: 100%; max-width: 1440px; margin: 0 auto; }
+.headerWrap { padding: 0 16px; }
+.header { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 20px; gap: 12px; }
+.headingGroup { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 896px; width: 100%; }
+.eyebrowRow { display: inline-flex; align-items: center; gap: 8px; user-select: none; }
+.eyebrowLine { width: 24px; height: 1px; background-color: var(--gg-line); opacity: 0.7; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; text-transform: uppercase; color: var(--gg-fg); }
+.heading { margin: 0; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 24px; line-height: 32px; color: var(--gg-fg); }
+.descMobile { margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 14px; line-height: 22px; color: var(--gg-muted); max-width: 384px; }
+.descDesktop { display: none; margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 18px; line-height: 30px; color: var(--gg-muted); max-width: 672px; }
+.desktopGrid { display: none; width: 100%; margin: 0 auto; }
+.mobileCarousel { display: block; width: 100%; }
+
+@media (min-width: 768px) {
+  .eyebrowText { font-size: 16px; line-height: 16px; text-transform: none; letter-spacing: 0; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 60px; }
+  .headerWrap { padding: 0; }
+  .header { margin-bottom: 40px; gap: 20px; }
+  .headingGroup { gap: 16px; }
+  .heading { font-size: 48px; line-height: 68px; }
+  .descMobile { display: none; }
+  .descDesktop { display: block; }
+  .desktopGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; align-items: stretch; justify-items: center; }
+  .mobileCarousel { display: none; }
+}
+@media (min-width: 1280px) {
+  .desktopGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

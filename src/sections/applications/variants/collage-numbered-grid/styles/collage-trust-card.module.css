@@ -1,0 +1,43 @@
+/* Single responsibility: Shaped trust card overlay, overlapping avatar stack & stat typography. */
+.trustCard {
+  position: absolute;
+  left: 0.56%;
+  top: 60.11%;
+  width: 48.87%;
+  height: 39.89%;
+}
+
+.bgSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: absolute;
+  left: 16.5%;
+  top: 35.9%;
+  width: 54.6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatarRow { display: flex; width: 100%; align-items: center; justify-content: center; }
+.avatar { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 9999px; border: 1.5px solid var(--cng-avatar-ring); background-color: var(--cng-avatar-bg); color: #ffffff; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 9px; font-weight: 700; flex-shrink: 0; }
+.avatarOverlap { margin-left: -8px; }
+.statGroup { display: flex; flex-direction: column; align-items: center; }
+.count { font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 14px; line-height: 18px; color: var(--cng-trust-count); }
+.label { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 400; font-size: 10px; line-height: 14px; color: var(--cng-body); white-space: nowrap; }
+
+@media (min-width: 768px) {
+  .inner { gap: 8px; }
+  .avatar { width: 36px; height: 36px; font-size: 11px; }
+  .avatarOverlap { margin-left: -12px; }
+  .count { font-size: 20px; line-height: 28px; }
+  .label { font-size: 14px; line-height: 20px; }
+}

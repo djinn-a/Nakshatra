@@ -1,0 +1,35 @@
+/* Single responsibility: Responsive layout, typography & wave styling for Contact Wave Hero. */
+.section { position: relative; z-index: 0; display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: flex-start; overflow: hidden; padding: 140px 16px 64px; }
+.banner { pointer-events: none; position: absolute; inset: 0; z-index: 0; user-select: none; overflow: hidden; }
+.bgMobile { position: relative; display: block; width: 100%; height: 100%; }
+.bgDesktop { position: relative; display: none; width: 100%; height: 100%; }
+.imgMobile { width: 100%; height: 100%; object-fit: cover; object-position: bottom; display: block; }
+.imgDesktop { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.scrim { position: absolute; inset: 0; z-index: 1; background: var(--cwh-scrim); transition: background-color 300ms; }
+.waveMobile, .waveDesktop { pointer-events: none; position: absolute; bottom: 0; left: 0; z-index: 10; width: 100%; height: auto; user-select: none; color: var(--cwh-wave-fill); transition: color 300ms; }
+.waveMobile { display: block; }
+.waveDesktop { display: none; }
+.copy { position: relative; z-index: 10; display: flex; width: 100%; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; border-radius: 32px; }
+.eyebrowLine { display: inline-block; width: 24px; height: 1px; background: var(--cwh-fg); flex-shrink: 0; }
+.eyebrowText { font-family: var(--font-poppins), "Poppins", sans-serif; font-weight: 600; font-size: 10px; line-height: 16px; letter-spacing: 1px; color: var(--cwh-fg); text-transform: capitalize; user-select: none; }
+.heading { margin: 0; white-space: nowrap; color: var(--cwh-fg); font-weight: 700; font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", sans-serif; font-size: 20px; line-height: 28px; }
+.description { margin: 0; max-width: 358px; color: var(--cwh-fg); font-weight: 400; font-family: var(--font-poppins), "Poppins", sans-serif; font-size: 14px; line-height: 22px; }
+@media (min-width: 640px) {
+  .section { padding-left: 24px; padding-right: 24px; }
+  .heading { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 768px) {
+  .section { padding-top: 200px; }
+  .bgMobile, .waveMobile { display: none; }
+  .bgDesktop, .waveDesktop { display: block; }
+  .copy { max-width: 672px; gap: 20px; }
+  .eyebrow { padding: 8px 0; }
+  .eyebrowText { font-size: 16px; line-height: 16px; }
+  .heading { white-space: normal; font-size: 48px; line-height: 68px; }
+  .description { max-width: 576px; font-size: 18px; line-height: 30px; }
+}
+@media (min-width: 1024px) {
+  .section { min-height: 672px; padding-top: 240px; padding-bottom: 112px; }
+  .copy { max-width: 896px; }
+}

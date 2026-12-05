@@ -1,0 +1,47 @@
+/* Single responsibility: Locally-scoped Beat scroll-timeline animations & keyframes on --ns-pf-projects. */
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .beat {
+      will-change: transform, opacity; backface-visibility: hidden;
+      animation-duration: auto, auto;
+      animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1), cubic-bezier(0.33, 1, 0.68, 1);
+      animation-fill-mode: both, forwards; animation-direction: normal, reverse;
+      animation-timeline: --ns-pf-projects;
+      animation-range: var(--b-r, contain 0% contain 0%), var(--b-o, contain 100% contain 100%);
+    }
+    .inFade { animation-name: afFade, none; }
+    .inOutFade { animation-name: afFade, afFade; }
+    .outFade { animation-name: none, afFade; }
+    .inBelow { animation-name: afBelow, none; }
+    .inBelowOutAbove { animation-name: afBelow, afAbove; }
+    .inBelowOutFade { animation-name: afBelow, afFade; }
+    .inBelowSm { animation-name: afBelowSm, none; }
+    .inBelowSmOutAbove { animation-name: afBelowSm, afAbove; }
+    .inRight { animation-name: afRight, none; }
+    .inGrow { animation-name: afGrow, none; }
+    .inSettle { animation-name: afSettle, none; }
+    .inSettleOutFade { animation-name: afSettle, afFade; }
+    .inLift { animation-name: afLift, none; }
+    .inLiftOutDrop { animation-name: afLift, afDrop; }
+    .outDrop { animation-name: none, afDrop; }
+    .inDezoom { animation-name: afDezoom, none; }
+    .inClip { animation-name: afClip, none; }
+    .outClip { animation-name: none, afClip; }
+    .outShiftO { animation-name: none, afShiftO; }
+  }
+}
+:global([data-static-preview="true"]) .beat { animation: none !important; opacity: 1 !important; transform: none !important; }
+@media (prefers-reduced-motion: reduce) { .beat { animation: none !important; opacity: 1 !important; transform: none !important; } }
+
+@keyframes afFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes afBelow { from { opacity: 0; transform: translate3d(0, 32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes afBelowSm { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes afAbove { from { opacity: 0; transform: translate3d(0, -32px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes afRight { from { opacity: 0; transform: translate3d(28px, 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes afGrow { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+@keyframes afSettle { from { opacity: 0; transform: scale(1.05); } to { opacity: 1; transform: scale(1); } }
+@keyframes afLift { from { transform: translate3d(0, 100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes afDrop { from { transform: translate3d(0, -100%, 0); } to { transform: translate3d(0, 0, 0); } }
+@keyframes afDezoom { from { transform: scale(1.12); } to { transform: scale(1.02); } }
+@keyframes afClip { from { clip-path: var(--clip-from); } to { clip-path: var(--clip-to, inset(0% 0% 0% 0% round 0px)); } }
+@keyframes afShiftO { from { opacity: var(--oo, 0); transform: translate3d(var(--ox, 0px), var(--oy, 0px), 0) scale(var(--os, 1)); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }

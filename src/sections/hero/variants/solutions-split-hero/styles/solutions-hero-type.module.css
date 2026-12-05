@@ -1,0 +1,47 @@
+/* Single responsibility: Responsive typography scale for Solutions Split Hero. */
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--sh-primary);
+}
+
+.heading { margin: 0 0 1rem; max-width: 32rem; font-weight: 800; color: var(--sh-ink); }
+
+.titleMobile { display: block; font-size: 24px; font-weight: 800; line-height: 1.2; }
+
+.titleDesktop {
+  display: none;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.body {
+  margin: 0 0 2rem;
+  max-width: 32rem;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--sh-muted);
+}
+
+@media (min-width: 480px) {
+  .eyebrow { font-size: 11px; font-weight: 700; }
+  .titleMobile { font-size: 32px; font-weight: 700; }
+  .body { font-size: 20px; }
+}
+
+@media (min-width: 1024px) {
+  .eyebrow { margin-bottom: 1.5rem; font-size: 16px; font-weight: 600; line-height: 1; }
+  .heading { margin-bottom: 1.5rem; }
+  .titleMobile { display: none; }
+  .titleDesktop { display: block; }
+  .body { margin-bottom: 2.5rem; }
+}
+
+@media (min-width: 1280px) { .titleDesktop { font-size: 56px; } }

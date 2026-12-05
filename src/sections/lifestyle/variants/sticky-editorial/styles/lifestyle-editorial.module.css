@@ -1,0 +1,21 @@
+/* Single responsibility: Sticky left column positioning, subtle row hover tint & static-preview reset. */
+
+.stickyColumn {
+  position: sticky;
+  top: clamp(5rem, 10vh, 10rem);
+  will-change: transform;
+}
+
+.itemRow {
+  border-color: var(--le-divider, rgba(43, 42, 36, 0.2));
+  transition: background-color 220ms ease, border-color 300ms ease;
+}
+
+.itemRow:hover {
+  background-color: var(--le-row-hover, rgba(29, 71, 52, 0.035));
+}
+
+:global([data-static-preview="true"]) .stickyColumn {
+  position: relative !important;
+  top: auto !important;
+}

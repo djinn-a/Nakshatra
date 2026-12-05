@@ -1,0 +1,4 @@
+// Auto-generated per-category lazy variant loaders via `npm run sync:sources`.
+import type { AnySectionComp, VariantLoader } from "../section-variant-loaders";
+export const LOADERS: Record<string, VariantLoader> = { "floating-drawer-mega": () => import("./variants/floating-drawer-mega").then((m) => ({ default: m.FloatingDrawerMegaNavbar as AnySectionComp })), "floating-pill-mega": () => import("./variants/floating-pill-mega").then((m) => ({ default: m.FloatingPillMegaNavbar as AnySectionComp })), "gradient-mega-bar": () => import("./variants/gradient-mega-bar").then((m) => ({ default: m.GradientMegaBarNavbar as AnySectionComp })), "scroll-morph-pill": () => import("./variants/scroll-morph-pill").then((m) => ({ default: m.ScrollMorphPillNavbar as AnySectionComp })) };
+export const DEFAULT_KEY = "floating-drawer-mega";

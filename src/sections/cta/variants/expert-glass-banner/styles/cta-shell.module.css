@@ -1,0 +1,24 @@
+.outer { width: 100%; background: var(--ns-bg); padding: 40px 16px; font-family: var(--ns-font-body); transition: background-color 300ms; }
+.banner { position: relative; width: 100%; max-width: 1320px; margin: 0 auto; padding: 40px 24px; background: #0a1122; overflow: hidden; border-radius: 16px; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22); }
+.bgLayer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.bgMobile { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bgDesktop { display: none; width: 100%; height: 100%; object-fit: cover; }
+.bgScrim { position: absolute; inset: 0; background: linear-gradient(110deg, rgba(5, 8, 17, 0.84) 0%, color-mix(in srgb, var(--ns-accent) 42%, rgba(5, 8, 17, 0.72)) 100%); }
+.content { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 36px; }
+.copy { width: 100%; color: #ffffff; }
+.title { margin: 0 0 16px; font-family: var(--ns-font-display); font-size: 24px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: #ffffff; max-width: 300px; }
+.body { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.5; color: rgba(255, 255, 255, 0.9); max-width: 340px; }
+@media (min-width: 768px) {
+  .outer { padding: 56px 32px; }
+  .banner { min-height: 232px; padding: 32px 32px; }
+  .bgMobile { display: none; }
+  .bgDesktop { display: block; }
+  .content { flex-direction: row; align-items: center; gap: 28px; }
+  .copy { flex: 1; min-width: 0; max-width: 615px; }
+  .title { font-size: 32px; margin-bottom: 12px; max-width: none; }
+  .body { font-size: 16px; font-weight: 300; color: rgba(255, 255, 255, 0.84); max-width: none; }
+}
+@media (min-width: 1024px) {
+  .banner { padding: 32px 60px; }
+  .content { gap: 32px; }
+}

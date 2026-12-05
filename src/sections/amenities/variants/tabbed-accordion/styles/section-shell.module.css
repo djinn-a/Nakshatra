@@ -1,0 +1,47 @@
+/* Single responsibility: Section outer shell, centered container & responsive visibility. */
+
+.sectionShell {
+  width: 100%;
+  background-color: var(--ta-bg);
+  color: var(--ta-fg);
+  padding: clamp(56px, 6vw, 96px) clamp(16px, 3vw, 40px);
+  transition: background-color 300ms ease, color 300ms ease;
+}
+
+.innerContainer {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 3.5vw, 44px);
+}
+
+.headerDesc {
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+  color: var(--ta-muted);
+}
+
+.desktopOnly {
+  display: none;
+  width: 100%;
+}
+
+.mobileOnly {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .desktopOnly {
+    display: block;
+  }
+  .mobileOnly {
+    display: none;
+  }
+}

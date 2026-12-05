@@ -1,0 +1,41 @@
+/* Single responsibility: Sharp-cornered full-width desktop 5-card scroll stage (compositor-first + stacked fallback). */
+.v2Stage { display: grid; gap: 1.5rem; padding: 1.5rem; max-width: 1313px; margin-inline: auto; }
+.slideCard { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 16px; }
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .slideCard { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; will-change: transform, clip-path, opacity; }
+  }
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .v2Stage {
+      display: block; padding: 0; max-width: none;
+      position: absolute; left: 0; top: 240px; width: 100%; height: calc(100svh - 240px); z-index: 20;
+      will-change: top, height;
+      animation: v2-stage-rise linear both;
+      animation-timeline: --lifestyle-scroll;
+      animation-range: contain 8% contain 22%;
+    }
+    .v2Card0 { z-index: 21; animation: v2-card0-life linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 22% contain 42%; }
+    .card1 { z-index: 22; animation: card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 22% contain 61%; }
+    .card2 { z-index: 23; animation: card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 42% contain 80%; }
+    .card3 { z-index: 24; animation: card-cycle linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 61% contain 100%; }
+    .card4 { z-index: 25; animation: card-last-enter linear both; animation-timeline: --lifestyle-scroll; animation-range: contain 80% contain 100%; }
+  }
+}
+@keyframes v2-stage-rise { from { top: 240px; height: calc(100svh - 240px); } to { top: 0; height: 100svh; } }
+@keyframes v2-card0-life {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  100% { transform: translate3d(0, calc(-100% - 60px), 0); opacity: 0.92; clip-path: inset(0% 6% 0% 6%); }
+}
+@keyframes card-cycle {
+  0% { transform: translate3d(0, calc(100% + 60px), 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  48%, 52% { transform: translate3d(0, 0, 0); opacity: 1; clip-path: inset(0% 0% 0% 0%); }
+  100% { transform: translate3d(0, calc(-100% - 60px), 0); opacity: 0.92; clip-path: inset(0% 6% 0% 6%); }
+}
+@keyframes card-last-enter { from { transform: translate3d(0, calc(100% + 60px), 0); } to { transform: translate3d(0, 0, 0); } }
+:global([data-static-preview="true"]) .v2Stage { display: block !important; padding: 0 !important; max-width: none !important; animation: none !important; top: 240px !important; height: calc(100svh - 240px) !important; }
+:global([data-static-preview="true"]) .slideCard { position: absolute !important; inset: 0 !important; aspect-ratio: auto !important; border-radius: 0 !important; }
+:global([data-static-preview="true"]) .v2Card0 { animation: none !important; transform: none !important; opacity: 1 !important; }
+:global([data-static-preview="true"]) .card1,
+:global([data-static-preview="true"]) .card2,
+:global([data-static-preview="true"]) .card3,
+:global([data-static-preview="true"]) .card4 { animation: none !important; transform: translate3d(0, 120%, 0) !important; }

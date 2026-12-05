@@ -1,0 +1,37 @@
+/* Single responsibility: Post-submit SuccessModal backdrop, 800px panel & 480px CTA row. */
+.backdrop {
+  position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+  padding: 16px; background-color: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px);
+}
+.panel {
+  width: 100%; max-width: 800px; border-radius: 1.5rem; padding: 40px; text-align: center;
+  position: relative; border: 1px solid var(--ips-modal-border);
+  background-image: var(--ips-grad-modal); box-shadow: var(--ips-modal-shadow);
+}
+.badge {
+  margin: 0 auto 24px; width: 44px; height: 44px; background-color: var(--ips-primary); border-radius: 9999px;
+  display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.14);
+}
+.checkIcon { width: 20px; height: 20px; color: #ffffff; }
+.title { margin: 0 0 12px; font-size: 20px; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; color: var(--ips-ink); }
+.subtitle { margin: 0 0 32px; font-size: 12px; line-height: 1.5; color: var(--ips-muted); }
+.ctaRow { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.ctaPrimary, .ctaSecondary {
+  width: 100%; padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500;
+  text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+  transition: background-color 150ms, border-color 150ms;
+}
+.ctaPrimary { background-color: var(--ips-primary); color: #ffffff; box-shadow: 0 0 20px rgba(34, 81, 255, 0.4); }
+.ctaPrimary:hover { background-color: var(--ips-primary-hover); }
+.ctaSecondary { background-color: var(--ips-primary-pale); border: 1px solid var(--ips-primary-muted); color: var(--ips-primary); }
+.ctaSecondary:hover { background-color: var(--ips-primary-muted); }
+.arrow { margin-left: 6px; font-weight: 700; }
+@media (min-width: 480px) {
+  .ctaRow { flex-direction: row; }
+  .ctaPrimary, .ctaSecondary { width: auto; }
+}
+@media (min-width: 768px) {
+  .panel { padding: 56px; }
+  .title { font-size: 32px; font-weight: 700; }
+  .subtitle { font-size: 16px; }
+}

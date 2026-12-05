@@ -1,0 +1,39 @@
+.section {
+  width: 100%;
+  background: var(--ci-bg);
+  color: var(--ci-fg);
+  font-family: var(--font-mulish), var(--ci-font-body), sans-serif;
+  padding: 32px 16px;
+  overflow-x: clip;
+  transition: background-color 300ms ease, color 300ms ease;
+}
+.container { width: 100%; max-width: 1320px; margin: 0 auto; }
+.eyebrow { margin: 0 0 16px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ci-accent); }
+.interactive { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.topicWrap { padding-top: 8px; overflow: hidden; }
+.topicEyebrow { margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ci-accent); }
+.pillRow { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.pillRow::-webkit-scrollbar { display: none; }
+.pillActive, .pillIdle { flex-shrink: 0; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; transition: all 180ms ease; }
+.pillActive { background: var(--ci-accent); color: var(--ci-accent-fg); border: 1px solid transparent; }
+.pillIdle { background: var(--ci-card-bg); color: var(--ci-muted); border: 1px solid var(--ci-border); }
+.pillIdle:hover { border-color: var(--ci-accent); color: var(--ci-accent); }
+.railShell { position: relative; width: 100%; }
+.cardsTrack { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 8px; }
+.cardsTrack::-webkit-scrollbar { display: none; }
+.cardSlot { width: 240px; flex-shrink: 0; scroll-snap-align: start; display: flex; }
+.nextBtn { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--ci-border); background: var(--ci-card-bg); color: var(--ci-accent); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); cursor: pointer; z-index: 4; }
+@media (min-width: 768px) {
+  .section { padding: 48px 32px; }
+  .eyebrow, .topicEyebrow { font-size: 15px; }
+  .topicWrap { overflow: visible; }
+  .pillRow { flex-wrap: wrap; overflow-x: visible; gap: 10px; }
+  .pillActive, .pillIdle { padding: 9px 20px; font-size: 14px; }
+  .cardsTrack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; overflow: visible; padding-bottom: 0; }
+  .cardSlot { width: auto; }
+  .nextBtn { display: none; }
+}
+@media (min-width: 1024px) {
+  .section { padding: 56px 60px; }
+  .cardsTrack { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

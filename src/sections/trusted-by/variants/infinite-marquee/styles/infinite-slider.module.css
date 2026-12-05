@@ -1,0 +1,48 @@
+/* Motion rules only; layout and responsive behavior live in Tailwind classes. */
+@keyframes slideLeft {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes slideRight {
+  from { transform: translate3d(-50%, 0, 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
+.animated {
+  animation-name: slideLeft;
+  animation-duration: var(--slider-duration, 35s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.directionRight {
+  animation-name: slideRight;
+}
+
+.pauseOnHover:hover,
+.pauseOnHover:focus-within {
+  animation-play-state: paused;
+}
+
+@media (min-width: 768px) {
+  .animatedDesktopOnly {
+    animation-name: slideLeft;
+    animation-duration: var(--slider-duration, 35s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: transform;
+  }
+  .animatedDesktopOnly.directionRight {
+    animation-name: slideRight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated,
+  .animatedDesktopOnly {
+    animation: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,44 @@
+/* Single responsibility: Full-bleed sticky scroll track for Desktop (440svh), Mobile (225svh) & static-preview lock. */
+
+.harmonyTrack {
+  position: relative;
+  width: 100%;
+  background-color: var(--hd-bg);
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .harmonyTrack { height: 225svh; }
+  .stickyViewport { display: none !important; }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .harmonyTrack { height: auto !important; }
+  .stickyViewport { display: none !important; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .harmonyTrack { height: 440svh; }
+  .stickyViewport {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    width: 100%;
+    overflow: clip;
+    contain: layout paint style;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-inline: clamp(32px, 6vw, 120px);
+  }
+  .headingWrap, .stageWrap { position: relative; }
+  .headingWrap { z-index: 20; flex-shrink: 0; }
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .harmonyTrack { height: auto; padding-block: 64px; }
+  .stickyViewport { position: relative; height: auto; padding-inline: clamp(32px, 6vw, 120px); }
+}
+
+:global([data-static-preview="true"]) .harmonyTrack { height: 100svh !important; padding-block: 0 !important; }
+:global([data-static-preview="true"]) .stickyViewport { position: relative !important; top: auto !important; height: 100svh !important; }

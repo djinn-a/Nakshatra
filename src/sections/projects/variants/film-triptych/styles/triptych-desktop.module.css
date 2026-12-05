@@ -1,0 +1,33 @@
+/* Single responsibility: Desktop horizontal 3-panel fluid accordion clip-path keyframes & static preview geometry. */
+
+@supports ((animation-timeline: view()) and (animation-range: 0% 100%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .triRoot { --tri-top: clamp(250px, 39svh, 330px); }
+    @media (min-width: 1024px) { .triRoot { --tri-top: clamp(255px, 37svh, 340px); } }
+    .panel { will-change: clip-path; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --triptych-film; animation-range: contain 0% contain 100%; }
+    .p1 { animation-name: triP1; }
+    .p2 { animation-name: triP2; }
+    .p3 { animation-name: triP3; }
+  }
+}
+
+:global([data-static-preview="true"]) .p1 { animation: none !important; clip-path: inset(var(--tri-top, 37svh) 65.33% 6% 4% round 14px) !important; }
+:global([data-static-preview="true"]) .p2 { animation: none !important; clip-path: inset(var(--tri-top, 37svh) 32.67% 6% 36.67% round 14px) !important; }
+:global([data-static-preview="true"]) .p3 { animation: none !important; clip-path: inset(var(--tri-top, 37svh) 4% 6% 69.33% round 14px) !important; }
+
+@keyframes triP1 {
+  0%, 10% { clip-path: inset(var(--tri-top) 65.33% 6% 4% round 14px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { clip-path: inset(0% 12% 0% 0% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  53%, 100% { clip-path: inset(0% 94% 0% 0% round 0px); }
+}
+@keyframes triP2 {
+  0%, 10% { clip-path: inset(var(--tri-top) 32.67% 6% 36.67% round 14px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 40% { clip-path: inset(0% 6% 0% 88% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  53%, 71% { clip-path: inset(0% 6% 0% 6% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%, 100% { clip-path: inset(0% 88% 0% 6% round 0px); }
+}
+@keyframes triP3 {
+  0%, 10% { clip-path: inset(var(--tri-top) 4% 6% 69.33% round 14px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  23%, 71% { clip-path: inset(0% 0% 0% 94% round 0px); animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  84%, 100% { clip-path: inset(0% 0% 0% 12% round 0px); }
+}

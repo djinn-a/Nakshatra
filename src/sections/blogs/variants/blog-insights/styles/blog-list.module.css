@@ -1,0 +1,45 @@
+/* Single responsibility: Mobile snap carousel, md+ vertical list, dividers & nav styles. */
+.panel { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.track {
+  width: 100%; display: flex; flex-direction: row; overflow-x: auto;
+  scroll-snap-type: x mandatory; scroll-padding-left: 16px; scroll-behavior: smooth;
+  scrollbar-width: none; -ms-overflow-style: none;
+  padding: 24px 16px; background: var(--bi-surface, #ffffff);
+  border-top: 1px solid var(--bi-stroke, #dadde2); border-bottom: 1px solid var(--bi-stroke, #dadde2);
+  align-items: flex-start; gap: 24px;
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+.track::-webkit-scrollbar { display: none; }
+.divider { display: none; }
+.empty { width: 100%; padding: 16px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.emptyMsg {
+  margin: 0; font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-size: 14px; line-height: 22px; color: var(--bi-secondary-txt, #5e676d); text-align: center;
+}
+.nav { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+.navBtn {
+  width: 40px; height: 40px; border-radius: 40px; border: 1px solid var(--bi-nav-bg, #011d46);
+  background: var(--bi-nav-bg, #011d46); color: var(--bi-nav-fg, #ffffff);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  transition: background-color 200ms ease-out, color 200ms ease-out, opacity 200ms ease-out;
+}
+.navBtn:hover { opacity: 0.9; }
+.navBtn:disabled {
+  background: var(--bi-nav-disabled-bg, #ffffff); color: var(--bi-nav-disabled-fg, #011d46);
+  cursor: not-allowed; opacity: 1;
+}
+.navIcon { width: 20px; height: 20px; }
+
+@media (min-width: 768px) {
+  .track {
+    flex-direction: column; overflow-x: visible; scroll-snap-type: none; scroll-padding-left: 0;
+    padding: 24px; border: 1px solid var(--bi-stroke, #dadde2); border-radius: 24px;
+  }
+  .divider { display: block; width: 100%; border: 0; border-top: 1px solid var(--bi-stroke, #dadde2); margin: 0; }
+  .emptyMsg { font-size: 16px; line-height: 24px; }
+  .nav { padding: 0; }
+}
+@media (min-width: 1024px) {
+  .track { padding: 32px; gap: 32px; }
+  .nav { display: none; }
+}

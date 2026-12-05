@@ -1,0 +1,35 @@
+/* Single responsibility: GPU-composited bottom-up slice curtain, overflow clipping, and stationary white copy wipe. */
+
+.cardRow {
+  height: var(--row-h);
+  overflow: clip;
+}
+
+.sliceCurtain {
+  overflow: clip;
+}
+
+.panoramaCanvas {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(var(--row-h) * 4);
+  top: calc(var(--row-index) * var(--row-h) * -1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sliceCurtain {
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translate3d(0, calc((1 - var(--row-p, 0)) * 101%), 0);
+  }
+  .whiteCopyTwin {
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translate3d(0, calc((var(--row-p, 0) - 1) * 101%), 0);
+  }
+  .panoramaPhoto {
+    will-change: transform;
+    transform: scale(var(--photo-scale, 1.05));
+  }
+}
