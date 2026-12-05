@@ -45,6 +45,5 @@ body {
 [data-static-preview="true"] *::before,
 [data-static-preview="true"] *::after {
   animation: none !important;
-  opacity: 1 !important;
   filter: none !important;
 }
